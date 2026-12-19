@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimpleSwapManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-04 01:43+0100\n"
+"POT-Creation-Date: 2026-12-19 05:01+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0000\n"
 "Last-Translator: Claude (AI translation, corrections welcome)\n"
 "Language-Team: zh_CN\n"
@@ -22,11 +22,62 @@ msgstr "插件和存储设备菜单"
 msgid "Plugin browser only"
 msgstr "仅插件浏览器"
 
+msgid "Off"
+msgstr "关"
+
+msgid "Warn only"
+msgstr "仅警告"
+
+msgid "Warn, restart in standby"
+msgstr "警告，并在待机时重启"
+
 msgid "Simple Swap Manager"
 msgstr "Simple Swap Manager"
 
 msgid "Create and manage swap files"
 msgstr "创建和管理交换文件"
+
+msgid "OK  Select     EXIT  Back"
+msgstr "OK  选择     EXIT  返回"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "OK  Refresh     ▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "‹ ›  Change     OK  Change / open     EXIT  Back"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "On"
+msgstr "开"
+
+msgid "Discard changes"
+msgstr ""
+
+msgid "Back to the settings"
+msgstr ""
+
+msgid "Save changes?"
+msgstr ""
+
+msgid "Some settings were changed."
+msgstr ""
 
 msgid "Hard disk"
 msgstr "硬盘"
@@ -39,15 +90,6 @@ msgstr "SD 卡"
 
 msgid "Internal flash"
 msgstr "内部闪存"
-
-msgid "OK  Select     EXIT  Back"
-msgstr "OK  选择     EXIT  返回"
-
-msgid "OK"
-msgstr "OK"
-
-msgid "Cancel"
-msgstr "取消"
 
 msgid ""
 "The zram device could not be created. This kernel probably does not support "
@@ -93,7 +135,9 @@ msgstr "zram 以内核模块形式提供，需要时自动加载。"
 msgid ""
 "The kernel of this receiver (%s) was built without zram. A swap file on a "
 "drive is the best solution here."
-msgstr "此接收机的内核 (%s) 编译时未包含 zram。这里最好的方案是在存储设备上使用交换文件。"
+msgstr ""
+"此接收机的内核 (%s) 编译时未包含 zram。这里最好的方案是在存储设备上使用交换文"
+"件。"
 
 #, python-format
 msgid ""
@@ -158,7 +202,9 @@ msgid ""
 "How often RAM and swap were full and the kernel had to end a program "
 "(counted since the plugin was installed). If it happens, a swap file - or a "
 "bigger one - helps."
-msgstr "内存和交换空间都满、内核不得不结束程序的次数（自安装插件起计）。若发生这种情况，交换文件（或更大的交换文件）会有帮助。"
+msgstr ""
+"内存和交换空间都满、内核不得不结束程序的次数（自安装插件起计）。若发生这种情"
+"况，交换文件（或更大的交换文件）会有帮助。"
 
 msgid "Swap support"
 msgstr "交换支持"
@@ -238,14 +284,178 @@ msgstr "页面大小"
 msgid "%d bytes"
 msgstr "%d 字节"
 
+msgid "being measured (needs 6 hours)"
+msgstr "测量中（需要 6 小时）"
+
+msgid "not growing"
+msgstr "未增长"
+
+#, python-format
+msgid "+%s per day"
+msgstr "每天 +%s"
+
+msgid "Restart GUI?"
+msgstr "重启界面？"
+
+#, python-format
+msgid ""
+"enigma2 uses %s. A restart of the GUI gives this memory back; it takes about "
+"20 seconds. Running recordings are not interrupted: you are asked first."
+msgstr ""
+"enigma2 占用 %s。重启界面可释放这些内存，约需 20 秒。正在进行的录制不会被中"
+"断：会先询问。"
+
+msgid "Restart now"
+msgstr "立即重启"
+
+msgid "Memory of enigma2"
+msgstr "enigma2 的内存"
+
+msgid "Restart GUI"
+msgstr "重启界面"
+
+msgid "enigma2 now"
+msgstr "enigma2 当前"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM + swap"
+msgstr "%(used)s  ·  占内存 + 交换的 %(pct)d %%"
+
+msgid ""
+"Memory that enigma2 itself uses, in RAM and swapped out. It includes all "
+"plugins, the skin, the EPG and the players. Emptying caches does not make it "
+"smaller; only a restart of the GUI does."
+msgstr ""
+"enigma2 本身占用的内存，包括内存中和已换出到交换区的部分。其中包括所有插件、"
+"皮肤、EPG 和播放器。清空缓存不会使其减少；只有重启界面才行。"
+
+msgid "Growth"
+msgstr "增长"
+
+msgid ""
+"Measured over the last two days since the GUI was started. A few MB per day "
+"are normal (EPG, pictures). If enigma2 grows by 50 MB or more every day, a "
+"part of it does not give memory back (a memory leak)."
+msgstr ""
+"按界面启动以来最近两天测量。每天几 MB 属正常（EPG、图片）。如果 enigma2 每天"
+"增长 50 MB 或更多，说明其中某部分不归还内存（内存泄漏）。"
+
+#, python-format
+msgid "reached in about %d days"
+msgstr "约 %d 天后达到"
+
+msgid "Limit"
+msgstr "上限"
+
+msgid ""
+"When enigma2 uses more than this share of RAM + swap, the memory watch "
+"becomes active. Can be changed in the settings."
+msgstr ""
+"当 enigma2 占用超过内存 + 交换的这一比例时，内存守护将介入。可在设置中更改。"
+
+msgid "Memory watch"
+msgstr "内存守护"
+
+msgid ""
+"Warn only: a message suggests restarting the GUI.\n"
+"Warn, restart in standby: in addition, the GUI is restarted automatically "
+"after ten minutes in standby, never during a recording or shortly before a "
+"timer. Afterwards the receiver goes back to standby."
+msgstr ""
+"仅警告：提示消息建议重启界面。\n"
+"警告，并在待机时重启：此外，待机十分钟后会自动重启界面，录制期间或定时器即将"
+"开始前绝不会重启。之后接收机返回待机。"
+
+msgid "no files"
+msgstr "没有文件"
+
+msgid "Files in RAM (tmpfs)"
+msgstr "内存中的文件 (tmpfs)"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM"
+msgstr "%(used)s  ·  占内存的 %(pct)d %%"
+
+msgid ""
+"Files in /tmp and other file systems in RAM (tmpfs) use memory like programs "
+"do. A restart of the GUI does not free it, only deleting the files or "
+"restarting the receiver. Plugins may still need them, so nothing is deleted "
+"automatically."
+msgstr "/tmp 及其他内存文件系统 (tmpfs) 中的文件会像程序一样占用内存。重启界面不会释放它，只有删除文件或重启接收机才行。插件可能仍需要这些文件，因此不会自动删除任何内容。"
+
+#, python-format
+msgid "Largest: %s"
+msgstr "最大的：%s"
+
+msgid "Memory log"
+msgstr "内存日志"
+
+msgid "off"
+msgstr "关"
+
+msgid ""
+"Without the log, growth and history cannot be shown. It can be switched on "
+"in the settings."
+msgstr "没有日志就无法显示增长和历史。可在设置中开启。"
+
+msgid ""
+"How much enigma2 grew while the receiver was doing this (last 7 days). If it "
+"grows mainly during one activity, the cause is there - for IPTV, for "
+"example, the player for streams."
+msgstr ""
+"接收机进行此活动时 enigma2 增长了多少（最近 7 天）。如果主要在某一项活动中增"
+"长，原因就在那里——例如 IPTV 的流媒体播放器。"
+
+msgid "While watching IPTV"
+msgstr "观看 IPTV 时"
+
+msgid "While watching TV"
+msgstr "观看电视时"
+
+msgid "During media playback"
+msgstr "播放媒体时"
+
+msgid "In standby"
+msgstr "待机时"
+
+msgid "Other"
+msgstr "其他"
+
+#, python-format
+msgid "%(kb)s in %(hours)d h"
+msgstr "%(hours)d 小时内 %(kb)s"
+
+msgid "automatically"
+msgstr "自动"
+
+msgid "from the plugin"
+msgstr "来自插件"
+
+msgid "Last GUI restart"
+msgstr "上次重启界面"
+
+#, python-format
+msgid ""
+"Last restart of the GUI by the memory watch or from the plugin. enigma2 used "
+"%s before."
+msgstr "上次由内存守护或从插件重启界面。此前 enigma2 占用 %s。"
+
+msgid ""
+"Lowest and highest value of enigma2 on that day. After a restart of the GUI "
+"it starts low again."
+msgstr "当天 enigma2 的最低值和最高值。重启界面后会重新从低值开始。"
+
+msgid "History"
+msgstr "历史"
+
+msgid "first value in 30 minutes"
+msgstr "30 分钟后出现第一个值"
+
+msgid "The memory watch writes one value every 30 minutes and keeps one week."
+msgstr "内存守护每 30 分钟记录一个值，保留一周。"
+
 msgid "Simple Swap Manager settings"
 msgstr "Simple Swap Manager 设置"
-
-msgid "Save"
-msgstr "保存"
-
-msgid "Off"
-msgstr "关"
 
 msgid "Swap file at startup"
 msgstr "启动时的交换文件"
@@ -253,13 +463,17 @@ msgstr "启动时的交换文件"
 msgid ""
 "This swap file is activated automatically every time the receiver starts. "
 "The plugin waits up to three minutes for the storage device to be mounted."
-msgstr "每次接收机启动时自动启用此交换文件。插件最多等待三分钟，直到存储设备挂载完成。"
+msgstr ""
+"每次接收机启动时自动启用此交换文件。插件最多等待三分钟，直到存储设备挂载完"
+"成。"
 
 #, python-format
 msgid ""
 "How eagerly the kernel moves memory to swap (0-100). Lower values keep data "
 "in RAM longer; 10-30 is a good choice for receivers. Current value: %d"
-msgstr "内核将内存移入交换区的积极程度 (0-100)。数值越低，数据在内存中保留越久；接收机推荐 10-30。当前值：%d"
+msgstr ""
+"内核将内存移入交换区的积极程度 (0-100)。数值越低，数据在内存中保留越久；接收"
+"机推荐 10-30。当前值：%d"
 
 msgid ""
 "Lower values also mean fewer writes, which spares SD cards and USB sticks."
@@ -274,9 +488,11 @@ msgstr "zram 压缩"
 
 msgid ""
 "Compression algorithm for the compressed RAM swap. lz4 is fastest, zstd "
-"compresses best but needs more CPU. A change takes effect the next time zram"
-" is set up."
-msgstr "压缩内存交换使用的算法。lz4 最快，zstd 压缩率最高但占用更多 CPU。更改将在下次设置 zram 时生效。"
+"compresses best but needs more CPU. A change takes effect the next time zram "
+"is set up."
+msgstr ""
+"压缩内存交换使用的算法。lz4 最快，zstd 压缩率最高但占用更多 CPU。更改将在下次"
+"设置 zram 时生效。"
 
 msgid "zram at startup"
 msgstr "启动时的 zram"
@@ -285,8 +501,79 @@ msgstr "启动时的 zram"
 msgid "Set up the compressed RAM swap (%s) every time the receiver starts."
 msgstr "每次接收机启动时设置压缩内存交换 (%s)。"
 
-msgid "On"
-msgstr "开"
+msgid ""
+"Watches the memory of enigma2 itself. If it keeps growing, RAM and swap fill "
+"up over days until the kernel ends programs; only a restart of the GUI gives "
+"the memory back."
+msgstr ""
+"监视 enigma2 本身的内存。如果它不断增长，内存和交换区会在几天内被占满，直到内"
+"核终止程序；只有重启界面才能归还内存。"
+
+msgid ""
+"Warn, restart in standby: restarts the GUI after ten minutes in standby, "
+"never during a recording or shortly before a timer."
+msgstr ""
+"警告，并在待机时重启：待机十分钟后重启界面，录制期间或定时器即将开始前绝不会"
+"重启。"
+
+msgid "Limit for enigma2"
+msgstr "enigma2 上限"
+
+#, python-format
+msgid ""
+"The memory watch becomes active when enigma2 uses more than this share of "
+"RAM + swap (%s). Without a swap file, the limit is reached sooner."
+msgstr ""
+"当 enigma2 占用超过内存 + 交换（%s）的这一比例时，内存守护将介入。没有交换文"
+"件时会更早达到上限。"
+
+#, python-format
+msgid ""
+"Writes the memory of enigma2 every 30 minutes into a small file (%s, one "
+"week). It shows how fast enigma2 grows and during which activity - this "
+"helps to find the cause."
+msgstr ""
+"每 30 分钟将 enigma2 的内存写入一个小文件（%s，保留一周）。可从中看出 "
+"enigma2 增长得多快以及在哪种活动中增长——有助于找到原因。"
+
+msgid ""
+"Shows how much memory enigma2 uses, how fast it grows and while doing what. "
+"A restart of the GUI is possible there. Press OK to open."
+msgstr ""
+"显示 enigma2 占用多少内存、增长多快以及在做什么时增长。也可在那里重启界面。"
+"按 OK 打开。"
+
+msgid "Open"
+msgstr "打开"
+
+msgid "Check for updates"
+msgstr "检查更新"
+
+#, python-format
+msgid ""
+"When the plugin is opened, it asks GitHub at most once a day whether a new "
+"version exists, and shows a hint at the top. Only your IP address is "
+"transmitted; nothing is installed automatically. Downloads: %s"
+msgstr ""
+"打开插件时，每天最多向 GitHub 查询一次是否有新版本，并在顶部显示提示。仅传输 "
+"IP 地址；不会自动安装任何内容。下载：%s"
+
+msgid "Check for updates now"
+msgstr "立即检查更新"
+
+msgid ""
+"Asks GitHub right away whether a new version is available, also when the "
+"automatic check is off. Only your IP address is transmitted; nothing is "
+"installed automatically."
+msgstr ""
+"立即向 GitHub 查询是否有新版本，即使已关闭自动检查也可使用。仅传输 IP 地址；"
+"不会自动安装任何内容。"
+
+msgid "Check now"
+msgstr "立即检查"
+
+msgid "Checking..."
+msgstr "正在检查..."
 
 msgid "Show plugin in"
 msgstr "插件显示位置"
@@ -301,9 +588,6 @@ msgid ""
 "to open."
 msgstr "显示此接收机支持的功能：内核、zram、zswap 和存储设备。按 OK 打开。"
 
-msgid "Open"
-msgstr "打开"
-
 msgid "Uninstall plugin..."
 msgstr "卸载插件..."
 
@@ -314,6 +598,27 @@ msgstr "从此接收机卸载 Simple Swap Manager。您可以选择保留或删�
 
 msgid "Uninstall"
 msgstr "卸载"
+
+msgid ""
+"GitHub could not be reached. Please check the internet connection and try "
+"again later."
+msgstr "无法连接 GitHub。请检查网络连接，稍后再试。"
+
+#, python-format
+msgid "Update available: v%s"
+msgstr "有可用更新：v%s"
+
+#, python-format
+msgid ""
+"Simple Swap Manager %(new)s is available (installed: %(old)s).\n"
+"Download: %(url)s"
+msgstr ""
+"Simple Swap Manager %(new)s 已发布（已安装：%(old)s）。\n"
+"下载：%(url)s"
+
+#, python-format
+msgid "Simple Swap Manager is up to date (v%s)."
+msgstr "Simple Swap Manager 已是最新版本（v%s）。"
 
 msgid "Uninstall Simple Swap Manager"
 msgstr "卸载 Simple Swap Manager"
@@ -344,9 +649,11 @@ msgstr "可用内存不足"
 
 #, python-format
 msgid ""
-"%s are currently stored in this swap space, but there is not enough free RAM"
-" to take it back. Close some plugins or restart the GUI first."
-msgstr "此交换空间当前存放了 %s 数据，但可用内存不足以将其取回。请先关闭一些插件或重启界面。"
+"%s are currently stored in this swap space, but there is not enough free RAM "
+"to take it back. Close some plugins or restart the GUI first."
+msgstr ""
+"此交换空间当前存放了 %s 数据，但可用内存不足以将其取回。请先关闭一些插件或重"
+"启界面。"
 
 msgid "Moving data back to RAM..."
 msgstr "正在将数据移回内存..."
@@ -365,6 +672,9 @@ msgstr "交换"
 
 msgid "Total"
 msgstr "总计"
+
+msgid "Enigma2"
+msgstr "Enigma2"
 
 msgid "CPU"
 msgstr "CPU"
@@ -385,12 +695,34 @@ msgstr "OK  选项     MENU  设置     INFO  系统信息     EXIT  关闭"
 msgid "Create"
 msgstr "创建"
 
-msgid "Settings"
-msgstr "设置"
-
 #, python-format
 msgid "Out of memory %d times since start - INFO for details"
 msgstr "启动以来内存不足 %d 次 - 按 INFO 查看详情"
+
+msgid "Yes, check for updates"
+msgstr "是，检查更新"
+
+msgid "At most once a day, when the plugin is opened"
+msgstr "每天最多一次，在打开插件时"
+
+msgid "No"
+msgstr "否"
+
+msgid "Can be switched on later in the settings"
+msgstr "以后可在设置中开启"
+
+msgid "Check for updates?"
+msgstr "检查更新？"
+
+msgid ""
+"Simple Swap Manager can ask GitHub whether a new version is available. Only "
+"the IP address of this receiver is transmitted; nothing is installed "
+"automatically.\n"
+"This can be changed at any time in the settings."
+msgstr ""
+"Simple Swap Manager 可以向 GitHub 查询是否有新版本。仅传输此接收机的 IP 地"
+"址；不会自动安装任何内容。\n"
+"可随时在设置中更改。"
 
 #, python-format
 msgid "%s of %s used"
@@ -413,6 +745,10 @@ msgstr "启动：关"
 #, python-format
 msgid "zram: %s"
 msgstr "zram：%s"
+
+#, python-format
+msgid "limit %s"
+msgstr "上限 %s"
 
 #, python-format
 msgid "Swap in: %s/s, out: %s/s"
@@ -443,17 +779,21 @@ msgstr "开机启用"
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted - press YELLOW for compressed RAM (zram)."
+"No external drive with a Linux file system (ext4, ...) is mounted - press "
+"YELLOW for compressed RAM (zram)."
 msgstr ""
 "未找到交换空间。\n"
-"未挂载使用 Linux 文件系统（ext4 等）的外部驱动器 - 按黄色键使用压缩内存（zram）。"
+"未挂载使用 Linux 文件系统（ext4 等）的外部驱动器 - 按黄色键使用压缩内存"
+"（zram）。"
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted. Connect a USB drive or hard disk and mount it in the image's drive settings."
+"No external drive with a Linux file system (ext4, ...) is mounted. Connect a "
+"USB drive or hard disk and mount it in the image's drive settings."
 msgstr ""
 "未找到交换空间。\n"
-"未挂载使用 Linux 文件系统（ext4 等）的外部驱动器。请连接 USB 驱动器或硬盘，并在镜像的磁盘设置中挂载。"
+"未挂载使用 Linux 文件系统（ext4 等）的外部驱动器。请连接 USB 驱动器或硬盘，并"
+"在镜像的磁盘设置中挂载。"
 
 #, python-format
 msgid "%s RAM"
@@ -517,6 +857,9 @@ msgstr "删除交换文件并释放磁盘空间"
 msgid "Create new swap file"
 msgstr "创建新的交换文件"
 
+msgid "Growth, history, restart the GUI"
+msgstr "增长、历史、重启界面"
+
 msgid "What this receiver supports"
 msgstr "此接收机支持的功能"
 
@@ -579,15 +922,9 @@ msgstr "删除交换文件？"
 msgid "%s (%s) will be deactivated and deleted."
 msgstr "%s (%s) 将被停用并删除。"
 
-msgid "Restart GUI?"
-msgstr "重启界面？"
-
 msgid ""
 "The plugin is unloaded completely after restarting the GUI. Restart now?"
 msgstr "插件只有在重启界面后才会完全卸载。现在重启吗？"
-
-msgid "Restart now"
-msgstr "立即重启"
 
 msgid "Later"
 msgstr "稍后"
@@ -630,6 +967,13 @@ msgstr "推荐"
 msgid "FULL"
 msgstr "已满"
 
+#, python-format
+msgid "swap file %s"
+msgstr "交换文件 %s"
+
+msgid "EXISTS"
+msgstr "已存在"
+
 msgid ""
 "Where should the swap file be stored?\n"
 "A hard disk or USB drive is best; internal flash wears out faster."
@@ -639,10 +983,16 @@ msgstr ""
 
 msgid ""
 "Where should the swap space be created?\n"
-"zram compresses memory inside the RAM; it can be combined with a swap file on a drive."
+"zram compresses memory inside the RAM; it can be combined with a swap file "
+"on a drive."
 msgstr ""
 "在哪里创建交换空间？\n"
 "zram 在内存中压缩数据；可以与存储设备上的交换文件同时使用。"
+
+#, python-format
+msgid ""
+"A drive marked %s already has a swap file; choosing it changes the size."
+msgstr "标有 %s 的驱动器已有交换文件；选择它将更改其大小。"
 
 msgid "Create swap file  1/2"
 msgstr "创建交换文件  1/2"
@@ -663,12 +1013,16 @@ msgstr "使用内部闪存？"
 msgid ""
 "Swapping to the internal flash memory causes many write cycles and may "
 "shorten its life. A USB drive or hard disk is recommended."
-msgstr "在内部闪存上进行交换会产生大量写入，可能缩短其寿命。建议使用 USB 驱动器或硬盘。"
+msgstr ""
+"在内部闪存上进行交换会产生大量写入，可能缩短其寿命。建议使用 USB 驱动器或硬"
+"盘。"
 
 msgid ""
 "The internal flash is soldered in and cannot be replaced like an SD card or "
 "USB drive - if it wears out, the receiver itself is affected."
-msgstr "内部闪存焊接在主板上，无法像 SD 卡或 U 盘那样更换——一旦磨损，受影响的是接收机本身。"
+msgstr ""
+"内部闪存焊接在主板上，无法像 SD 卡或 U 盘那样更换——一旦磨损，受影响的是接收机"
+"本身。"
 
 msgid "Use internal flash anyway"
 msgstr "仍然使用内部闪存"
@@ -677,7 +1031,8 @@ msgid "Use SD card?"
 msgstr "使用 SD 卡？"
 
 msgid ""
-"Swapping writes to the card again and again, so SD cards wear out faster. A USB drive or hard disk is recommended.\n"
+"Swapping writes to the card again and again, so SD cards wear out faster. A "
+"USB drive or hard disk is recommended.\n"
 "If you use the card: a low swappiness (10-20) keeps the writes to a minimum."
 msgstr ""
 "交换会反复写入存储卡，因此 SD 卡磨损更快。建议使用 USB 驱动器或硬盘。\n"
@@ -731,8 +1086,8 @@ msgid "%s already exists and is not a swap file. Please remove it first."
 msgstr "%s 已存在且不是交换文件。请先将其删除。"
 
 msgid ""
-"The existing swap file is in use and there is not enough free RAM to replace"
-" it."
+"The existing swap file is in use and there is not enough free RAM to replace "
+"it."
 msgstr "现有交换文件正在使用中，且可用内存不足以替换它。"
 
 #, python-format
@@ -811,7 +1166,8 @@ msgstr "压缩内存 (zram)  2/2"
 #, python-format
 msgid ""
 "Select the size of the compressed swap (RAM: %s).\n"
-"The memory is only used when data is actually swapped out; about half the RAM is a good value."
+"The memory is only used when data is actually swapped out; about half the "
+"RAM is a good value."
 msgstr ""
 "选择压缩交换的大小（内存：%s）。\n"
 "只有在数据真正换出时才占用内存；约为内存的一半比较合适。"
@@ -855,69 +1211,26 @@ msgid ""
 "startup."
 msgstr "压缩内存交换将被停用，启动时也不再设置。"
 
-msgid "Check for updates"
-msgstr "检查更新"
-
 #, python-format
-msgid "When the plugin is opened, it asks GitHub at most once a day whether a new version exists, and shows a hint at the top. Only your IP address is transmitted; nothing is installed automatically. Downloads: %s"
-msgstr "打开插件时，每天最多向 GitHub 查询一次是否有新版本，并在顶部显示提示。仅传输 IP 地址；不会自动安装任何内容。下载：%s"
-
-#, python-format
-msgid "Update available: v%s"
-msgstr "有可用更新：v%s"
-
-msgid "Check for updates?"
-msgstr "检查更新？"
+msgid ""
+"enigma2 uses %(used)s of %(total)s (RAM + swap) and keeps growing. A restart "
+"of the GUI gives the memory back (about 20 seconds)."
+msgstr ""
+"enigma2 占用 %(total)s（内存 + 交换）中的 %(used)s，并且仍在增长。重启界面可"
+"释放内存（约 20 秒）。"
 
 msgid ""
-"Simple Swap Manager can ask GitHub whether a new version is available. Only the IP address of this receiver is transmitted; nothing is installed automatically.\n"
-"This can be changed at any time in the settings."
-msgstr ""
-"Simple Swap Manager 可以向 GitHub 查询是否有新版本。仅传输此接收机的 IP 地址；不会自动安装任何内容。\n"
-"可随时在设置中更改。"
+"Otherwise the GUI is restarted the next time the receiver is in standby."
+msgstr "否则将在接收机下次待机时重启界面。"
 
-msgid "Yes, check for updates"
-msgstr "是，检查更新"
+msgid "Restart GUI now"
+msgstr "立即重启界面"
 
-msgid "At most once a day, when the plugin is opened"
-msgstr "每天最多一次，在打开插件时"
+msgid "Recordings are not interrupted: you are asked first"
+msgstr "录制不会被中断：会先询问"
 
-msgid "No"
-msgstr "否"
+msgid "Asks again in six hours"
+msgstr "六小时后再次询问"
 
-msgid "Can be switched on later in the settings"
-msgstr "以后可在设置中开启"
-
-msgid "EXISTS"
-msgstr "已存在"
-
-#, python-format
-msgid "swap file %s"
-msgstr "交换文件 %s"
-
-#, python-format
-msgid "A drive marked %s already has a swap file; choosing it changes the size."
-msgstr "标有 %s 的驱动器已有交换文件；选择它将更改其大小。"
-
-msgid "Check for updates now"
-msgstr "立即检查更新"
-
-msgid "Check now"
-msgstr "立即检查"
-
-msgid "Checking..."
-msgstr "正在检查..."
-
-msgid "Asks GitHub right away whether a new version is available, also when the automatic check is off. Only your IP address is transmitted; nothing is installed automatically."
-msgstr "立即向 GitHub 查询是否有新版本，即使已关闭自动检查也可使用。仅传输 IP 地址；不会自动安装任何内容。"
-
-msgid "GitHub could not be reached. Please check the internet connection and try again later."
-msgstr "无法连接 GitHub。请检查网络连接，稍后再试。"
-
-#, python-format
-msgid "Simple Swap Manager %(new)s is available (installed: %(old)s).\nDownload: %(url)s"
-msgstr "Simple Swap Manager %(new)s 已发布（已安装：%(old)s）。\n下载：%(url)s"
-
-#, python-format
-msgid "Simple Swap Manager is up to date (v%s)."
-msgstr "Simple Swap Manager 已是最新版本（v%s）。"
+msgid "Memory almost full"
+msgstr "内存即将用尽"

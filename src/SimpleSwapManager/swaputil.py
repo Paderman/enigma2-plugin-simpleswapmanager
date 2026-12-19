@@ -262,6 +262,245 @@ def oom_this_boot(history):
 	return [e for e in history.get("events", []) if e.get("boot") == boot]
 
 
+# ---------------------------------------------------------------- memory of enigma2
+#
+# If enigma2 itself keeps growing (a leak in the GUI, a player or a plugin), RAM and swap fill up
+# over days until the kernel ends programs. Emptying caches does not help: the memory belongs to
+# the enigma2 process and only a restart of the GUI gives it back. The memory watch measures
+# enigma2, logs it, warns and - only in standby - restarts the GUI in time.
+
+MEMLOG_FILE = "/etc/enigma2/simpleswapmanager.mem"
+MEMLOG_INTERVAL = 1800          # one sample every 30 minutes
+MEMLOG_KEEP = 7 * 24 * 3600     # keep one week
+MEMLOG_MAX_LINES = 7 * 48 + 60  # rewrite the file when it is longer than this
+GROWTH_WINDOW = 48 * 3600       # growth is measured over the last two days ...
+GROWTH_MIN_SPAN = 6 * 3600      # ... and needs at least six hours of data
+GUARD_LIMITS = (50, 60, 70, 80)  # limit for enigma2 in % of RAM + swap
+GUARD_WARN_REPEAT = 6 * 3600    # warn again at most every six hours
+GUARD_RESTART_GAP = 12 * 3600   # restart automatically at most every twelve hours
+GUARD_STANDBY_MIN = 10 * 60     # only after ten minutes in standby
+# what the receiver was doing (stored in the log, used to find the cause of a leak)
+STATES = ("i", "t", "m", "s", "-")  # IPTV, TV (DVB), media file, standby, nothing
+
+
+def process_memory(pid="self"):
+	"""(RAM kB, swap kB) of a process from /proc/<pid>/status; (0, 0) if not readable.
+	The plugin runs inside enigma2, so 'self' is enigma2."""
+	rss = swap = 0
+	for line in _read("/proc/%s/status" % pid).splitlines():
+		parts = line.split()
+		if len(parts) < 2:
+			continue
+		try:
+			if parts[0] == "VmRSS:":
+				rss = int(parts[1])
+			elif parts[0] == "VmSwap:":
+				swap = int(parts[1])
+		except ValueError:
+			pass
+	return rss, swap
+
+
+def memory_total_kb(meminfo=None):
+	"""RAM + swap = what programs can really use (kB)."""
+	mi = meminfo or read_meminfo()
+	return mi.get("MemTotal", 0) + mi.get("SwapTotal", 0)
+
+
+TMPFS_WARN_PCT = 10   # files in RAM file systems: orange from 10 % of the RAM ...
+TMPFS_ALERT_PCT = 25  # ... red from 25 %
+TMPFS_MAX_FILES = 20000
+
+
+def tmpfs_mounts():
+	"""Mount points of file systems that live in RAM (/tmp is usually one of them), each device once."""
+	result, seen = [], set()
+	for m in read_mounts():
+		if m["fstype"] not in ("tmpfs", "ramfs"):
+			continue
+		try:
+			dev = os.stat(m["mount"]).st_dev
+		except OSError:
+			continue
+		if dev not in seen:
+			seen.add(dev)
+			result.append(m["mount"])
+	return result
+
+
+def tmpfs_used_kb(mounts=None):
+	"""kB of files in RAM file systems. A GUI restart does not free them, only deleting or a reboot."""
+	used = 0
+	for mount in tmpfs_mounts() if mounts is None else mounts:
+		try:
+			st = os.statvfs(mount)
+		except OSError:
+			continue
+		used += (st.f_blocks - st.f_bfree) * st.f_frsize // 1024
+	return used
+
+
+def largest_files(mounts=None, count=3, max_files=TMPFS_MAX_FILES):
+	"""The biggest files [(path, kB)] in RAM file systems. Stays on each file system, so drives mounted
+	below a tmpfs (e.g. /media/hdd under /media) are not searched."""
+	found = []
+	n = 0
+	for mount in tmpfs_mounts() if mounts is None else mounts:
+		try:
+			dev = os.stat(mount).st_dev
+		except OSError:
+			continue
+		for root, dirs, files in os.walk(mount):
+			keep = []
+			for d in dirs:
+				try:
+					st = os.lstat(os.path.join(root, d))
+				except OSError:
+					continue
+				if st.st_dev == dev and not os.path.islink(os.path.join(root, d)):
+					keep.append(d)
+			dirs[:] = keep
+			for name in files:
+				n += 1
+				if n > max_files:
+					break
+				path = os.path.join(root, name)
+				try:
+					st = os.lstat(path)
+				except OSError:
+					continue
+				if st.st_dev == dev and not os.path.islink(path):
+					found.append((path, st.st_size // 1024))
+			if n > max_files:
+				break
+	found.sort(key=lambda f: -f[1])
+	return found[:count]
+
+
+def memlog_sample(now, pid, kb, state):
+	return "%d %d %d %s\n" % (now, pid, kb, state if state in STATES else "-")
+
+
+def memlog_event(now, kind, kb):
+	"""A GUI restart by the memory watch ('auto') or from the plugin ('manual')."""
+	return "R %d %s %d\n" % (now, kind, kb)
+
+
+def parse_memlog(text):
+	"""Log text -> (samples, events), both sorted by time.
+	samples: dict(time, pid, kb, state); events: dict(time, kind, kb). Broken lines are skipped."""
+	samples, events = [], []
+	for line in text.splitlines():
+		parts = line.split()
+		try:
+			if len(parts) == 4 and parts[0] == "R":
+				events.append({"time": int(parts[1]), "kind": parts[2], "kb": int(parts[3])})
+			elif len(parts) == 4:
+				samples.append({"time": int(parts[0]), "pid": int(parts[1]), "kb": int(parts[2]),
+					"state": parts[3] if parts[3] in STATES else "-"})
+		except ValueError:
+			pass
+	samples.sort(key=lambda s: s["time"])
+	events.sort(key=lambda e: e["time"])
+	return samples, events
+
+
+def read_memlog(path=MEMLOG_FILE):
+	return parse_memlog(_read(path))
+
+
+def append_memlog(line, path=MEMLOG_FILE, now=None):
+	"""Append one line; once the file is too long, keep only the last week. Never raises."""
+	try:
+		with open(path, "a") as f:
+			f.write(line)
+		text = _read(path)
+		if text.count("\n") <= MEMLOG_MAX_LINES:
+			return
+		limit = (time.time() if now is None else now) - MEMLOG_KEEP
+		keep = []
+		for l in text.splitlines():
+			parts = l.split()
+			try:
+				t = int(parts[1] if parts[0] == "R" else parts[0])
+			except (IndexError, ValueError):
+				continue
+			if t >= limit:
+				keep.append(l + "\n")
+		tmp = path + ".tmp"
+		with open(tmp, "w") as f:
+			f.writelines(keep)
+		os.rename(tmp, path)
+	except Exception as e:
+		print("[SimpleSwapManager] memory log: %s" % e)
+
+
+def growth_per_day(samples, pid, now, window=GROWTH_WINDOW, min_span=GROWTH_MIN_SPAN):
+	"""How fast enigma2 (process pid) grows: kB per day from a straight line through the samples
+	of the last window, or None while there is not enough data (fewer than min_span seconds)."""
+	pts = [(s["time"], s["kb"]) for s in samples if s["pid"] == pid and now - window <= s["time"] <= now]
+	if len(pts) < 3 or pts[-1][0] - pts[0][0] < min_span:
+		return None
+	n = float(len(pts))
+	mt = sum(t for t, v in pts) / n
+	mv = sum(v for t, v in pts) / n
+	den = sum((t - mt) ** 2 for t, v in pts)
+	if den <= 0:
+		return None
+	slope = sum((t - mt) * (v - mv) for t, v in pts) / den  # kB per second
+	return slope * 86400
+
+
+def growth_by_state(samples, max_gap=3 * MEMLOG_INTERVAL):
+	"""Growth of enigma2 split by what the receiver was doing: {state: (kB, seconds)}.
+	Each step between two samples of the same enigma2 counts for the state stored with the later one
+	(the state that was most common in that half hour). Gaps (receiver off) are left out."""
+	result = {}
+	for a, b in zip(samples, samples[1:]):
+		dt = b["time"] - a["time"]
+		if a["pid"] != b["pid"] or dt <= 0 or dt > max_gap:
+			continue
+		kb, secs = result.get(b["state"], (0, 0))
+		result[b["state"]] = (kb + b["kb"] - a["kb"], secs + dt)
+	return result
+
+
+def daily_ranges(samples, days=7):
+	"""[(day 'YYYY-MM-DD', min kB, max kB)] of the last days with samples, newest first."""
+	byday = {}
+	for s in samples:
+		day = time.strftime("%Y-%m-%d", time.localtime(s["time"]))
+		lo, hi = byday.get(day, (s["kb"], s["kb"]))
+		byday[day] = (min(lo, s["kb"]), max(hi, s["kb"]))
+	return [(d, byday[d][0], byday[d][1]) for d in sorted(byday, reverse=True)[:days]]
+
+
+def days_until(used_kb, limit_kb, kb_per_day):
+	"""Days until the limit is reached at the current growth, or None (not growing / already over)."""
+	if not kb_per_day or kb_per_day <= 0 or used_kb >= limit_kb:
+		return None
+	return (limit_kb - used_kb) / float(kb_per_day)
+
+
+def guard_decision(mode, used_kb, total_kb, limit_pct, standby_secs, busy, now, last_warn=0, last_restart=0):
+	"""What the memory watch should do now: 'restart', 'warn' or None.
+
+	mode: 'off', 'warn' or 'auto'; used_kb: enigma2 (RAM + swap); total_kb: RAM + swap;
+	standby_secs: seconds in standby, None when the receiver is in use;
+	busy: a recording, a stream or a timer soon - never restart then.
+	The GUI is only restarted automatically in standby: never while someone is watching."""
+	if mode not in ("warn", "auto") or not total_kb or used_kb * 100 < total_kb * limit_pct:
+		return None
+	if standby_secs is not None:
+		if mode == "auto" and not busy and standby_secs >= GUARD_STANDBY_MIN \
+				and not (0 <= now - last_restart < GUARD_RESTART_GAP):
+			return "restart"
+		return None  # nobody would see a warning in standby: it comes when the receiver is used again
+	if 0 <= now - last_warn < GUARD_WARN_REPEAT:
+		return None
+	return "warn"
+
+
 def read_swaps():
 	"""Return list of active swap areas from /proc/swaps."""
 	result = []

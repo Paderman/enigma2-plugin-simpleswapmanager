@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.2.0 – 2026-12-19
+
+- New: **memory watch** for enigma2 itself. If enigma2 keeps growing over days (a memory leak in the
+  GUI, a player or a plugin), RAM and swap fill up until the kernel ends programs; emptying caches
+  does not help, only a restart of the GUI gives the memory back
+  - main screen: new row "Enigma2" (RAM + swapped out) with a mark at the limit and the growth per day
+  - settings: "Memory watch" (off / warn only / warn and restart in standby, default: warn only),
+    "Limit for enigma2" (50-80 % of RAM + swap, default 60 %), "Memory log" (on)
+  - automatic restart only after ten minutes in standby, never during a recording, a stream or
+    shortly before a timer, at most every twelve hours; afterwards the receiver goes back to standby
+  - new screen "Memory of enigma2" (OK menu or settings): current use, growth per day, when the
+    limit will be reached, growth per activity (IPTV, TV, media playback, standby), last restart,
+    lowest / highest value per day, and a key to restart the GUI
+  - "Files in RAM (tmpfs)": files in /tmp and other RAM file systems also use memory, and a GUI
+    restart does not free it; shown with the share of the RAM (orange from 10 %, red from 25 %) and the
+    largest files. Nothing is deleted automatically
+  - log: one value every 30 minutes in `/etc/enigma2/simpleswapmanager.mem`, one week, removed
+    together with the plugin
+- Shared look with the author's other Enigma2 plugins: colours, list rows, badges, bars and the selection
+  dialog now come from the common module `pmstyle.py` (no change in function)
+- Selection dialogs: slightly more compact layout; headings in lists are skipped when moving
+- Lists show the slim, rounded scroll bar of the common style; long window titles no longer wrap
+  into an invisible second line
+
 ## 1.1.1 – 2026-11-04
 
 - Manual update check: "Check for updates now" in the settings asks GitHub right away and shows

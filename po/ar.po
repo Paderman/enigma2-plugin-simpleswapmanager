@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimpleSwapManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-04 01:43+0100\n"
+"POT-Creation-Date: 2026-12-19 05:01+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0000\n"
 "Last-Translator: Claude (AI translation, corrections welcome)\n"
 "Language-Team: ar\n"
@@ -22,11 +22,62 @@ msgstr "الإضافات وقائمة أجهزة التخزين"
 msgid "Plugin browser only"
 msgstr "متصفح الإضافات فقط"
 
+msgid "Off"
+msgstr "إيقاف"
+
+msgid "Warn only"
+msgstr "تحذير فقط"
+
+msgid "Warn, restart in standby"
+msgstr "تحذير، وإعادة التشغيل في وضع الاستعداد"
+
 msgid "Simple Swap Manager"
 msgstr "Simple Swap Manager"
 
 msgid "Create and manage swap files"
 msgstr "إنشاء ملفات التبديل وإدارتها"
+
+msgid "OK  Select     EXIT  Back"
+msgstr "OK  اختيار     EXIT  رجوع"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "OK  Refresh     ▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "‹ ›  Change     OK  Change / open     EXIT  Back"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "On"
+msgstr "تشغيل"
+
+msgid "Discard changes"
+msgstr ""
+
+msgid "Back to the settings"
+msgstr ""
+
+msgid "Save changes?"
+msgstr ""
+
+msgid "Some settings were changed."
+msgstr ""
 
 msgid "Hard disk"
 msgstr "القرص الصلب"
@@ -39,15 +90,6 @@ msgstr "بطاقة SD"
 
 msgid "Internal flash"
 msgstr "الذاكرة الداخلية (فلاش)"
-
-msgid "OK  Select     EXIT  Back"
-msgstr "OK  اختيار     EXIT  رجوع"
-
-msgid "OK"
-msgstr "OK"
-
-msgid "Cancel"
-msgstr "إلغاء"
 
 msgid ""
 "The zram device could not be created. This kernel probably does not support "
@@ -135,8 +177,7 @@ msgid ""
 "The kernel decides which memory features are available. It is part of the "
 "image and cannot be changed by a plugin."
 msgstr ""
-"تحدد النواة وظائف الذاكرة المتاحة. وهي جزء من الصورة ولا يمكن لإضافة "
-"تغييرها."
+"تحدد النواة وظائف الذاكرة المتاحة. وهي جزء من الصورة ولا يمكن لإضافة تغييرها."
 
 msgid "Python"
 msgstr "Python"
@@ -182,8 +223,7 @@ msgid ""
 "zram compresses swapped out memory inside the RAM (about 2-3:1) - no drive "
 "needed."
 msgstr ""
-"يضغط zram الذاكرة المُبدَّلة داخل RAM مباشرة (حوالي 2-3:1) - بدون وحدة "
-"تخزين."
+"يضغط zram الذاكرة المُبدَّلة داخل RAM مباشرة (حوالي 2-3:1) - بدون وحدة تخزين."
 
 msgid "zram (compressed RAM)"
 msgstr "zram (ذاكرة مضغوطة)"
@@ -236,8 +276,7 @@ msgstr "إعدادات النواة"
 msgid ""
 "/proc/config.gz lets the plugin see exactly which features the kernel was "
 "built with."
-msgstr ""
-"يتيح /proc/config.gz للإضافة معرفة الوظائف التي بُنيت بها النواة بدقة."
+msgstr "يتيح /proc/config.gz للإضافة معرفة الوظائف التي بُنيت بها النواة بدقة."
 
 msgid "Swappiness"
 msgstr "Swappiness"
@@ -249,14 +288,187 @@ msgstr "حجم الصفحة"
 msgid "%d bytes"
 msgstr "%d بايت"
 
+msgid "being measured (needs 6 hours)"
+msgstr "قيد القياس (يلزم 6 ساعات)"
+
+msgid "not growing"
+msgstr "لا يزداد"
+
+#, python-format
+msgid "+%s per day"
+msgstr "+%s يوميًا"
+
+msgid "Restart GUI?"
+msgstr "إعادة تشغيل الواجهة؟"
+
+#, python-format
+msgid ""
+"enigma2 uses %s. A restart of the GUI gives this memory back; it takes about "
+"20 seconds. Running recordings are not interrupted: you are asked first."
+msgstr ""
+"يستخدم enigma2 مقدار %s. إعادة تشغيل الواجهة تحرر هذه الذاكرة وتستغرق نحو 20 "
+"ثانية. لا تنقطع التسجيلات الجارية: يظهر سؤال أولًا."
+
+msgid "Restart now"
+msgstr "إعادة التشغيل الآن"
+
+msgid "Memory of enigma2"
+msgstr "ذاكرة enigma2"
+
+msgid "Restart GUI"
+msgstr "إعادة تشغيل الواجهة"
+
+msgid "enigma2 now"
+msgstr "enigma2 الآن"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM + swap"
+msgstr "%(used)s  ·  %(pct)d %% من RAM + التبديل"
+
+msgid ""
+"Memory that enigma2 itself uses, in RAM and swapped out. It includes all "
+"plugins, the skin, the EPG and the players. Emptying caches does not make it "
+"smaller; only a restart of the GUI does."
+msgstr ""
+"الذاكرة التي يستخدمها enigma2 نفسه، في RAM ومنقولة إلى التبديل. تشمل جميع "
+"الإضافات والواجهة الرسومية (skin) ودليل البرامج والمشغلات. تفريغ ذاكرات "
+"التخزين المؤقت لا يقلصها؛ وحدها إعادة تشغيل الواجهة تفعل ذلك."
+
+msgid "Growth"
+msgstr "الزيادة"
+
+msgid ""
+"Measured over the last two days since the GUI was started. A few MB per day "
+"are normal (EPG, pictures). If enigma2 grows by 50 MB or more every day, a "
+"part of it does not give memory back (a memory leak)."
+msgstr ""
+"مقيسة خلال اليومين الأخيرين منذ تشغيل الواجهة. بضعة ميغابايتات يوميًا أمر "
+"طبيعي (دليل البرامج، الصور). إذا ازداد enigma2 بمقدار 50 ميغابايت أو أكثر كل "
+"يوم، فإن جزءًا منه لا يعيد الذاكرة (تسرب ذاكرة)."
+
+#, python-format
+msgid "reached in about %d days"
+msgstr "يُبلغ خلال نحو %d يومًا"
+
+msgid "Limit"
+msgstr "الحد"
+
+msgid ""
+"When enigma2 uses more than this share of RAM + swap, the memory watch "
+"becomes active. Can be changed in the settings."
+msgstr ""
+"عندما يستخدم enigma2 أكثر من هذه النسبة من RAM + التبديل، يعمل حارس الذاكرة. "
+"يمكن تغييره في الإعدادات."
+
+msgid "Memory watch"
+msgstr "حارس الذاكرة"
+
+msgid ""
+"Warn only: a message suggests restarting the GUI.\n"
+"Warn, restart in standby: in addition, the GUI is restarted automatically "
+"after ten minutes in standby, never during a recording or shortly before a "
+"timer. Afterwards the receiver goes back to standby."
+msgstr ""
+"تحذير فقط: تقترح رسالة إعادة تشغيل الواجهة.\n"
+"تحذير، وإعادة التشغيل في وضع الاستعداد: إضافة إلى ذلك تُعاد تشغيل الواجهة "
+"تلقائيًا بعد عشر دقائق في وضع الاستعداد، وليس أبدًا أثناء تسجيل أو قبل مؤقت "
+"بقليل. بعدها يعود جهاز الاستقبال إلى وضع الاستعداد."
+
+msgid "no files"
+msgstr "لا توجد ملفات"
+
+msgid "Files in RAM (tmpfs)"
+msgstr "ملفات في RAM (tmpfs)"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM"
+msgstr "%(used)s  ·  %(pct)d %% من RAM"
+
+msgid ""
+"Files in /tmp and other file systems in RAM (tmpfs) use memory like programs "
+"do. A restart of the GUI does not free it, only deleting the files or "
+"restarting the receiver. Plugins may still need them, so nothing is deleted "
+"automatically."
+msgstr "تشغل الملفات في /tmp وفي أنظمة الملفات الأخرى الموجودة في RAM (tmpfs) الذاكرة مثل البرامج. إعادة تشغيل الواجهة لا تحررها، بل فقط حذف الملفات أو إعادة تشغيل جهاز الاستقبال. قد تحتاجها الإضافات بعد، لذلك لا يُحذف شيء تلقائيًا."
+
+#, python-format
+msgid "Largest: %s"
+msgstr "الأكبر: %s"
+
+msgid "Memory log"
+msgstr "سجل الذاكرة"
+
+msgid "off"
+msgstr "إيقاف"
+
+msgid ""
+"Without the log, growth and history cannot be shown. It can be switched on "
+"in the settings."
+msgstr ""
+"بدون السجل لا يمكن عرض الزيادة والسجل التاريخي. يمكن تشغيله في الإعدادات."
+
+msgid ""
+"How much enigma2 grew while the receiver was doing this (last 7 days). If it "
+"grows mainly during one activity, the cause is there - for IPTV, for "
+"example, the player for streams."
+msgstr ""
+"مقدار زيادة enigma2 بينما كان جهاز الاستقبال يقوم بهذا (آخر 7 أيام). إذا "
+"كانت الزيادة أساسًا أثناء نشاط واحد، فالسبب هناك – في IPTV مثلًا مشغل البث."
+
+msgid "While watching IPTV"
+msgstr "أثناء مشاهدة IPTV"
+
+msgid "While watching TV"
+msgstr "أثناء مشاهدة التلفاز"
+
+msgid "During media playback"
+msgstr "أثناء تشغيل الوسائط"
+
+msgid "In standby"
+msgstr "في وضع الاستعداد"
+
+msgid "Other"
+msgstr "أخرى"
+
+#, python-format
+msgid "%(kb)s in %(hours)d h"
+msgstr "%(kb)s في %(hours)d ساعة"
+
+msgid "automatically"
+msgstr "تلقائيًا"
+
+msgid "from the plugin"
+msgstr "من الإضافة"
+
+msgid "Last GUI restart"
+msgstr "آخر إعادة تشغيل للواجهة"
+
+#, python-format
+msgid ""
+"Last restart of the GUI by the memory watch or from the plugin. enigma2 used "
+"%s before."
+msgstr ""
+"آخر إعادة تشغيل للواجهة بواسطة حارس الذاكرة أو من الإضافة. كان enigma2 "
+"يستخدم قبلها %s."
+
+msgid ""
+"Lowest and highest value of enigma2 on that day. After a restart of the GUI "
+"it starts low again."
+msgstr ""
+"أدنى وأعلى قيمة لـ enigma2 في ذلك اليوم. بعد إعادة تشغيل الواجهة تبدأ منخفضة "
+"من جديد."
+
+msgid "History"
+msgstr "السجل التاريخي"
+
+msgid "first value in 30 minutes"
+msgstr "أول قيمة بعد 30 دقيقة"
+
+msgid "The memory watch writes one value every 30 minutes and keeps one week."
+msgstr "يسجل حارس الذاكرة قيمة كل 30 دقيقة ويحتفظ بأسبوع واحد."
+
 msgid "Simple Swap Manager settings"
 msgstr "إعدادات Simple Swap Manager"
-
-msgid "Save"
-msgstr "حفظ"
-
-msgid "Off"
-msgstr "إيقاف"
 
 msgid "Swap file at startup"
 msgstr "ملف التبديل عند بدء التشغيل"
@@ -265,8 +477,8 @@ msgid ""
 "This swap file is activated automatically every time the receiver starts. "
 "The plugin waits up to three minutes for the storage device to be mounted."
 msgstr ""
-"يُفعَّل ملف التبديل هذا تلقائيًا في كل مرة يبدأ فيها الجهاز. تنتظر الإضافة "
-"حتى ثلاث دقائق ليتم تركيب وحدة التخزين."
+"يُفعَّل ملف التبديل هذا تلقائيًا في كل مرة يبدأ فيها الجهاز. تنتظر الإضافة حتى "
+"ثلاث دقائق ليتم تركيب وحدة التخزين."
 
 #, python-format
 msgid ""
@@ -290,8 +502,8 @@ msgstr "ضغط zram"
 
 msgid ""
 "Compression algorithm for the compressed RAM swap. lz4 is fastest, zstd "
-"compresses best but needs more CPU. A change takes effect the next time zram"
-" is set up."
+"compresses best but needs more CPU. A change takes effect the next time zram "
+"is set up."
 msgstr ""
 "خوارزمية الضغط للتبديل المضغوط في RAM. lz4 هو الأسرع، وzstd يضغط بشكل أفضل "
 "لكنه يستهلك المعالج أكثر. يسري التغيير عند إعداد zram في المرة القادمة."
@@ -303,8 +515,80 @@ msgstr "zram عند بدء التشغيل"
 msgid "Set up the compressed RAM swap (%s) every time the receiver starts."
 msgstr "إعداد التبديل المضغوط في RAM (%s) في كل مرة يبدأ فيها الجهاز."
 
-msgid "On"
-msgstr "تشغيل"
+msgid ""
+"Watches the memory of enigma2 itself. If it keeps growing, RAM and swap fill "
+"up over days until the kernel ends programs; only a restart of the GUI gives "
+"the memory back."
+msgstr ""
+"يراقب ذاكرة enigma2 نفسه. إذا كانت تزداد باستمرار، تمتلئ RAM والتبديل خلال "
+"أيام حتى تنهي النواة برامج؛ وحدها إعادة تشغيل الواجهة تعيد الذاكرة."
+
+msgid ""
+"Warn, restart in standby: restarts the GUI after ten minutes in standby, "
+"never during a recording or shortly before a timer."
+msgstr ""
+"تحذير، وإعادة التشغيل في وضع الاستعداد: يعيد تشغيل الواجهة بعد عشر دقائق في "
+"وضع الاستعداد، وليس أبدًا أثناء تسجيل أو قبل مؤقت بقليل."
+
+msgid "Limit for enigma2"
+msgstr "الحد لـ enigma2"
+
+#, python-format
+msgid ""
+"The memory watch becomes active when enigma2 uses more than this share of "
+"RAM + swap (%s). Without a swap file, the limit is reached sooner."
+msgstr ""
+"يعمل حارس الذاكرة عندما يستخدم enigma2 أكثر من هذه النسبة من RAM + التبديل "
+"(%s). بدون ملف تبديل يُبلغ الحد أسرع."
+
+#, python-format
+msgid ""
+"Writes the memory of enigma2 every 30 minutes into a small file (%s, one "
+"week). It shows how fast enigma2 grows and during which activity - this "
+"helps to find the cause."
+msgstr ""
+"يكتب ذاكرة enigma2 كل 30 دقيقة في ملف صغير (%s، أسبوع واحد). يظهر فيه مدى "
+"سرعة زيادة enigma2 وأثناء أي نشاط – وهذا يساعد على إيجاد السبب."
+
+msgid ""
+"Shows how much memory enigma2 uses, how fast it grows and while doing what. "
+"A restart of the GUI is possible there. Press OK to open."
+msgstr ""
+"يعرض مقدار الذاكرة التي يستخدمها enigma2 وسرعة زيادتها وأثناء ماذا. يمكن "
+"هناك أيضًا إعادة تشغيل الواجهة. اضغط OK للفتح."
+
+msgid "Open"
+msgstr "فتح"
+
+msgid "Check for updates"
+msgstr "البحث عن تحديثات"
+
+#, python-format
+msgid ""
+"When the plugin is opened, it asks GitHub at most once a day whether a new "
+"version exists, and shows a hint at the top. Only your IP address is "
+"transmitted; nothing is installed automatically. Downloads: %s"
+msgstr ""
+"عند فتح الإضافة، تسأل GitHub مرة واحدة يوميًا على الأكثر عن وجود إصدار جديد، "
+"وتعرض تنبيهًا في الأعلى. يتم إرسال عنوان IP فقط، ولا يُثبَّت أي شيء تلقائيًا. "
+"التنزيلات: %s"
+
+msgid "Check for updates now"
+msgstr "البحث عن تحديثات الآن"
+
+msgid ""
+"Asks GitHub right away whether a new version is available, also when the "
+"automatic check is off. Only your IP address is transmitted; nothing is "
+"installed automatically."
+msgstr ""
+"يسأل GitHub فورًا عمّا إذا كان هناك إصدار جديد، حتى عندما يكون البحث التلقائي "
+"متوقفًا. يتم إرسال عنوان IP فقط، ولا يُثبَّت أي شيء تلقائيًا."
+
+msgid "Check now"
+msgstr "ابحث الآن"
+
+msgid "Checking..."
+msgstr "جارٍ البحث..."
 
 msgid "Show plugin in"
 msgstr "عرض الإضافة في"
@@ -322,9 +606,6 @@ msgid ""
 msgstr ""
 "يعرض ما يدعمه هذا الجهاز: النواة وzram وzswap ووحدات التخزين. اضغط OK للفتح."
 
-msgid "Open"
-msgstr "فتح"
-
 msgid "Uninstall plugin..."
 msgstr "إلغاء تثبيت الإضافة..."
 
@@ -332,11 +613,33 @@ msgid ""
 "Removes Simple Swap Manager from this receiver. You can choose whether the "
 "swap space is kept or deleted."
 msgstr ""
-"يزيل Simple Swap Manager من هذا الجهاز. يمكنك اختيار الاحتفاظ بمساحة التبديل"
-" أو حذفها."
+"يزيل Simple Swap Manager من هذا الجهاز. يمكنك اختيار الاحتفاظ بمساحة التبديل "
+"أو حذفها."
 
 msgid "Uninstall"
 msgstr "إلغاء التثبيت"
+
+msgid ""
+"GitHub could not be reached. Please check the internet connection and try "
+"again later."
+msgstr ""
+"تعذّر الوصول إلى GitHub. يُرجى التحقق من الاتصال بالإنترنت والمحاولة لاحقًا."
+
+#, python-format
+msgid "Update available: v%s"
+msgstr "تحديث متاح: v%s"
+
+#, python-format
+msgid ""
+"Simple Swap Manager %(new)s is available (installed: %(old)s).\n"
+"Download: %(url)s"
+msgstr ""
+"يتوفر Simple Swap Manager %(new)s (المثبَّت: %(old)s).\n"
+"التنزيل: %(url)s"
+
+#, python-format
+msgid "Simple Swap Manager is up to date (v%s)."
+msgstr "Simple Swap Manager محدَّث (v%s)."
 
 msgid "Uninstall Simple Swap Manager"
 msgstr "إلغاء تثبيت Simple Swap Manager"
@@ -367,8 +670,8 @@ msgstr "الذاكرة الحرة غير كافية"
 
 #, python-format
 msgid ""
-"%s are currently stored in this swap space, but there is not enough free RAM"
-" to take it back. Close some plugins or restart the GUI first."
+"%s are currently stored in this swap space, but there is not enough free RAM "
+"to take it back. Close some plugins or restart the GUI first."
 msgstr ""
 "تحتوي مساحة التبديل هذه حاليًا على %s، لكن الذاكرة الحرة غير كافية "
 "لاستعادتها. أغلق بعض الإضافات أو أعد تشغيل الواجهة أولًا."
@@ -391,6 +694,9 @@ msgstr "التبديل"
 msgid "Total"
 msgstr "الإجمالي"
 
+msgid "Enigma2"
+msgstr "Enigma2"
+
 msgid "CPU"
 msgstr "المعالج"
 
@@ -411,12 +717,34 @@ msgstr ""
 msgid "Create"
 msgstr "إنشاء"
 
-msgid "Settings"
-msgstr "الإعدادات"
-
 #, python-format
 msgid "Out of memory %d times since start - INFO for details"
 msgstr "نفدت الذاكرة %d مرة منذ التشغيل - التفاصيل عبر INFO"
+
+msgid "Yes, check for updates"
+msgstr "نعم، ابحث عن تحديثات"
+
+msgid "At most once a day, when the plugin is opened"
+msgstr "مرة واحدة يوميًا على الأكثر عند فتح الإضافة"
+
+msgid "No"
+msgstr "لا"
+
+msgid "Can be switched on later in the settings"
+msgstr "يمكن تفعيله لاحقًا من الإعدادات"
+
+msgid "Check for updates?"
+msgstr "البحث عن تحديثات؟"
+
+msgid ""
+"Simple Swap Manager can ask GitHub whether a new version is available. Only "
+"the IP address of this receiver is transmitted; nothing is installed "
+"automatically.\n"
+"This can be changed at any time in the settings."
+msgstr ""
+"يمكن لـ Simple Swap Manager أن يسأل GitHub عن توفر إصدار جديد. يتم إرسال "
+"عنوان IP لهذا الجهاز فقط، ولا يُثبَّت أي شيء تلقائيًا.\n"
+"يمكن تغيير ذلك في أي وقت من الإعدادات."
 
 #, python-format
 msgid "%s of %s used"
@@ -439,6 +767,10 @@ msgstr "بدء التشغيل: إيقاف"
 #, python-format
 msgid "zram: %s"
 msgstr "zram: %s"
+
+#, python-format
+msgid "limit %s"
+msgstr "الحد %s"
 
 #, python-format
 msgid "Swap in: %s/s, out: %s/s"
@@ -469,17 +801,21 @@ msgstr "عند البدء"
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted - press YELLOW for compressed RAM (zram)."
+"No external drive with a Linux file system (ext4, ...) is mounted - press "
+"YELLOW for compressed RAM (zram)."
 msgstr ""
 "لم يُعثر على مساحة تبديل.\n"
-"لا يوجد محرك خارجي بنظام ملفات Linux (ext4 ...) - اضغط الأصفر للذاكرة المضغوطة (zram)."
+"لا يوجد محرك خارجي بنظام ملفات Linux (ext4 ...) - اضغط الأصفر للذاكرة "
+"المضغوطة (zram)."
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted. Connect a USB drive or hard disk and mount it in the image's drive settings."
+"No external drive with a Linux file system (ext4, ...) is mounted. Connect a "
+"USB drive or hard disk and mount it in the image's drive settings."
 msgstr ""
 "لم يُعثر على مساحة تبديل.\n"
-"لا يوجد محرك خارجي بنظام ملفات Linux (ext4 ...). وصّل محرك USB أو قرصًا صلبًا واربطه من إعدادات الأقراص في النظام."
+"لا يوجد محرك خارجي بنظام ملفات Linux (ext4 ...). وصّل محرك USB أو قرصًا صلبًا "
+"واربطه من إعدادات الأقراص في النظام."
 
 #, python-format
 msgid "%s RAM"
@@ -543,6 +879,9 @@ msgstr "إزالة ملف التبديل وتحرير مساحة القرص"
 msgid "Create new swap file"
 msgstr "إنشاء ملف تبديل جديد"
 
+msgid "Growth, history, restart the GUI"
+msgstr "الزيادة، السجل، إعادة تشغيل الواجهة"
+
 msgid "What this receiver supports"
 msgstr "ما يدعمه هذا الجهاز"
 
@@ -605,17 +944,11 @@ msgstr "حذف ملف التبديل؟"
 msgid "%s (%s) will be deactivated and deleted."
 msgstr "سيتم إيقاف %s (%s) وحذفه."
 
-msgid "Restart GUI?"
-msgstr "إعادة تشغيل الواجهة؟"
-
 msgid ""
 "The plugin is unloaded completely after restarting the GUI. Restart now?"
 msgstr ""
 "لا تُزال الإضافة من الذاكرة بالكامل إلا بعد إعادة تشغيل الواجهة. إعادة "
 "التشغيل الآن؟"
-
-msgid "Restart now"
-msgstr "إعادة التشغيل الآن"
 
 msgid "Later"
 msgstr "لاحقًا"
@@ -658,6 +991,13 @@ msgstr "موصى به"
 msgid "FULL"
 msgstr "ممتلئ"
 
+#, python-format
+msgid "swap file %s"
+msgstr "ملف سواب %s"
+
+msgid "EXISTS"
+msgstr "موجود"
+
 msgid ""
 "Where should the swap file be stored?\n"
 "A hard disk or USB drive is best; internal flash wears out faster."
@@ -667,10 +1007,16 @@ msgstr ""
 
 msgid ""
 "Where should the swap space be created?\n"
-"zram compresses memory inside the RAM; it can be combined with a swap file on a drive."
+"zram compresses memory inside the RAM; it can be combined with a swap file "
+"on a drive."
 msgstr ""
 "أين تُنشأ مساحة التبديل؟\n"
 "يضغط zram الذاكرة داخل RAM؛ ويمكن دمجه مع ملف تبديل على وحدة تخزين."
+
+#, python-format
+msgid ""
+"A drive marked %s already has a swap file; choosing it changes the size."
+msgstr "القرص المعلَّم بـ %s يحتوي بالفعل على ملف سواب؛ اختياره يغيّر الحجم."
 
 msgid "Create swap file  1/2"
 msgstr "إنشاء ملف تبديل  1/2"
@@ -709,11 +1055,14 @@ msgid "Use SD card?"
 msgstr "استخدام بطاقة SD؟"
 
 msgid ""
-"Swapping writes to the card again and again, so SD cards wear out faster. A USB drive or hard disk is recommended.\n"
+"Swapping writes to the card again and again, so SD cards wear out faster. A "
+"USB drive or hard disk is recommended.\n"
 "If you use the card: a low swappiness (10-20) keeps the writes to a minimum."
 msgstr ""
-"يكتب التبديل على البطاقة مرارًا وتكرارًا، لذا تبلى بطاقات SD أسرع. يُنصح بمحرك USB أو قرص صلب.\n"
-"إذا استخدمت البطاقة: قيمة Swappiness منخفضة (10-20) تقلل الكتابة إلى الحد الأدنى."
+"يكتب التبديل على البطاقة مرارًا وتكرارًا، لذا تبلى بطاقات SD أسرع. يُنصح بمحرك "
+"USB أو قرص صلب.\n"
+"إذا استخدمت البطاقة: قيمة Swappiness منخفضة (10-20) تقلل الكتابة إلى الحد "
+"الأدنى."
 
 msgid "Use SD card anyway"
 msgstr "استخدام بطاقة SD رغم ذلك"
@@ -763,8 +1112,8 @@ msgid "%s already exists and is not a swap file. Please remove it first."
 msgstr "%s موجود بالفعل وليس ملف تبديل. يرجى إزالته أولًا."
 
 msgid ""
-"The existing swap file is in use and there is not enough free RAM to replace"
-" it."
+"The existing swap file is in use and there is not enough free RAM to replace "
+"it."
 msgstr "ملف التبديل الحالي قيد الاستخدام ولا توجد ذاكرة حرة كافية لاستبداله."
 
 #, python-format
@@ -843,7 +1192,8 @@ msgstr "ذاكرة مضغوطة (zram)  2/2"
 #, python-format
 msgid ""
 "Select the size of the compressed swap (RAM: %s).\n"
-"The memory is only used when data is actually swapped out; about half the RAM is a good value."
+"The memory is only used when data is actually swapped out; about half the "
+"RAM is a good value."
 msgstr ""
 "اختر حجم التبديل المضغوط (RAM: %s).\n"
 "لا تُستخدم الذاكرة إلا عند تبديل البيانات فعلًا؛ نصف RAM تقريبًا قيمة جيدة."
@@ -887,72 +1237,30 @@ msgstr "إزالة zram؟"
 msgid ""
 "The compressed RAM swap will be deactivated and will no longer be set up at "
 "startup."
+msgstr "سيتم إيقاف التبديل المضغوط في RAM ولن يُعَدّ بعد الآن عند بدء التشغيل."
+
+#, python-format
+msgid ""
+"enigma2 uses %(used)s of %(total)s (RAM + swap) and keeps growing. A restart "
+"of the GUI gives the memory back (about 20 seconds)."
 msgstr ""
-"سيتم إيقاف التبديل المضغوط في RAM ولن يُعَدّ بعد الآن عند بدء التشغيل."
-
-msgid "Check for updates"
-msgstr "البحث عن تحديثات"
-
-#, python-format
-msgid "When the plugin is opened, it asks GitHub at most once a day whether a new version exists, and shows a hint at the top. Only your IP address is transmitted; nothing is installed automatically. Downloads: %s"
-msgstr "عند فتح الإضافة، تسأل GitHub مرة واحدة يوميًا على الأكثر عن وجود إصدار جديد، وتعرض تنبيهًا في الأعلى. يتم إرسال عنوان IP فقط، ولا يُثبَّت أي شيء تلقائيًا. التنزيلات: %s"
-
-#, python-format
-msgid "Update available: v%s"
-msgstr "تحديث متاح: v%s"
-
-msgid "Check for updates?"
-msgstr "البحث عن تحديثات؟"
+"يستخدم enigma2 مقدار %(used)s من %(total)s (RAM + التبديل) ويستمر في "
+"الزيادة. إعادة تشغيل الواجهة تحرر الذاكرة (نحو 20 ثانية)."
 
 msgid ""
-"Simple Swap Manager can ask GitHub whether a new version is available. Only the IP address of this receiver is transmitted; nothing is installed automatically.\n"
-"This can be changed at any time in the settings."
+"Otherwise the GUI is restarted the next time the receiver is in standby."
 msgstr ""
-"يمكن لـ Simple Swap Manager أن يسأل GitHub عن توفر إصدار جديد. يتم إرسال عنوان IP لهذا الجهاز فقط، ولا يُثبَّت أي شيء تلقائيًا.\n"
-"يمكن تغيير ذلك في أي وقت من الإعدادات."
+"وإلا ستُعاد تشغيل الواجهة في المرة القادمة التي يكون فيها جهاز الاستقبال في "
+"وضع الاستعداد."
 
-msgid "Yes, check for updates"
-msgstr "نعم، ابحث عن تحديثات"
+msgid "Restart GUI now"
+msgstr "إعادة تشغيل الواجهة الآن"
 
-msgid "At most once a day, when the plugin is opened"
-msgstr "مرة واحدة يوميًا على الأكثر عند فتح الإضافة"
+msgid "Recordings are not interrupted: you are asked first"
+msgstr "لا تنقطع التسجيلات: يظهر سؤال أولًا"
 
-msgid "No"
-msgstr "لا"
+msgid "Asks again in six hours"
+msgstr "يسأل مجددًا بعد ست ساعات"
 
-msgid "Can be switched on later in the settings"
-msgstr "يمكن تفعيله لاحقًا من الإعدادات"
-
-msgid "EXISTS"
-msgstr "موجود"
-
-#, python-format
-msgid "swap file %s"
-msgstr "ملف سواب %s"
-
-#, python-format
-msgid "A drive marked %s already has a swap file; choosing it changes the size."
-msgstr "القرص المعلَّم بـ %s يحتوي بالفعل على ملف سواب؛ اختياره يغيّر الحجم."
-
-msgid "Check for updates now"
-msgstr "البحث عن تحديثات الآن"
-
-msgid "Check now"
-msgstr "ابحث الآن"
-
-msgid "Checking..."
-msgstr "جارٍ البحث..."
-
-msgid "Asks GitHub right away whether a new version is available, also when the automatic check is off. Only your IP address is transmitted; nothing is installed automatically."
-msgstr "يسأل GitHub فورًا عمّا إذا كان هناك إصدار جديد، حتى عندما يكون البحث التلقائي متوقفًا. يتم إرسال عنوان IP فقط، ولا يُثبَّت أي شيء تلقائيًا."
-
-msgid "GitHub could not be reached. Please check the internet connection and try again later."
-msgstr "تعذّر الوصول إلى GitHub. يُرجى التحقق من الاتصال بالإنترنت والمحاولة لاحقًا."
-
-#, python-format
-msgid "Simple Swap Manager %(new)s is available (installed: %(old)s).\nDownload: %(url)s"
-msgstr "يتوفر Simple Swap Manager %(new)s (المثبَّت: %(old)s).\nالتنزيل: %(url)s"
-
-#, python-format
-msgid "Simple Swap Manager is up to date (v%s)."
-msgstr "Simple Swap Manager محدَّث (v%s)."
+msgid "Memory almost full"
+msgstr "الذاكرة ممتلئة تقريبًا"

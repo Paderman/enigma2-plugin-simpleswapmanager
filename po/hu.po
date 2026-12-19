@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimpleSwapManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-04 01:43+0100\n"
+"POT-Creation-Date: 2026-12-19 05:01+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0000\n"
 "Last-Translator: Claude (AI translation, corrections welcome)\n"
 "Language-Team: hu\n"
@@ -22,11 +22,62 @@ msgstr "Bővítmények és tárolók menü"
 msgid "Plugin browser only"
 msgstr "Csak bővítményböngésző"
 
+msgid "Off"
+msgstr "Ki"
+
+msgid "Warn only"
+msgstr "Csak figyelmeztetés"
+
+msgid "Warn, restart in standby"
+msgstr "Figyelmeztetés, újraindítás készenlétben"
+
 msgid "Simple Swap Manager"
 msgstr "Simple Swap Manager"
 
 msgid "Create and manage swap files"
 msgstr "Lapozófájlok létrehozása és kezelése"
+
+msgid "OK  Select     EXIT  Back"
+msgstr "OK  Kiválasztás     EXIT  Vissza"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Cancel"
+msgstr "Mégse"
+
+msgid "OK  Refresh     ▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "‹ ›  Change     OK  Change / open     EXIT  Back"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Save"
+msgstr "Mentés"
+
+msgid "Settings"
+msgstr "Beállítások"
+
+msgid "On"
+msgstr "Be"
+
+msgid "Discard changes"
+msgstr ""
+
+msgid "Back to the settings"
+msgstr ""
+
+msgid "Save changes?"
+msgstr ""
+
+msgid "Some settings were changed."
+msgstr ""
 
 msgid "Hard disk"
 msgstr "Merevlemez"
@@ -39,15 +90,6 @@ msgstr "SD-kártya"
 
 msgid "Internal flash"
 msgstr "Belső flash"
-
-msgid "OK  Select     EXIT  Back"
-msgstr "OK  Kiválasztás     EXIT  Vissza"
-
-msgid "OK"
-msgstr "OK"
-
-msgid "Cancel"
-msgstr "Mégse"
 
 msgid ""
 "The zram device could not be created. This kernel probably does not support "
@@ -96,8 +138,8 @@ msgid ""
 "The kernel of this receiver (%s) was built without zram. A swap file on a "
 "drive is the best solution here."
 msgstr ""
-"A vevő kernele (%s) zram nélkül készült. Itt egy meghajtón lévő lapozófájl a"
-" legjobb megoldás."
+"A vevő kernele (%s) zram nélkül készült. Itt egy meghajtón lévő lapozófájl a "
+"legjobb megoldás."
 
 #, python-format
 msgid ""
@@ -259,14 +301,190 @@ msgstr "Lapméret"
 msgid "%d bytes"
 msgstr "%d bájt"
 
+msgid "being measured (needs 6 hours)"
+msgstr "mérés folyamatban (6 óra kell)"
+
+msgid "not growing"
+msgstr "nem nő"
+
+#, python-format
+msgid "+%s per day"
+msgstr "+%s naponta"
+
+msgid "Restart GUI?"
+msgstr "Újraindítja a GUI-t?"
+
+#, python-format
+msgid ""
+"enigma2 uses %s. A restart of the GUI gives this memory back; it takes about "
+"20 seconds. Running recordings are not interrupted: you are asked first."
+msgstr ""
+"Az enigma2 %s memóriát használ. A GUI újraindítása felszabadítja ezt a "
+"memóriát, és kb. 20 másodpercig tart. A folyamatban lévő felvételek nem "
+"szakadnak meg: előbb egy kérdés jön."
+
+msgid "Restart now"
+msgstr "Újraindítás most"
+
+msgid "Memory of enigma2"
+msgstr "Az enigma2 memóriája"
+
+msgid "Restart GUI"
+msgstr "GUI újraindítása"
+
+msgid "enigma2 now"
+msgstr "enigma2 most"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM + swap"
+msgstr "%(used)s  ·  a RAM + swap %(pct)d %%-a"
+
+msgid ""
+"Memory that enigma2 itself uses, in RAM and swapped out. It includes all "
+"plugins, the skin, the EPG and the players. Emptying caches does not make it "
+"smaller; only a restart of the GUI does."
+msgstr ""
+"A memória, amelyet maga az enigma2 használ, a RAM-ban és a swapba kiírva. "
+"Ide tartozik minden bővítmény, a skin, az EPG és a lejátszók. A "
+"gyorsítótárak ürítése nem csökkenti; csak a GUI újraindítása."
+
+msgid "Growth"
+msgstr "Növekedés"
+
+msgid ""
+"Measured over the last two days since the GUI was started. A few MB per day "
+"are normal (EPG, pictures). If enigma2 grows by 50 MB or more every day, a "
+"part of it does not give memory back (a memory leak)."
+msgstr ""
+"A GUI indítása óta eltelt utolsó két napra mérve. Napi néhány MB normális "
+"(EPG, képek). Ha az enigma2 naponta 50 MB-tal vagy többel nő, valamelyik "
+"része nem adja vissza a memóriát (memóriaszivárgás)."
+
+#, python-format
+msgid "reached in about %d days"
+msgstr "kb. %d nap múlva éri el"
+
+msgid "Limit"
+msgstr "Határ"
+
+msgid ""
+"When enigma2 uses more than this share of RAM + swap, the memory watch "
+"becomes active. Can be changed in the settings."
+msgstr ""
+"Ha az enigma2 a RAM + swap ennél nagyobb részét használja, a memóriaőr "
+"működésbe lép. A beállításokban módosítható."
+
+msgid "Memory watch"
+msgstr "Memóriaőr"
+
+msgid ""
+"Warn only: a message suggests restarting the GUI.\n"
+"Warn, restart in standby: in addition, the GUI is restarted automatically "
+"after ten minutes in standby, never during a recording or shortly before a "
+"timer. Afterwards the receiver goes back to standby."
+msgstr ""
+"Csak figyelmeztetés: egy üzenet javasolja a GUI újraindítását.\n"
+"Figyelmeztetés, újraindítás készenlétben: ezen felül a GUI tíz perc "
+"készenlét után automatikusan újraindul, de soha felvétel közben vagy "
+"közvetlenül egy időzítő előtt. Utána a vevő visszatér készenlétbe."
+
+msgid "no files"
+msgstr "nincs fájl"
+
+msgid "Files in RAM (tmpfs)"
+msgstr "Fájlok a RAM-ban (tmpfs)"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM"
+msgstr "%(used)s  ·  a RAM %(pct)d %%-a"
+
+msgid ""
+"Files in /tmp and other file systems in RAM (tmpfs) use memory like programs "
+"do. A restart of the GUI does not free it, only deleting the files or "
+"restarting the receiver. Plugins may still need them, so nothing is deleted "
+"automatically."
+msgstr "A /tmp és más RAM-ban lévő fájlrendszerek (tmpfs) fájljai ugyanúgy foglalják a memóriát, mint a programok. A GUI újraindítása nem szabadítja fel, csak a fájlok törlése vagy a vevő újraindítása. A bővítményeknek még szükségük lehet rájuk, ezért semmi sem törlődik automatikusan."
+
+#, python-format
+msgid "Largest: %s"
+msgstr "Legnagyobbak: %s"
+
+msgid "Memory log"
+msgstr "Memórianapló"
+
+msgid "off"
+msgstr "ki"
+
+msgid ""
+"Without the log, growth and history cannot be shown. It can be switched on "
+"in the settings."
+msgstr ""
+"Napló nélkül a növekedés és az előzmények nem jeleníthetők meg. A "
+"beállításokban bekapcsolható."
+
+msgid ""
+"How much enigma2 grew while the receiver was doing this (last 7 days). If it "
+"grows mainly during one activity, the cause is there - for IPTV, for "
+"example, the player for streams."
+msgstr ""
+"Mennyit nőtt az enigma2, miközben a vevő ezt csinálta (utolsó 7 nap). Ha "
+"főleg egy tevékenység alatt nő, ott van az ok – IPTV-nél például a "
+"streamlejátszóban."
+
+msgid "While watching IPTV"
+msgstr "IPTV nézése közben"
+
+msgid "While watching TV"
+msgstr "Tévézés közben"
+
+msgid "During media playback"
+msgstr "Médialejátszás közben"
+
+msgid "In standby"
+msgstr "Készenlétben"
+
+msgid "Other"
+msgstr "Egyéb"
+
+#, python-format
+msgid "%(kb)s in %(hours)d h"
+msgstr "%(kb)s %(hours)d óra alatt"
+
+msgid "automatically"
+msgstr "automatikusan"
+
+msgid "from the plugin"
+msgstr "a bővítményből"
+
+msgid "Last GUI restart"
+msgstr "Utolsó GUI-újraindítás"
+
+#, python-format
+msgid ""
+"Last restart of the GUI by the memory watch or from the plugin. enigma2 used "
+"%s before."
+msgstr ""
+"A GUI utolsó újraindítása a memóriaőr által vagy a bővítményből. Előtte az "
+"enigma2 %s memóriát használt."
+
+msgid ""
+"Lowest and highest value of enigma2 on that day. After a restart of the GUI "
+"it starts low again."
+msgstr ""
+"Az enigma2 legalacsonyabb és legmagasabb értéke aznap. A GUI újraindítása "
+"után ismét alacsonyról indul."
+
+msgid "History"
+msgstr "Előzmények"
+
+msgid "first value in 30 minutes"
+msgstr "első érték 30 perc múlva"
+
+msgid "The memory watch writes one value every 30 minutes and keeps one week."
+msgstr "A memóriaőr 30 percenként rögzít egy értéket, és egy hétig megőrzi."
+
 msgid "Simple Swap Manager settings"
 msgstr "Simple Swap Manager beállítások"
-
-msgid "Save"
-msgstr "Mentés"
-
-msgid "Off"
-msgstr "Ki"
 
 msgid "Swap file at startup"
 msgstr "Lapozófájl indításkor"
@@ -302,12 +520,12 @@ msgstr "zram-tömörítés"
 
 msgid ""
 "Compression algorithm for the compressed RAM swap. lz4 is fastest, zstd "
-"compresses best but needs more CPU. A change takes effect the next time zram"
-" is set up."
+"compresses best but needs more CPU. A change takes effect the next time zram "
+"is set up."
 msgstr ""
 "Tömörítési algoritmus a RAM-ban lévő tömörített swaphoz. Az lz4 a "
-"leggyorsabb, a zstd tömörít a legjobban, de több CPU-t igényel. A változás a"
-" zram következő beállításakor lép életbe."
+"leggyorsabb, a zstd tömörít a legjobban, de több CPU-t igényel. A változás a "
+"zram következő beállításakor lép életbe."
 
 msgid "zram at startup"
 msgstr "zram indításkor"
@@ -316,8 +534,84 @@ msgstr "zram indításkor"
 msgid "Set up the compressed RAM swap (%s) every time the receiver starts."
 msgstr "A tömörített RAM-swap (%s) beállítása a vevő minden indításakor."
 
-msgid "On"
-msgstr "Be"
+msgid ""
+"Watches the memory of enigma2 itself. If it keeps growing, RAM and swap fill "
+"up over days until the kernel ends programs; only a restart of the GUI gives "
+"the memory back."
+msgstr ""
+"Magának az enigma2-nek a memóriáját figyeli. Ha folyamatosan nő, a RAM és a "
+"swap napok alatt megtelik, amíg a kernel programokat nem állít le; csak a "
+"GUI újraindítása adja vissza a memóriát."
+
+msgid ""
+"Warn, restart in standby: restarts the GUI after ten minutes in standby, "
+"never during a recording or shortly before a timer."
+msgstr ""
+"Figyelmeztetés, újraindítás készenlétben: tíz perc készenlét után "
+"újraindítja a GUI-t, de soha felvétel közben vagy közvetlenül egy időzítő "
+"előtt."
+
+msgid "Limit for enigma2"
+msgstr "Határ az enigma2-nek"
+
+#, python-format
+msgid ""
+"The memory watch becomes active when enigma2 uses more than this share of "
+"RAM + swap (%s). Without a swap file, the limit is reached sooner."
+msgstr ""
+"A memóriaőr akkor lép működésbe, ha az enigma2 a RAM + swap (%s) ennél "
+"nagyobb részét használja. Swapfájl nélkül a határ hamarabb elérhető."
+
+#, python-format
+msgid ""
+"Writes the memory of enigma2 every 30 minutes into a small file (%s, one "
+"week). It shows how fast enigma2 grows and during which activity - this "
+"helps to find the cause."
+msgstr ""
+"30 percenként egy kis fájlba írja az enigma2 memóriáját (%s, egy hét). Ebből "
+"látszik, milyen gyorsan nő az enigma2 és melyik tevékenység alatt – ez segít "
+"megtalálni az okot."
+
+msgid ""
+"Shows how much memory enigma2 uses, how fast it grows and while doing what. "
+"A restart of the GUI is possible there. Press OK to open."
+msgstr ""
+"Megmutatja, mennyi memóriát használ az enigma2, milyen gyorsan nő és mi "
+"közben. Ott a GUI újraindítása is lehetséges. Megnyitás: OK."
+
+msgid "Open"
+msgstr "Megnyitás"
+
+msgid "Check for updates"
+msgstr "Frissítések keresése"
+
+#, python-format
+msgid ""
+"When the plugin is opened, it asks GitHub at most once a day whether a new "
+"version exists, and shows a hint at the top. Only your IP address is "
+"transmitted; nothing is installed automatically. Downloads: %s"
+msgstr ""
+"A bővítmény megnyitásakor legfeljebb naponta egyszer megkérdezi a GitHubot, "
+"van-e új verzió, és felül értesítést jelenít meg. Csak az IP-cím kerül "
+"továbbításra; semmi sem települ automatikusan. Letöltések: %s"
+
+msgid "Check for updates now"
+msgstr "Frissítések keresése most"
+
+msgid ""
+"Asks GitHub right away whether a new version is available, also when the "
+"automatic check is off. Only your IP address is transmitted; nothing is "
+"installed automatically."
+msgstr ""
+"Azonnal megkérdezi a GitHubot, hogy van-e új verzió, akkor is, ha az "
+"automatikus keresés ki van kapcsolva. Csak az IP-cím kerül továbbításra; "
+"semmi sem települ automatikusan."
+
+msgid "Check now"
+msgstr "Keresés most"
+
+msgid "Checking..."
+msgstr "Keresés..."
 
 msgid "Show plugin in"
 msgstr "Bővítmény megjelenítése itt"
@@ -336,9 +630,6 @@ msgstr ""
 "Megmutatja, mit támogat ez a vevő: kernel, zram, zswap és meghajtók. "
 "Megnyitás: OK."
 
-msgid "Open"
-msgstr "Megnyitás"
-
 msgid "Uninstall plugin..."
 msgstr "Bővítmény eltávolítása..."
 
@@ -351,6 +642,29 @@ msgstr ""
 
 msgid "Uninstall"
 msgstr "Eltávolítás"
+
+msgid ""
+"GitHub could not be reached. Please check the internet connection and try "
+"again later."
+msgstr ""
+"A GitHub nem érhető el. Ellenőrizze az internetkapcsolatot, és próbálja újra "
+"később."
+
+#, python-format
+msgid "Update available: v%s"
+msgstr "Frissítés érhető el: v%s"
+
+#, python-format
+msgid ""
+"Simple Swap Manager %(new)s is available (installed: %(old)s).\n"
+"Download: %(url)s"
+msgstr ""
+"Elérhető a Simple Swap Manager %(new)s (telepítve: %(old)s).\n"
+"Letöltés: %(url)s"
+
+#, python-format
+msgid "Simple Swap Manager is up to date (v%s)."
+msgstr "A Simple Swap Manager naprakész (v%s)."
 
 msgid "Uninstall Simple Swap Manager"
 msgstr "Simple Swap Manager eltávolítása"
@@ -381,12 +695,11 @@ msgstr "Nincs elég szabad memória"
 
 #, python-format
 msgid ""
-"%s are currently stored in this swap space, but there is not enough free RAM"
-" to take it back. Close some plugins or restart the GUI first."
+"%s are currently stored in this swap space, but there is not enough free RAM "
+"to take it back. Close some plugins or restart the GUI first."
 msgstr ""
 "Ezen a lapozóterületen jelenleg %s van tárolva, de nincs elég szabad RAM a "
-"visszavételhez. Előbb zárjon be néhány bővítményt, vagy indítsa újra a "
-"GUI-t."
+"visszavételhez. Előbb zárjon be néhány bővítményt, vagy indítsa újra a GUI-t."
 
 msgid "Moving data back to RAM..."
 msgstr "Adatok visszahelyezése a RAM-ba..."
@@ -405,6 +718,9 @@ msgstr "Swap"
 
 msgid "Total"
 msgstr "Összesen"
+
+msgid "Enigma2"
+msgstr "Enigma2"
 
 msgid "CPU"
 msgstr "CPU"
@@ -426,12 +742,35 @@ msgstr ""
 msgid "Create"
 msgstr "Létrehozás"
 
-msgid "Settings"
-msgstr "Beállítások"
-
 #, python-format
 msgid "Out of memory %d times since start - INFO for details"
 msgstr "Memóriahiány %d alkalommal indulás óta – részletek: INFO"
+
+msgid "Yes, check for updates"
+msgstr "Igen, keressen frissítéseket"
+
+msgid "At most once a day, when the plugin is opened"
+msgstr "Legfeljebb naponta egyszer, a bővítmény megnyitásakor"
+
+msgid "No"
+msgstr "Nem"
+
+msgid "Can be switched on later in the settings"
+msgstr "Később bekapcsolható a beállításokban"
+
+msgid "Check for updates?"
+msgstr "Keressen frissítéseket?"
+
+msgid ""
+"Simple Swap Manager can ask GitHub whether a new version is available. Only "
+"the IP address of this receiver is transmitted; nothing is installed "
+"automatically.\n"
+"This can be changed at any time in the settings."
+msgstr ""
+"A Simple Swap Manager megkérdezheti a GitHubot, hogy elérhető-e új verzió. "
+"Csak ennek a vevőkészüléknek az IP-címe kerül továbbításra; semmi sem "
+"települ automatikusan.\n"
+"Ez bármikor módosítható a beállításokban."
 
 #, python-format
 msgid "%s of %s used"
@@ -454,6 +793,10 @@ msgstr "Indítás: ki"
 #, python-format
 msgid "zram: %s"
 msgstr "zram: %s"
+
+#, python-format
+msgid "limit %s"
+msgstr "határ %s"
 
 #, python-format
 msgid "Swap in: %s/s, out: %s/s"
@@ -484,17 +827,22 @@ msgstr "INDÍTÁSKOR"
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted - press YELLOW for compressed RAM (zram)."
+"No external drive with a Linux file system (ext4, ...) is mounted - press "
+"YELLOW for compressed RAM (zram)."
 msgstr ""
 "Nem található lapozóterület.\n"
-"Nincs csatolva Linux fájlrendszerű (ext4, ...) külső meghajtó – SÁRGA: tömörített RAM (zram)."
+"Nincs csatolva Linux fájlrendszerű (ext4, ...) külső meghajtó – SÁRGA: "
+"tömörített RAM (zram)."
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted. Connect a USB drive or hard disk and mount it in the image's drive settings."
+"No external drive with a Linux file system (ext4, ...) is mounted. Connect a "
+"USB drive or hard disk and mount it in the image's drive settings."
 msgstr ""
 "Nem található lapozóterület.\n"
-"Nincs csatolva Linux fájlrendszerű (ext4, ...) külső meghajtó. Csatlakoztasson USB-meghajtót vagy merevlemezt, és csatolja az image lemezbeállításaiban."
+"Nincs csatolva Linux fájlrendszerű (ext4, ...) külső meghajtó. "
+"Csatlakoztasson USB-meghajtót vagy merevlemezt, és csatolja az image "
+"lemezbeállításaiban."
 
 #, python-format
 msgid "%s RAM"
@@ -558,6 +906,9 @@ msgstr "A lapozófájl törlése és a lemezterület felszabadítása"
 msgid "Create new swap file"
 msgstr "Új lapozófájl létrehozása"
 
+msgid "Growth, history, restart the GUI"
+msgstr "Növekedés, előzmények, GUI újraindítása"
+
 msgid "What this receiver supports"
 msgstr "Mit támogat ez a vevő"
 
@@ -620,17 +971,11 @@ msgstr "Törli a lapozófájlt?"
 msgid "%s (%s) will be deactivated and deleted."
 msgstr "%s (%s) kikapcsolásra és törlésre kerül."
 
-msgid "Restart GUI?"
-msgstr "Újraindítja a GUI-t?"
-
 msgid ""
 "The plugin is unloaded completely after restarting the GUI. Restart now?"
 msgstr ""
 "A bővítmény csak a GUI újraindítása után távozik teljesen a memóriából. "
 "Újraindítja most?"
-
-msgid "Restart now"
-msgstr "Újraindítás most"
 
 msgid "Later"
 msgstr "Később"
@@ -673,19 +1018,36 @@ msgstr "AJÁNLOTT"
 msgid "FULL"
 msgstr "TELE"
 
+#, python-format
+msgid "swap file %s"
+msgstr "swap fájl %s"
+
+msgid "EXISTS"
+msgstr "MEGVAN"
+
 msgid ""
 "Where should the swap file be stored?\n"
 "A hard disk or USB drive is best; internal flash wears out faster."
 msgstr ""
 "Hová kerüljön a lapozófájl?\n"
-"Merevlemez vagy USB-meghajtó a legjobb; a belső flash gyorsabban elhasználódik."
+"Merevlemez vagy USB-meghajtó a legjobb; a belső flash gyorsabban "
+"elhasználódik."
 
 msgid ""
 "Where should the swap space be created?\n"
-"zram compresses memory inside the RAM; it can be combined with a swap file on a drive."
+"zram compresses memory inside the RAM; it can be combined with a swap file "
+"on a drive."
 msgstr ""
 "Hol jöjjön létre a lapozóterület?\n"
-"A zram a RAM-on belül tömöríti a memóriát; meghajtón lévő lapozófájllal kombinálható."
+"A zram a RAM-on belül tömöríti a memóriát; meghajtón lévő lapozófájllal "
+"kombinálható."
+
+#, python-format
+msgid ""
+"A drive marked %s already has a swap file; choosing it changes the size."
+msgstr ""
+"A(z) %s jelölésű meghajtón már van swap fájl; kiválasztásával a méret "
+"módosul."
 
 msgid "Create swap file  1/2"
 msgstr "Lapozófájl létrehozása  1/2"
@@ -724,11 +1086,14 @@ msgid "Use SD card?"
 msgstr "SD-kártya használata?"
 
 msgid ""
-"Swapping writes to the card again and again, so SD cards wear out faster. A USB drive or hard disk is recommended.\n"
+"Swapping writes to the card again and again, so SD cards wear out faster. A "
+"USB drive or hard disk is recommended.\n"
 "If you use the card: a low swappiness (10-20) keeps the writes to a minimum."
 msgstr ""
-"A lapozás újra és újra a kártyára ír, ezért az SD-kártyák gyorsabban elhasználódnak. USB-meghajtó vagy merevlemez ajánlott.\n"
-"Ha a kártyát használja: alacsony swappiness (10-20) minimálisra csökkenti az írást."
+"A lapozás újra és újra a kártyára ír, ezért az SD-kártyák gyorsabban "
+"elhasználódnak. USB-meghajtó vagy merevlemez ajánlott.\n"
+"Ha a kártyát használja: alacsony swappiness (10-20) minimálisra csökkenti az "
+"írást."
 
 msgid "Use SD card anyway"
 msgstr "SD-kártya használata mégis"
@@ -778,11 +1143,10 @@ msgid "%s already exists and is not a swap file. Please remove it first."
 msgstr "%s már létezik, és nem lapozófájl. Előbb távolítsa el."
 
 msgid ""
-"The existing swap file is in use and there is not enough free RAM to replace"
-" it."
+"The existing swap file is in use and there is not enough free RAM to replace "
+"it."
 msgstr ""
-"A meglévő lapozófájl használatban van, és nincs elég szabad RAM a "
-"cseréjéhez."
+"A meglévő lapozófájl használatban van, és nincs elég szabad RAM a cseréjéhez."
 
 #, python-format
 msgid "%s will be recreated with %s instead of %s."
@@ -842,8 +1206,8 @@ msgid ""
 "The swappiness is %d. With 10, the receiver swaps out less often and writes "
 "less to the card."
 msgstr ""
-"A swappiness értéke %d. 10-es értékkel a vevő ritkábban lapoz, és kevesebbet"
-" ír a kártyára."
+"A swappiness értéke %d. 10-es értékkel a vevő ritkábban lapoz, és kevesebbet "
+"ír a kártyára."
 
 msgid "Set swappiness to 10"
 msgstr "Swappiness beállítása 10-re"
@@ -862,10 +1226,12 @@ msgstr "Tömörített RAM (zram)  2/2"
 #, python-format
 msgid ""
 "Select the size of the compressed swap (RAM: %s).\n"
-"The memory is only used when data is actually swapped out; about half the RAM is a good value."
+"The memory is only used when data is actually swapped out; about half the "
+"RAM is a good value."
 msgstr ""
 "Válassza ki a tömörített swap méretét (RAM: %s).\n"
-"A memória csak akkor használódik, ha ténylegesen lapozás történik; a RAM kb. fele jó érték."
+"A memória csak akkor használódik, ha ténylegesen lapozás történik; a RAM kb. "
+"fele jó érték."
 
 #, python-format
 msgid ""
@@ -909,69 +1275,26 @@ msgid ""
 msgstr ""
 "A tömörített RAM-swap kikapcsol, és indításkor többé nem lesz beállítva."
 
-msgid "Check for updates"
-msgstr "Frissítések keresése"
-
 #, python-format
-msgid "When the plugin is opened, it asks GitHub at most once a day whether a new version exists, and shows a hint at the top. Only your IP address is transmitted; nothing is installed automatically. Downloads: %s"
-msgstr "A bővítmény megnyitásakor legfeljebb naponta egyszer megkérdezi a GitHubot, van-e új verzió, és felül értesítést jelenít meg. Csak az IP-cím kerül továbbításra; semmi sem települ automatikusan. Letöltések: %s"
-
-#, python-format
-msgid "Update available: v%s"
-msgstr "Frissítés érhető el: v%s"
-
-msgid "Check for updates?"
-msgstr "Keressen frissítéseket?"
+msgid ""
+"enigma2 uses %(used)s of %(total)s (RAM + swap) and keeps growing. A restart "
+"of the GUI gives the memory back (about 20 seconds)."
+msgstr ""
+"Az enigma2 %(used)s / %(total)s memóriát használ (RAM + swap), és tovább nő. "
+"A GUI újraindítása felszabadítja a memóriát (kb. 20 másodperc)."
 
 msgid ""
-"Simple Swap Manager can ask GitHub whether a new version is available. Only the IP address of this receiver is transmitted; nothing is installed automatically.\n"
-"This can be changed at any time in the settings."
-msgstr ""
-"A Simple Swap Manager megkérdezheti a GitHubot, hogy elérhető-e új verzió. Csak ennek a vevőkészüléknek az IP-címe kerül továbbításra; semmi sem települ automatikusan.\n"
-"Ez bármikor módosítható a beállításokban."
+"Otherwise the GUI is restarted the next time the receiver is in standby."
+msgstr "Különben a GUI újraindul, amikor a vevő legközelebb készenlétben van."
 
-msgid "Yes, check for updates"
-msgstr "Igen, keressen frissítéseket"
+msgid "Restart GUI now"
+msgstr "GUI újraindítása most"
 
-msgid "At most once a day, when the plugin is opened"
-msgstr "Legfeljebb naponta egyszer, a bővítmény megnyitásakor"
+msgid "Recordings are not interrupted: you are asked first"
+msgstr "A felvételek nem szakadnak meg: előbb egy kérdés jön"
 
-msgid "No"
-msgstr "Nem"
+msgid "Asks again in six hours"
+msgstr "Hat óra múlva újra kérdez"
 
-msgid "Can be switched on later in the settings"
-msgstr "Később bekapcsolható a beállításokban"
-
-msgid "EXISTS"
-msgstr "MEGVAN"
-
-#, python-format
-msgid "swap file %s"
-msgstr "swap fájl %s"
-
-#, python-format
-msgid "A drive marked %s already has a swap file; choosing it changes the size."
-msgstr "A(z) %s jelölésű meghajtón már van swap fájl; kiválasztásával a méret módosul."
-
-msgid "Check for updates now"
-msgstr "Frissítések keresése most"
-
-msgid "Check now"
-msgstr "Keresés most"
-
-msgid "Checking..."
-msgstr "Keresés..."
-
-msgid "Asks GitHub right away whether a new version is available, also when the automatic check is off. Only your IP address is transmitted; nothing is installed automatically."
-msgstr "Azonnal megkérdezi a GitHubot, hogy van-e új verzió, akkor is, ha az automatikus keresés ki van kapcsolva. Csak az IP-cím kerül továbbításra; semmi sem települ automatikusan."
-
-msgid "GitHub could not be reached. Please check the internet connection and try again later."
-msgstr "A GitHub nem érhető el. Ellenőrizze az internetkapcsolatot, és próbálja újra később."
-
-#, python-format
-msgid "Simple Swap Manager %(new)s is available (installed: %(old)s).\nDownload: %(url)s"
-msgstr "Elérhető a Simple Swap Manager %(new)s (telepítve: %(old)s).\nLetöltés: %(url)s"
-
-#, python-format
-msgid "Simple Swap Manager is up to date (v%s)."
-msgstr "A Simple Swap Manager naprakész (v%s)."
+msgid "Memory almost full"
+msgstr "A memória majdnem megtelt"

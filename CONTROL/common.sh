@@ -13,6 +13,7 @@ PLUGIN_DIR="${PKG_ROOT:-/}usr/lib/enigma2/python/Plugins/SystemPlugins/SimpleSwa
 SETTINGS=/etc/enigma2/settings
 LANG_FILE=/etc/enigma2/simpleswapmanager.lang
 OOM_FILE=/etc/enigma2/simpleswapmanager.oom
+MEM_FILE=/etc/enigma2/simpleswapmanager.mem
 STATE_FILE=/tmp/.simpleswapmanager-install
 
 # ---------------------------------------------------------------- texts

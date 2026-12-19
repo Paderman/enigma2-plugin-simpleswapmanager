@@ -39,6 +39,22 @@ Ein moderner, einfach zu bedienender Swap-Manager für Enigma2-Receiver
   musste (OOM-Killer) – so sieht man, ob überhaupt ein Swap nötig ist oder ob er die Box schon
   gerettet hat. Der Kernel-Log vergisst alte Einträge, deshalb führt das Plugin einen kleinen
   Verlauf (`/etc/enigma2/simpleswapmanager.oom`); die Übersicht meldet Fälle seit dem letzten Start
+- **Speicherwächter** für enigma2 selbst: Wächst enigma2 über Tage immer weiter (ein Speicherleck in der
+  GUI, einem Player oder einem Plugin), laufen RAM und Swap voll, bis der Kernel Programme beendet.
+  Caches leeren hilft dagegen nicht – der Speicher gehört dem enigma2-Prozess, nur ein Neustart der GUI
+  gibt ihn frei. Der Wächter:
+  - zeigt in der Übersicht die Zeile *Enigma2* (RAM + ausgelagert) mit Markierung der Grenze und dem
+    Wachstum pro Tag
+  - warnt ab einer einstellbaren Grenze (50–80 % von RAM + Swap, Vorgabe 60 %) und bietet einen
+    Neustart der GUI an
+  - startet die GUI auf Wunsch automatisch neu – **nur im Standby** (nach zehn Minuten), nie während
+    einer Aufnahme, eines Streams oder kurz vor einem Timer; danach geht der Receiver wieder in den Standby
+  - schreibt alle 30 Minuten einen Wert in ein kleines Protokoll (`/etc/enigma2/simpleswapmanager.mem`,
+    eine Woche) und zeigt unter *Speicher von enigma2* (OK-Menü oder Einstellungen), **bei welcher
+    Tätigkeit** enigma2 wächst (IPTV, Fernsehen, Medienwiedergabe, Standby) – so lässt sich die Ursache
+    eingrenzen
+  - zeigt dort auch **Dateien im RAM** (`/tmp` und andere tmpfs): Sie belegen Arbeitsspeicher, den
+    ein GUI-Neustart nicht freigibt – mit Anteil am RAM und den größten Dateien (gelöscht wird nichts)
 - Auf Sicherheit ausgelegt:
   - alle länger laufenden Vorgänge sind asynchron, die GUI blockiert nie
   - `dd` läuft mit `nice` und `O_DIRECT`, damit der Page-Cache nicht vollläuft
@@ -189,7 +205,9 @@ cp CONTROL/i18n/de.sh CONTROL/i18n/is.sh   # msg_de -> msg_is umbenennen
 src/SimpleSwapManager/
   __init__.py    gettext-Einrichtung
   plugin.py      Plugin-Deskriptoren, Konfiguration, Aktivierung beim Start
-  ui.py          Bildschirme (Übersicht, Assistent, Fortschritt, Einstellungen, Systeminfo)
+  ui.py          Bildschirme (Übersicht, Assistent, Fortschritt, Einstellungen, Systeminfo, Speicher von enigma2)
+  memguard.py    Speicherwächter (läuft im Hintergrund in enigma2: messen, protokollieren, warnen, im Standby neu starten)
+  pmstyle.py     gemeinsames Aussehen der Enigma2-Plugins desselben Autors (Farben, Listen, Dialoge) – Kopie, hier nicht ändern
   swaputil.py    System-Hilfsfunktionen (ohne enigma2-Importe, überall testbar)
   plugin.png
 po/              Übersetzungen

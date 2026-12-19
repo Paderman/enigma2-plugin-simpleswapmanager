@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimpleSwapManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-04 01:43+0100\n"
+"POT-Creation-Date: 2026-12-19 05:01+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0000\n"
 "Last-Translator: Claude (AI translation, corrections welcome)\n"
 "Language-Team: ro\n"
@@ -22,11 +22,62 @@ msgstr "Pluginuri și meniul de stocare"
 msgid "Plugin browser only"
 msgstr "Doar navigatorul de pluginuri"
 
+msgid "Off"
+msgstr "Oprit"
+
+msgid "Warn only"
+msgstr "Doar avertizare"
+
+msgid "Warn, restart in standby"
+msgstr "Avertizare, repornire în standby"
+
 msgid "Simple Swap Manager"
 msgstr "Simple Swap Manager"
 
 msgid "Create and manage swap files"
 msgstr "Creați și gestionați fișiere swap"
+
+msgid "OK  Select     EXIT  Back"
+msgstr "OK  Alegeți     EXIT  Înapoi"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Cancel"
+msgstr "Anulare"
+
+msgid "OK  Refresh     ▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "‹ ›  Change     OK  Change / open     EXIT  Back"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Save"
+msgstr "Salvare"
+
+msgid "Settings"
+msgstr "Setări"
+
+msgid "On"
+msgstr "Pornit"
+
+msgid "Discard changes"
+msgstr ""
+
+msgid "Back to the settings"
+msgstr ""
+
+msgid "Save changes?"
+msgstr ""
+
+msgid "Some settings were changed."
+msgstr ""
 
 msgid "Hard disk"
 msgstr "Hard disk"
@@ -40,21 +91,11 @@ msgstr "Card SD"
 msgid "Internal flash"
 msgstr "Flash intern"
 
-msgid "OK  Select     EXIT  Back"
-msgstr "OK  Alegeți     EXIT  Înapoi"
-
-msgid "OK"
-msgstr "OK"
-
-msgid "Cancel"
-msgstr "Anulare"
-
 msgid ""
 "The zram device could not be created. This kernel probably does not support "
 "zram."
 msgstr ""
-"Dispozitivul zram nu a putut fi creat. Probabil acest kernel nu suportă "
-"zram."
+"Dispozitivul zram nu a putut fi creat. Probabil acest kernel nu suportă zram."
 
 msgid "Please wait..."
 msgstr "Vă rugăm așteptați..."
@@ -258,14 +299,192 @@ msgstr "Dimensiune pagină"
 msgid "%d bytes"
 msgstr "%d octeți"
 
+msgid "being measured (needs 6 hours)"
+msgstr "se măsoară (necesită 6 ore)"
+
+msgid "not growing"
+msgstr "nu crește"
+
+#, python-format
+msgid "+%s per day"
+msgstr "+%s pe zi"
+
+msgid "Restart GUI?"
+msgstr "Reporniți GUI?"
+
+#, python-format
+msgid ""
+"enigma2 uses %s. A restart of the GUI gives this memory back; it takes about "
+"20 seconds. Running recordings are not interrupted: you are asked first."
+msgstr ""
+"enigma2 folosește %s. O repornire a GUI eliberează această memorie și "
+"durează circa 20 de secunde. Înregistrările în curs nu sunt întrerupte: mai "
+"întâi apare o întrebare."
+
+msgid "Restart now"
+msgstr "Repornire acum"
+
+msgid "Memory of enigma2"
+msgstr "Memoria enigma2"
+
+msgid "Restart GUI"
+msgstr "Repornire GUI"
+
+msgid "enigma2 now"
+msgstr "enigma2 acum"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM + swap"
+msgstr "%(used)s  ·  %(pct)d %% din RAM + swap"
+
+msgid ""
+"Memory that enigma2 itself uses, in RAM and swapped out. It includes all "
+"plugins, the skin, the EPG and the players. Emptying caches does not make it "
+"smaller; only a restart of the GUI does."
+msgstr ""
+"Memoria folosită de enigma2 însuși, în RAM și mutată în swap. Include toate "
+"pluginurile, skin-ul, EPG-ul și playerele. Golirea cache-urilor nu o "
+"micșorează; doar o repornire a GUI."
+
+msgid "Growth"
+msgstr "Creștere"
+
+msgid ""
+"Measured over the last two days since the GUI was started. A few MB per day "
+"are normal (EPG, pictures). If enigma2 grows by 50 MB or more every day, a "
+"part of it does not give memory back (a memory leak)."
+msgstr ""
+"Măsurată în ultimele două zile de la pornirea GUI. Câțiva MB pe zi sunt "
+"normali (EPG, imagini). Dacă enigma2 crește în fiecare zi cu 50 MB sau mai "
+"mult, o parte din el nu eliberează memoria (scurgere de memorie)."
+
+#, python-format
+msgid "reached in about %d days"
+msgstr "atinsă în circa %d zile"
+
+msgid "Limit"
+msgstr "Limită"
+
+msgid ""
+"When enigma2 uses more than this share of RAM + swap, the memory watch "
+"becomes active. Can be changed in the settings."
+msgstr ""
+"Când enigma2 folosește mai mult decât această parte din RAM + swap, paznicul "
+"memoriei intervine. Se poate schimba în setări."
+
+msgid "Memory watch"
+msgstr "Paznicul memoriei"
+
+msgid ""
+"Warn only: a message suggests restarting the GUI.\n"
+"Warn, restart in standby: in addition, the GUI is restarted automatically "
+"after ten minutes in standby, never during a recording or shortly before a "
+"timer. Afterwards the receiver goes back to standby."
+msgstr ""
+"Doar avertizare: un mesaj propune repornirea GUI.\n"
+"Avertizare, repornire în standby: în plus, GUI este repornită automat după "
+"zece minute în standby, niciodată în timpul unei înregistrări sau cu puțin "
+"înaintea unui temporizator. Apoi receptorul revine în standby."
+
+msgid "no files"
+msgstr "niciun fișier"
+
+msgid "Files in RAM (tmpfs)"
+msgstr "Fișiere în RAM (tmpfs)"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM"
+msgstr "%(used)s  ·  %(pct)d %% din RAM"
+
+msgid ""
+"Files in /tmp and other file systems in RAM (tmpfs) use memory like programs "
+"do. A restart of the GUI does not free it, only deleting the files or "
+"restarting the receiver. Plugins may still need them, so nothing is deleted "
+"automatically."
+msgstr "Fișierele din /tmp și din alte sisteme de fișiere în RAM (tmpfs) ocupă memorie la fel ca programele. O repornire a GUI nu o eliberează, doar ștergerea fișierelor sau repornirea receptorului. Pluginurile ar putea avea încă nevoie de ele, de aceea nimic nu este șters automat."
+
+#, python-format
+msgid "Largest: %s"
+msgstr "Cele mai mari: %s"
+
+msgid "Memory log"
+msgstr "Jurnal de memorie"
+
+msgid "off"
+msgstr "oprit"
+
+msgid ""
+"Without the log, growth and history cannot be shown. It can be switched on "
+"in the settings."
+msgstr ""
+"Fără jurnal, creșterea și istoricul nu pot fi afișate. Poate fi pornit în "
+"setări."
+
+msgid ""
+"How much enigma2 grew while the receiver was doing this (last 7 days). If it "
+"grows mainly during one activity, the cause is there - for IPTV, for "
+"example, the player for streams."
+msgstr ""
+"Cât a crescut enigma2 în timp ce receptorul făcea acest lucru (ultimele 7 "
+"zile). Dacă crește mai ales la o activitate, acolo este cauza – la IPTV, de "
+"exemplu, playerul pentru streamuri."
+
+msgid "While watching IPTV"
+msgstr "La vizionarea IPTV"
+
+msgid "While watching TV"
+msgstr "La vizionarea TV"
+
+msgid "During media playback"
+msgstr "La redarea media"
+
+msgid "In standby"
+msgstr "În standby"
+
+msgid "Other"
+msgstr "Altele"
+
+#, python-format
+msgid "%(kb)s in %(hours)d h"
+msgstr "%(kb)s în %(hours)d h"
+
+msgid "automatically"
+msgstr "automat"
+
+msgid "from the plugin"
+msgstr "din plugin"
+
+msgid "Last GUI restart"
+msgstr "Ultima repornire GUI"
+
+#, python-format
+msgid ""
+"Last restart of the GUI by the memory watch or from the plugin. enigma2 used "
+"%s before."
+msgstr ""
+"Ultima repornire a GUI de către paznicul memoriei sau din plugin. Înainte, "
+"enigma2 folosea %s."
+
+msgid ""
+"Lowest and highest value of enigma2 on that day. After a restart of the GUI "
+"it starts low again."
+msgstr ""
+"Cea mai mică și cea mai mare valoare a enigma2 în acea zi. După o repornire "
+"a GUI pornește din nou de jos."
+
+msgid "History"
+msgstr "Istoric"
+
+msgid "first value in 30 minutes"
+msgstr "prima valoare în 30 de minute"
+
+msgid "The memory watch writes one value every 30 minutes and keeps one week."
+msgstr ""
+"Paznicul memoriei scrie o valoare la fiecare 30 de minute și păstrează o "
+"săptămână."
+
 msgid "Simple Swap Manager settings"
 msgstr "Setări Simple Swap Manager"
-
-msgid "Save"
-msgstr "Salvare"
-
-msgid "Off"
-msgstr "Oprit"
 
 msgid "Swap file at startup"
 msgstr "Fișier swap la pornire"
@@ -282,8 +501,8 @@ msgid ""
 "How eagerly the kernel moves memory to swap (0-100). Lower values keep data "
 "in RAM longer; 10-30 is a good choice for receivers. Current value: %d"
 msgstr ""
-"Cât de repede mută kernelul memoria în swap (0-100). Valorile mici păstrează"
-" datele mai mult în RAM; 10-30 este o alegere bună pentru receptoare. "
+"Cât de repede mută kernelul memoria în swap (0-100). Valorile mici păstrează "
+"datele mai mult în RAM; 10-30 este o alegere bună pentru receptoare. "
 "Valoarea actuală: %d"
 
 msgid ""
@@ -301,12 +520,12 @@ msgstr "Compresie zram"
 
 msgid ""
 "Compression algorithm for the compressed RAM swap. lz4 is fastest, zstd "
-"compresses best but needs more CPU. A change takes effect the next time zram"
-" is set up."
+"compresses best but needs more CPU. A change takes effect the next time zram "
+"is set up."
 msgstr ""
 "Algoritmul de compresie pentru swap-ul comprimat în RAM. lz4 este cel mai "
-"rapid, zstd comprimă cel mai bine, dar necesită mai mult CPU. Modificarea se"
-" aplică la următoarea configurare zram."
+"rapid, zstd comprimă cel mai bine, dar necesită mai mult CPU. Modificarea se "
+"aplică la următoarea configurare zram."
 
 msgid "zram at startup"
 msgstr "zram la pornire"
@@ -314,11 +533,86 @@ msgstr "zram la pornire"
 #, python-format
 msgid "Set up the compressed RAM swap (%s) every time the receiver starts."
 msgstr ""
-"Configurează swap-ul comprimat în RAM (%s) la fiecare pornire a "
-"receptorului."
+"Configurează swap-ul comprimat în RAM (%s) la fiecare pornire a receptorului."
 
-msgid "On"
-msgstr "Pornit"
+msgid ""
+"Watches the memory of enigma2 itself. If it keeps growing, RAM and swap fill "
+"up over days until the kernel ends programs; only a restart of the GUI gives "
+"the memory back."
+msgstr ""
+"Supraveghează memoria enigma2 însuși. Dacă crește continuu, RAM-ul și swap-"
+"ul se umplu în câteva zile până când kernelul închide programe; doar o "
+"repornire a GUI eliberează memoria."
+
+msgid ""
+"Warn, restart in standby: restarts the GUI after ten minutes in standby, "
+"never during a recording or shortly before a timer."
+msgstr ""
+"Avertizare, repornire în standby: repornește GUI după zece minute în "
+"standby, niciodată în timpul unei înregistrări sau cu puțin înaintea unui "
+"temporizator."
+
+msgid "Limit for enigma2"
+msgstr "Limită pentru enigma2"
+
+#, python-format
+msgid ""
+"The memory watch becomes active when enigma2 uses more than this share of "
+"RAM + swap (%s). Without a swap file, the limit is reached sooner."
+msgstr ""
+"Paznicul memoriei intervine când enigma2 folosește mai mult decât această "
+"parte din RAM + swap (%s). Fără fișier swap, limita este atinsă mai devreme."
+
+#, python-format
+msgid ""
+"Writes the memory of enigma2 every 30 minutes into a small file (%s, one "
+"week). It shows how fast enigma2 grows and during which activity - this "
+"helps to find the cause."
+msgstr ""
+"Scrie memoria enigma2 la fiecare 30 de minute într-un fișier mic (%s, o "
+"săptămână). Arată cât de repede crește enigma2 și la ce activitate – asta "
+"ajută la găsirea cauzei."
+
+msgid ""
+"Shows how much memory enigma2 uses, how fast it grows and while doing what. "
+"A restart of the GUI is possible there. Press OK to open."
+msgstr ""
+"Arată câtă memorie folosește enigma2, cât de repede crește și la ce. Acolo "
+"este posibilă și o repornire a GUI. OK pentru deschidere."
+
+msgid "Open"
+msgstr "Deschide"
+
+msgid "Check for updates"
+msgstr "Caută actualizări"
+
+#, python-format
+msgid ""
+"When the plugin is opened, it asks GitHub at most once a day whether a new "
+"version exists, and shows a hint at the top. Only your IP address is "
+"transmitted; nothing is installed automatically. Downloads: %s"
+msgstr ""
+"La deschiderea pluginului, acesta întreabă GitHub cel mult o dată pe zi dacă "
+"există o versiune nouă și afișează un mesaj sus. Se transmite doar adresa "
+"IP; nimic nu se instalează automat. Descărcări: %s"
+
+msgid "Check for updates now"
+msgstr "Caută actualizări acum"
+
+msgid ""
+"Asks GitHub right away whether a new version is available, also when the "
+"automatic check is off. Only your IP address is transmitted; nothing is "
+"installed automatically."
+msgstr ""
+"Întreabă imediat GitHub dacă există o versiune nouă, chiar și când căutarea "
+"automată este oprită. Se transmite doar adresa IP; nimic nu se instalează "
+"automat."
+
+msgid "Check now"
+msgstr "Caută acum"
+
+msgid "Checking..."
+msgstr "Se caută..."
 
 msgid "Show plugin in"
 msgstr "Afișează pluginul în"
@@ -337,9 +631,6 @@ msgstr ""
 "Arată ce suportă acest receptor: kernel, zram, zswap și unități. Apăsați OK "
 "pentru a deschide."
 
-msgid "Open"
-msgstr "Deschide"
-
 msgid "Uninstall plugin..."
 msgstr "Dezinstalare plugin..."
 
@@ -352,6 +643,29 @@ msgstr ""
 
 msgid "Uninstall"
 msgstr "Dezinstalare"
+
+msgid ""
+"GitHub could not be reached. Please check the internet connection and try "
+"again later."
+msgstr ""
+"GitHub nu poate fi accesat. Verificați conexiunea la internet și încercați "
+"din nou mai târziu."
+
+#, python-format
+msgid "Update available: v%s"
+msgstr "Actualizare disponibilă: v%s"
+
+#, python-format
+msgid ""
+"Simple Swap Manager %(new)s is available (installed: %(old)s).\n"
+"Download: %(url)s"
+msgstr ""
+"Simple Swap Manager %(new)s este disponibil (instalat: %(old)s).\n"
+"Descărcare: %(url)s"
+
+#, python-format
+msgid "Simple Swap Manager is up to date (v%s)."
+msgstr "Simple Swap Manager este actualizat (v%s)."
 
 msgid "Uninstall Simple Swap Manager"
 msgstr "Dezinstalare Simple Swap Manager"
@@ -382,8 +696,8 @@ msgstr "Memorie liberă insuficientă"
 
 #, python-format
 msgid ""
-"%s are currently stored in this swap space, but there is not enough free RAM"
-" to take it back. Close some plugins or restart the GUI first."
+"%s are currently stored in this swap space, but there is not enough free RAM "
+"to take it back. Close some plugins or restart the GUI first."
 msgstr ""
 "În acest spațiu swap sunt stocați acum %s, dar nu există suficientă RAM "
 "liberă pentru a-i prelua înapoi. Închideți mai întâi câteva pluginuri sau "
@@ -407,6 +721,9 @@ msgstr "Swap"
 msgid "Total"
 msgstr "Total"
 
+msgid "Enigma2"
+msgstr "Enigma2"
+
 msgid "CPU"
 msgstr "CPU"
 
@@ -426,12 +743,35 @@ msgstr "OK  Opțiuni     MENU  Setări     INFO  Info sistem     EXIT  Închide"
 msgid "Create"
 msgstr "Creare"
 
-msgid "Settings"
-msgstr "Setări"
-
 #, python-format
 msgid "Out of memory %d times since start - INFO for details"
 msgstr "Memorie epuizată de %d ori de la pornire – detalii cu INFO"
+
+msgid "Yes, check for updates"
+msgstr "Da, caută actualizări"
+
+msgid "At most once a day, when the plugin is opened"
+msgstr "Cel mult o dată pe zi, la deschiderea pluginului"
+
+msgid "No"
+msgstr "Nu"
+
+msgid "Can be switched on later in the settings"
+msgstr "Se poate activa mai târziu în setări"
+
+msgid "Check for updates?"
+msgstr "Căutați actualizări?"
+
+msgid ""
+"Simple Swap Manager can ask GitHub whether a new version is available. Only "
+"the IP address of this receiver is transmitted; nothing is installed "
+"automatically.\n"
+"This can be changed at any time in the settings."
+msgstr ""
+"Simple Swap Manager poate întreba GitHub dacă există o versiune nouă. Se "
+"transmite doar adresa IP a acestui receptor; nimic nu se instalează "
+"automat.\n"
+"Se poate modifica oricând în setări."
 
 #, python-format
 msgid "%s of %s used"
@@ -454,6 +794,10 @@ msgstr "Pornire: oprit"
 #, python-format
 msgid "zram: %s"
 msgstr "zram: %s"
+
+#, python-format
+msgid "limit %s"
+msgstr "limită %s"
 
 #, python-format
 msgid "Swap in: %s/s, out: %s/s"
@@ -484,17 +828,22 @@ msgstr "PORNIRE"
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted - press YELLOW for compressed RAM (zram)."
+"No external drive with a Linux file system (ext4, ...) is mounted - press "
+"YELLOW for compressed RAM (zram)."
 msgstr ""
 "Nu s-a găsit niciun spațiu swap.\n"
-"Nicio unitate externă cu sistem de fișiere Linux (ext4, ...) montată – GALBEN pentru RAM comprimat (zram)."
+"Nicio unitate externă cu sistem de fișiere Linux (ext4, ...) montată – "
+"GALBEN pentru RAM comprimat (zram)."
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted. Connect a USB drive or hard disk and mount it in the image's drive settings."
+"No external drive with a Linux file system (ext4, ...) is mounted. Connect a "
+"USB drive or hard disk and mount it in the image's drive settings."
 msgstr ""
 "Nu s-a găsit niciun spațiu swap.\n"
-"Nicio unitate externă cu sistem de fișiere Linux (ext4, ...) montată. Conectați o unitate USB sau un hard disk și montați-l în setările de discuri ale imaginii."
+"Nicio unitate externă cu sistem de fișiere Linux (ext4, ...) montată. "
+"Conectați o unitate USB sau un hard disk și montați-l în setările de discuri "
+"ale imaginii."
 
 #, python-format
 msgid "%s RAM"
@@ -559,6 +908,9 @@ msgstr "Ștergeți fișierul swap și eliberați spațiul pe disc"
 msgid "Create new swap file"
 msgstr "Creare fișier swap nou"
 
+msgid "Growth, history, restart the GUI"
+msgstr "Creștere, istoric, repornire GUI"
+
 msgid "What this receiver supports"
 msgstr "Ce suportă acest receptor"
 
@@ -621,16 +973,10 @@ msgstr "Ștergeți fișierul swap?"
 msgid "%s (%s) will be deactivated and deleted."
 msgstr "%s (%s) va fi dezactivat și șters."
 
-msgid "Restart GUI?"
-msgstr "Reporniți GUI?"
-
 msgid ""
 "The plugin is unloaded completely after restarting the GUI. Restart now?"
 msgstr ""
 "Pluginul este descărcat complet doar după repornirea GUI. Reporniți acum?"
-
-msgid "Restart now"
-msgstr "Repornire acum"
 
 msgid "Later"
 msgstr "Mai târziu"
@@ -642,7 +988,8 @@ msgid ""
 "No storage device with a Linux file system (ext2/3/4, xfs, ...) was found.\n"
 "Swap files cannot be created on FAT, exFAT, NTFS or network drives."
 msgstr ""
-"Nu s-a găsit niciun dispozitiv de stocare cu sistem de fișiere Linux (ext2/3/4, xfs, ...).\n"
+"Nu s-a găsit niciun dispozitiv de stocare cu sistem de fișiere Linux "
+"(ext2/3/4, xfs, ...).\n"
 "Fișierele swap nu pot fi create pe FAT, exFAT, NTFS sau unități de rețea."
 
 msgid "No drive needed  ·  fastest  ·  uses a little CPU"
@@ -673,19 +1020,36 @@ msgstr "RECOMANDAT"
 msgid "FULL"
 msgstr "PLIN"
 
+#, python-format
+msgid "swap file %s"
+msgstr "fișier swap %s"
+
+msgid "EXISTS"
+msgstr "EXISTĂ"
+
 msgid ""
 "Where should the swap file be stored?\n"
 "A hard disk or USB drive is best; internal flash wears out faster."
 msgstr ""
 "Unde să fie salvat fișierul swap?\n"
-"Un hard disk sau o unitate USB este cel mai bine; flash-ul intern se uzează mai repede."
+"Un hard disk sau o unitate USB este cel mai bine; flash-ul intern se uzează "
+"mai repede."
 
 msgid ""
 "Where should the swap space be created?\n"
-"zram compresses memory inside the RAM; it can be combined with a swap file on a drive."
+"zram compresses memory inside the RAM; it can be combined with a swap file "
+"on a drive."
 msgstr ""
 "Unde să fie creat spațiul swap?\n"
-"zram comprimă memoria în RAM; poate fi combinat cu un fișier swap pe o unitate."
+"zram comprimă memoria în RAM; poate fi combinat cu un fișier swap pe o "
+"unitate."
+
+#, python-format
+msgid ""
+"A drive marked %s already has a swap file; choosing it changes the size."
+msgstr ""
+"O unitate marcată %s are deja un fișier swap; alegerea ei modifică "
+"dimensiunea."
 
 msgid "Create swap file  1/2"
 msgstr "Creare fișier swap  1/2"
@@ -724,11 +1088,14 @@ msgid "Use SD card?"
 msgstr "Folosiți cardul SD?"
 
 msgid ""
-"Swapping writes to the card again and again, so SD cards wear out faster. A USB drive or hard disk is recommended.\n"
+"Swapping writes to the card again and again, so SD cards wear out faster. A "
+"USB drive or hard disk is recommended.\n"
 "If you use the card: a low swappiness (10-20) keeps the writes to a minimum."
 msgstr ""
-"Swap-ul scrie pe card iar și iar, de aceea cardurile SD se uzează mai repede. Se recomandă o unitate USB sau un hard disk.\n"
-"Dacă folosiți cardul: un swappiness scăzut (10-20) reduce scrierile la minimum."
+"Swap-ul scrie pe card iar și iar, de aceea cardurile SD se uzează mai "
+"repede. Se recomandă o unitate USB sau un hard disk.\n"
+"Dacă folosiți cardul: un swappiness scăzut (10-20) reduce scrierile la "
+"minimum."
 
 msgid "Use SD card anyway"
 msgstr "Folosește totuși cardul SD"
@@ -778,8 +1145,8 @@ msgid "%s already exists and is not a swap file. Please remove it first."
 msgstr "%s există deja și nu este un fișier swap. Eliminați-l mai întâi."
 
 msgid ""
-"The existing swap file is in use and there is not enough free RAM to replace"
-" it."
+"The existing swap file is in use and there is not enough free RAM to replace "
+"it."
 msgstr ""
 "Fișierul swap existent este folosit și nu există suficientă RAM liberă "
 "pentru a-l înlocui."
@@ -842,8 +1209,8 @@ msgid ""
 "The swappiness is %d. With 10, the receiver swaps out less often and writes "
 "less to the card."
 msgstr ""
-"Swappiness este %d. Cu 10, receptorul folosește swap-ul mai rar și scrie mai"
-" puțin pe card."
+"Swappiness este %d. Cu 10, receptorul folosește swap-ul mai rar și scrie mai "
+"puțin pe card."
 
 msgid "Set swappiness to 10"
 msgstr "Setează swappiness la 10"
@@ -862,18 +1229,20 @@ msgstr "RAM comprimată (zram)  2/2"
 #, python-format
 msgid ""
 "Select the size of the compressed swap (RAM: %s).\n"
-"The memory is only used when data is actually swapped out; about half the RAM is a good value."
+"The memory is only used when data is actually swapped out; about half the "
+"RAM is a good value."
 msgstr ""
 "Alegeți dimensiunea swap-ului comprimat (RAM: %s).\n"
-"Memoria este folosită doar când datele chiar sunt mutate în swap; aproximativ jumătate din RAM este o valoare bună."
+"Memoria este folosită doar când datele chiar sunt mutate în swap; "
+"aproximativ jumătate din RAM este o valoare bună."
 
 #, python-format
 msgid ""
 "A compressed RAM swap of %s will be set up (algorithm: %s) and activated at "
 "every startup."
 msgstr ""
-"Va fi configurat un swap comprimat în RAM de %s (algoritm: %s) și activat la"
-" fiecare pornire."
+"Va fi configurat un swap comprimat în RAM de %s (algoritm: %s) și activat la "
+"fiecare pornire."
 
 msgid "kernel default"
 msgstr "implicit kernel"
@@ -910,69 +1279,27 @@ msgstr ""
 "Swap-ul comprimat în RAM va fi dezactivat și nu va mai fi configurat la "
 "pornire."
 
-msgid "Check for updates"
-msgstr "Caută actualizări"
-
 #, python-format
-msgid "When the plugin is opened, it asks GitHub at most once a day whether a new version exists, and shows a hint at the top. Only your IP address is transmitted; nothing is installed automatically. Downloads: %s"
-msgstr "La deschiderea pluginului, acesta întreabă GitHub cel mult o dată pe zi dacă există o versiune nouă și afișează un mesaj sus. Se transmite doar adresa IP; nimic nu se instalează automat. Descărcări: %s"
-
-#, python-format
-msgid "Update available: v%s"
-msgstr "Actualizare disponibilă: v%s"
-
-msgid "Check for updates?"
-msgstr "Căutați actualizări?"
+msgid ""
+"enigma2 uses %(used)s of %(total)s (RAM + swap) and keeps growing. A restart "
+"of the GUI gives the memory back (about 20 seconds)."
+msgstr ""
+"enigma2 folosește %(used)s din %(total)s (RAM + swap) și continuă să "
+"crească. O repornire a GUI eliberează memoria (circa 20 de secunde)."
 
 msgid ""
-"Simple Swap Manager can ask GitHub whether a new version is available. Only the IP address of this receiver is transmitted; nothing is installed automatically.\n"
-"This can be changed at any time in the settings."
+"Otherwise the GUI is restarted the next time the receiver is in standby."
 msgstr ""
-"Simple Swap Manager poate întreba GitHub dacă există o versiune nouă. Se transmite doar adresa IP a acestui receptor; nimic nu se instalează automat.\n"
-"Se poate modifica oricând în setări."
+"Altfel GUI va fi repornită data viitoare când receptorul este în standby."
 
-msgid "Yes, check for updates"
-msgstr "Da, caută actualizări"
+msgid "Restart GUI now"
+msgstr "Repornire GUI acum"
 
-msgid "At most once a day, when the plugin is opened"
-msgstr "Cel mult o dată pe zi, la deschiderea pluginului"
+msgid "Recordings are not interrupted: you are asked first"
+msgstr "Înregistrările nu sunt întrerupte: mai întâi apare o întrebare"
 
-msgid "No"
-msgstr "Nu"
+msgid "Asks again in six hours"
+msgstr "Întreabă din nou peste șase ore"
 
-msgid "Can be switched on later in the settings"
-msgstr "Se poate activa mai târziu în setări"
-
-msgid "EXISTS"
-msgstr "EXISTĂ"
-
-#, python-format
-msgid "swap file %s"
-msgstr "fișier swap %s"
-
-#, python-format
-msgid "A drive marked %s already has a swap file; choosing it changes the size."
-msgstr "O unitate marcată %s are deja un fișier swap; alegerea ei modifică dimensiunea."
-
-msgid "Check for updates now"
-msgstr "Caută actualizări acum"
-
-msgid "Check now"
-msgstr "Caută acum"
-
-msgid "Checking..."
-msgstr "Se caută..."
-
-msgid "Asks GitHub right away whether a new version is available, also when the automatic check is off. Only your IP address is transmitted; nothing is installed automatically."
-msgstr "Întreabă imediat GitHub dacă există o versiune nouă, chiar și când căutarea automată este oprită. Se transmite doar adresa IP; nimic nu se instalează automat."
-
-msgid "GitHub could not be reached. Please check the internet connection and try again later."
-msgstr "GitHub nu poate fi accesat. Verificați conexiunea la internet și încercați din nou mai târziu."
-
-#, python-format
-msgid "Simple Swap Manager %(new)s is available (installed: %(old)s).\nDownload: %(url)s"
-msgstr "Simple Swap Manager %(new)s este disponibil (instalat: %(old)s).\nDescărcare: %(url)s"
-
-#, python-format
-msgid "Simple Swap Manager is up to date (v%s)."
-msgstr "Simple Swap Manager este actualizat (v%s)."
+msgid "Memory almost full"
+msgstr "Memorie aproape plină"

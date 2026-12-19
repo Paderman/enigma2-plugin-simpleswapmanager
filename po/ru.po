@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimpleSwapManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-04 01:43+0100\n"
+"POT-Creation-Date: 2026-12-19 05:01+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0000\n"
 "Last-Translator: Claude (AI translation, corrections welcome)\n"
 "Language-Team: ru\n"
@@ -22,11 +22,62 @@ msgstr "Плагины и меню накопителей"
 msgid "Plugin browser only"
 msgstr "Только браузер плагинов"
 
+msgid "Off"
+msgstr "Выкл."
+
+msgid "Warn only"
+msgstr "Только предупреждать"
+
+msgid "Warn, restart in standby"
+msgstr "Предупреждать, перезапуск в режиме ожидания"
+
 msgid "Simple Swap Manager"
 msgstr "Simple Swap Manager"
 
 msgid "Create and manage swap files"
 msgstr "Создание и управление файлами подкачки"
+
+msgid "OK  Select     EXIT  Back"
+msgstr "OK  Выбрать     EXIT  Назад"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "OK  Refresh     ▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "‹ ›  Change     OK  Change / open     EXIT  Back"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "On"
+msgstr "Вкл."
+
+msgid "Discard changes"
+msgstr ""
+
+msgid "Back to the settings"
+msgstr ""
+
+msgid "Save changes?"
+msgstr ""
+
+msgid "Some settings were changed."
+msgstr ""
 
 msgid "Hard disk"
 msgstr "Жёсткий диск"
@@ -39,15 +90,6 @@ msgstr "SD-карта"
 
 msgid "Internal flash"
 msgstr "Флеш-память"
-
-msgid "OK  Select     EXIT  Back"
-msgstr "OK  Выбрать     EXIT  Назад"
-
-msgid "OK"
-msgstr "OK"
-
-msgid "Cancel"
-msgstr "Отмена"
 
 msgid ""
 "The zram device could not be created. This kernel probably does not support "
@@ -200,8 +242,8 @@ msgid ""
 "Compression algorithms offered by the kernel. lz4 is fastest, zstd "
 "compresses best."
 msgstr ""
-"Алгоритмы сжатия, которые предлагает ядро. lz4 — самый быстрый, zstd сжимает"
-" лучше всего."
+"Алгоритмы сжатия, которые предлагает ядро. lz4 — самый быстрый, zstd сжимает "
+"лучше всего."
 
 #, python-format
 msgid "active (%s)"
@@ -256,14 +298,190 @@ msgstr "Размер страницы"
 msgid "%d bytes"
 msgstr "%d байт"
 
+msgid "being measured (needs 6 hours)"
+msgstr "идёт измерение (нужно 6 часов)"
+
+msgid "not growing"
+msgstr "не растёт"
+
+#, python-format
+msgid "+%s per day"
+msgstr "+%s в день"
+
+msgid "Restart GUI?"
+msgstr "Перезапустить GUI?"
+
+#, python-format
+msgid ""
+"enigma2 uses %s. A restart of the GUI gives this memory back; it takes about "
+"20 seconds. Running recordings are not interrupted: you are asked first."
+msgstr ""
+"enigma2 использует %s. Перезапуск GUI освобождает эту память и занимает "
+"около 20 секунд. Идущие записи не прерываются: сначала будет вопрос."
+
+msgid "Restart now"
+msgstr "Перезапустить сейчас"
+
+msgid "Memory of enigma2"
+msgstr "Память enigma2"
+
+msgid "Restart GUI"
+msgstr "Перезапустить GUI"
+
+msgid "enigma2 now"
+msgstr "enigma2 сейчас"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM + swap"
+msgstr "%(used)s  ·  %(pct)d %% от ОЗУ + подкачки"
+
+msgid ""
+"Memory that enigma2 itself uses, in RAM and swapped out. It includes all "
+"plugins, the skin, the EPG and the players. Emptying caches does not make it "
+"smaller; only a restart of the GUI does."
+msgstr ""
+"Память, которую использует сам enigma2, в ОЗУ и в подкачке. Сюда входят все "
+"плагины, скин, EPG и плееры. Очистка кэшей её не уменьшает; помогает только "
+"перезапуск GUI."
+
+msgid "Growth"
+msgstr "Рост"
+
+msgid ""
+"Measured over the last two days since the GUI was started. A few MB per day "
+"are normal (EPG, pictures). If enigma2 grows by 50 MB or more every day, a "
+"part of it does not give memory back (a memory leak)."
+msgstr ""
+"Измерено за последние два дня с момента запуска GUI. Несколько МБ в день — "
+"это нормально (EPG, изображения). Если enigma2 растёт на 50 МБ и больше "
+"каждый день, какая-то его часть не возвращает память (утечка памяти)."
+
+#, python-format
+msgid "reached in about %d days"
+msgstr "будет достигнут примерно через %d дн."
+
+msgid "Limit"
+msgstr "Предел"
+
+msgid ""
+"When enigma2 uses more than this share of RAM + swap, the memory watch "
+"becomes active. Can be changed in the settings."
+msgstr ""
+"Когда enigma2 использует больше этой доли ОЗУ + подкачки, включается "
+"контроль памяти. Можно изменить в настройках."
+
+msgid "Memory watch"
+msgstr "Контроль памяти"
+
+msgid ""
+"Warn only: a message suggests restarting the GUI.\n"
+"Warn, restart in standby: in addition, the GUI is restarted automatically "
+"after ten minutes in standby, never during a recording or shortly before a "
+"timer. Afterwards the receiver goes back to standby."
+msgstr ""
+"Только предупреждать: сообщение предлагает перезапустить GUI.\n"
+"Предупреждать, перезапуск в режиме ожидания: кроме того, GUI автоматически "
+"перезапускается через десять минут в режиме ожидания, но никогда во время "
+"записи или незадолго до таймера. Затем ресивер возвращается в режим ожидания."
+
+msgid "no files"
+msgstr "нет файлов"
+
+msgid "Files in RAM (tmpfs)"
+msgstr "Файлы в ОЗУ (tmpfs)"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM"
+msgstr "%(used)s  ·  %(pct)d %% ОЗУ"
+
+msgid ""
+"Files in /tmp and other file systems in RAM (tmpfs) use memory like programs "
+"do. A restart of the GUI does not free it, only deleting the files or "
+"restarting the receiver. Plugins may still need them, so nothing is deleted "
+"automatically."
+msgstr "Файлы в /tmp и других файловых системах в ОЗУ (tmpfs) занимают память так же, как программы. Перезапуск GUI её не освобождает, помогает только удаление файлов или перезагрузка ресивера. Плагинам они могут ещё понадобиться, поэтому ничего не удаляется автоматически."
+
+#, python-format
+msgid "Largest: %s"
+msgstr "Самые большие: %s"
+
+msgid "Memory log"
+msgstr "Журнал памяти"
+
+msgid "off"
+msgstr "выкл."
+
+msgid ""
+"Without the log, growth and history cannot be shown. It can be switched on "
+"in the settings."
+msgstr ""
+"Без журнала рост и история не могут быть показаны. Его можно включить в "
+"настройках."
+
+msgid ""
+"How much enigma2 grew while the receiver was doing this (last 7 days). If it "
+"grows mainly during one activity, the cause is there - for IPTV, for "
+"example, the player for streams."
+msgstr ""
+"Насколько вырос enigma2, пока ресивер был занят этим (последние 7 дней). "
+"Если рост происходит в основном при одном занятии, причина там — для IPTV, "
+"например, в плеере потоков."
+
+msgid "While watching IPTV"
+msgstr "При просмотре IPTV"
+
+msgid "While watching TV"
+msgstr "При просмотре ТВ"
+
+msgid "During media playback"
+msgstr "При воспроизведении медиа"
+
+msgid "In standby"
+msgstr "В режиме ожидания"
+
+msgid "Other"
+msgstr "Прочее"
+
+#, python-format
+msgid "%(kb)s in %(hours)d h"
+msgstr "%(kb)s за %(hours)d ч"
+
+msgid "automatically"
+msgstr "автоматически"
+
+msgid "from the plugin"
+msgstr "из плагина"
+
+msgid "Last GUI restart"
+msgstr "Последний перезапуск GUI"
+
+#, python-format
+msgid ""
+"Last restart of the GUI by the memory watch or from the plugin. enigma2 used "
+"%s before."
+msgstr ""
+"Последний перезапуск GUI контролем памяти или из плагина. До этого enigma2 "
+"использовал %s."
+
+msgid ""
+"Lowest and highest value of enigma2 on that day. After a restart of the GUI "
+"it starts low again."
+msgstr ""
+"Наименьшее и наибольшее значение enigma2 в этот день. После перезапуска GUI "
+"оно снова начинается с низкого."
+
+msgid "History"
+msgstr "История"
+
+msgid "first value in 30 minutes"
+msgstr "первое значение через 30 минут"
+
+msgid "The memory watch writes one value every 30 minutes and keeps one week."
+msgstr ""
+"Контроль памяти записывает значение каждые 30 минут и хранит одну неделю."
+
 msgid "Simple Swap Manager settings"
 msgstr "Настройки Simple Swap Manager"
-
-msgid "Save"
-msgstr "Сохранить"
-
-msgid "Off"
-msgstr "Выкл."
 
 msgid "Swap file at startup"
 msgstr "Файл подкачки при запуске"
@@ -299,11 +517,11 @@ msgstr "Сжатие zram"
 
 msgid ""
 "Compression algorithm for the compressed RAM swap. lz4 is fastest, zstd "
-"compresses best but needs more CPU. A change takes effect the next time zram"
-" is set up."
+"compresses best but needs more CPU. A change takes effect the next time zram "
+"is set up."
 msgstr ""
-"Алгоритм сжатия для сжатой подкачки в ОЗУ. lz4 — самый быстрый, zstd сжимает"
-" лучше всего, но требует больше ресурсов ЦП. Изменение вступит в силу при "
+"Алгоритм сжатия для сжатой подкачки в ОЗУ. lz4 — самый быстрый, zstd сжимает "
+"лучше всего, но требует больше ресурсов ЦП. Изменение вступит в силу при "
 "следующей настройке zram."
 
 msgid "zram at startup"
@@ -313,8 +531,83 @@ msgstr "zram при запуске"
 msgid "Set up the compressed RAM swap (%s) every time the receiver starts."
 msgstr "Настраивать сжатую подкачку в ОЗУ (%s) при каждом запуске ресивера."
 
-msgid "On"
-msgstr "Вкл."
+msgid ""
+"Watches the memory of enigma2 itself. If it keeps growing, RAM and swap fill "
+"up over days until the kernel ends programs; only a restart of the GUI gives "
+"the memory back."
+msgstr ""
+"Следит за памятью самого enigma2. Если она постоянно растёт, ОЗУ и подкачка "
+"заполняются за несколько дней, пока ядро не начнёт завершать программы; "
+"вернуть память может только перезапуск GUI."
+
+msgid ""
+"Warn, restart in standby: restarts the GUI after ten minutes in standby, "
+"never during a recording or shortly before a timer."
+msgstr ""
+"Предупреждать, перезапуск в режиме ожидания: перезапускает GUI через десять "
+"минут в режиме ожидания, но никогда во время записи или незадолго до таймера."
+
+msgid "Limit for enigma2"
+msgstr "Предел для enigma2"
+
+#, python-format
+msgid ""
+"The memory watch becomes active when enigma2 uses more than this share of "
+"RAM + swap (%s). Without a swap file, the limit is reached sooner."
+msgstr ""
+"Контроль памяти включается, когда enigma2 использует больше этой доли ОЗУ + "
+"подкачки (%s). Без файла подкачки предел достигается раньше."
+
+#, python-format
+msgid ""
+"Writes the memory of enigma2 every 30 minutes into a small file (%s, one "
+"week). It shows how fast enigma2 grows and during which activity - this "
+"helps to find the cause."
+msgstr ""
+"Каждые 30 минут записывает память enigma2 в небольшой файл (%s, одна "
+"неделя). По нему видно, как быстро растёт enigma2 и при каком занятии, — это "
+"помогает найти причину."
+
+msgid ""
+"Shows how much memory enigma2 uses, how fast it grows and while doing what. "
+"A restart of the GUI is possible there. Press OK to open."
+msgstr ""
+"Показывает, сколько памяти использует enigma2, как быстро она растёт и при "
+"чём. Там же можно перезапустить GUI. Открыть кнопкой OK."
+
+msgid "Open"
+msgstr "Открыть"
+
+msgid "Check for updates"
+msgstr "Проверять обновления"
+
+#, python-format
+msgid ""
+"When the plugin is opened, it asks GitHub at most once a day whether a new "
+"version exists, and shows a hint at the top. Only your IP address is "
+"transmitted; nothing is installed automatically. Downloads: %s"
+msgstr ""
+"При открытии плагин не чаще одного раза в день спрашивает GitHub, есть ли "
+"новая версия, и показывает уведомление вверху. Передаётся только IP-адрес; "
+"ничего не устанавливается автоматически. Загрузки: %s"
+
+msgid "Check for updates now"
+msgstr "Проверить обновления сейчас"
+
+msgid ""
+"Asks GitHub right away whether a new version is available, also when the "
+"automatic check is off. Only your IP address is transmitted; nothing is "
+"installed automatically."
+msgstr ""
+"Сразу спрашивает GitHub, есть ли новая версия, даже если автоматическая "
+"проверка выключена. Передаётся только IP-адрес; ничего не устанавливается "
+"автоматически."
+
+msgid "Check now"
+msgstr "Проверить"
+
+msgid "Checking..."
+msgstr "Проверка..."
 
 msgid "Show plugin in"
 msgstr "Показывать плагин в"
@@ -333,9 +626,6 @@ msgstr ""
 "Показывает, что поддерживает этот ресивер: ядро, zram, zswap и накопители. "
 "Нажмите OK, чтобы открыть."
 
-msgid "Open"
-msgstr "Открыть"
-
 msgid "Uninstall plugin..."
 msgstr "Удалить плагин..."
 
@@ -348,6 +638,29 @@ msgstr ""
 
 msgid "Uninstall"
 msgstr "Удалить"
+
+msgid ""
+"GitHub could not be reached. Please check the internet connection and try "
+"again later."
+msgstr ""
+"GitHub недоступен. Проверьте подключение к интернету и повторите попытку "
+"позже."
+
+#, python-format
+msgid "Update available: v%s"
+msgstr "Доступно обновление: v%s"
+
+#, python-format
+msgid ""
+"Simple Swap Manager %(new)s is available (installed: %(old)s).\n"
+"Download: %(url)s"
+msgstr ""
+"Доступен Simple Swap Manager %(new)s (установлен: %(old)s).\n"
+"Загрузка: %(url)s"
+
+#, python-format
+msgid "Simple Swap Manager is up to date (v%s)."
+msgstr "Simple Swap Manager актуален (v%s)."
 
 msgid "Uninstall Simple Swap Manager"
 msgstr "Удаление Simple Swap Manager"
@@ -378,8 +691,8 @@ msgstr "Недостаточно свободной памяти"
 
 #, python-format
 msgid ""
-"%s are currently stored in this swap space, but there is not enough free RAM"
-" to take it back. Close some plugins or restart the GUI first."
+"%s are currently stored in this swap space, but there is not enough free RAM "
+"to take it back. Close some plugins or restart the GUI first."
 msgstr ""
 "В этой области подкачки сейчас хранится %s, но свободной ОЗУ недостаточно, "
 "чтобы вернуть эти данные. Сначала закройте несколько плагинов или "
@@ -403,6 +716,9 @@ msgstr "Подкачка"
 msgid "Total"
 msgstr "Всего"
 
+msgid "Enigma2"
+msgstr "Enigma2"
+
 msgid "CPU"
 msgstr "ЦП"
 
@@ -422,12 +738,35 @@ msgstr "OK  Опции     MENU  Настройки     INFO  О системе 
 msgid "Create"
 msgstr "Создать"
 
-msgid "Settings"
-msgstr "Настройки"
-
 #, python-format
 msgid "Out of memory %d times since start - INFO for details"
 msgstr "Нехватка памяти %d раз с запуска – подробности по INFO"
+
+msgid "Yes, check for updates"
+msgstr "Да, проверять обновления"
+
+msgid "At most once a day, when the plugin is opened"
+msgstr "Не чаще одного раза в день, при открытии плагина"
+
+msgid "No"
+msgstr "Нет"
+
+msgid "Can be switched on later in the settings"
+msgstr "Можно включить позже в настройках"
+
+msgid "Check for updates?"
+msgstr "Проверять обновления?"
+
+msgid ""
+"Simple Swap Manager can ask GitHub whether a new version is available. Only "
+"the IP address of this receiver is transmitted; nothing is installed "
+"automatically.\n"
+"This can be changed at any time in the settings."
+msgstr ""
+"Simple Swap Manager может спрашивать GitHub, доступна ли новая версия. "
+"Передаётся только IP-адрес этого ресивера; ничего не устанавливается "
+"автоматически.\n"
+"Это можно изменить в любое время в настройках."
 
 #, python-format
 msgid "%s of %s used"
@@ -450,6 +789,10 @@ msgstr "Запуск: выкл."
 #, python-format
 msgid "zram: %s"
 msgstr "zram: %s"
+
+#, python-format
+msgid "limit %s"
+msgstr "предел %s"
 
 #, python-format
 msgid "Swap in: %s/s, out: %s/s"
@@ -480,17 +823,22 @@ msgstr "АВТОЗАПУСК"
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted - press YELLOW for compressed RAM (zram)."
+"No external drive with a Linux file system (ext4, ...) is mounted - press "
+"YELLOW for compressed RAM (zram)."
 msgstr ""
 "Области подкачки не найдены.\n"
-"Нет внешнего накопителя с файловой системой Linux (ext4, ...) – ЖЁЛТАЯ: сжатая RAM (zram)."
+"Нет внешнего накопителя с файловой системой Linux (ext4, ...) – ЖЁЛТАЯ: "
+"сжатая RAM (zram)."
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted. Connect a USB drive or hard disk and mount it in the image's drive settings."
+"No external drive with a Linux file system (ext4, ...) is mounted. Connect a "
+"USB drive or hard disk and mount it in the image's drive settings."
 msgstr ""
 "Области подкачки не найдены.\n"
-"Не подключён внешний накопитель с файловой системой Linux (ext4, ...). Подключите USB-накопитель или жёсткий диск и смонтируйте его в настройках дисков образа."
+"Не подключён внешний накопитель с файловой системой Linux (ext4, ...). "
+"Подключите USB-накопитель или жёсткий диск и смонтируйте его в настройках "
+"дисков образа."
 
 #, python-format
 msgid "%s RAM"
@@ -554,6 +902,9 @@ msgstr "Удалить файл подкачки и освободить мес�
 msgid "Create new swap file"
 msgstr "Создать новый файл подкачки"
 
+msgid "Growth, history, restart the GUI"
+msgstr "Рост, история, перезапуск GUI"
+
 msgid "What this receiver supports"
 msgstr "Что поддерживает этот ресивер"
 
@@ -616,17 +967,11 @@ msgstr "Удалить файл подкачки?"
 msgid "%s (%s) will be deactivated and deleted."
 msgstr "%s (%s) будет отключён и удалён."
 
-msgid "Restart GUI?"
-msgstr "Перезапустить GUI?"
-
 msgid ""
 "The plugin is unloaded completely after restarting the GUI. Restart now?"
 msgstr ""
 "Плагин полностью выгружается только после перезапуска GUI. Перезапустить "
 "сейчас?"
-
-msgid "Restart now"
-msgstr "Перезапустить сейчас"
 
 msgid "Later"
 msgstr "Позже"
@@ -669,19 +1014,36 @@ msgstr "РЕКОМЕНДУЕТСЯ"
 msgid "FULL"
 msgstr "ЗАПОЛНЕН"
 
+#, python-format
+msgid "swap file %s"
+msgstr "файл подкачки %s"
+
+msgid "EXISTS"
+msgstr "ЕСТЬ"
+
 msgid ""
 "Where should the swap file be stored?\n"
 "A hard disk or USB drive is best; internal flash wears out faster."
 msgstr ""
 "Где сохранить файл подкачки?\n"
-"Лучше всего жёсткий диск или USB-накопитель; внутренняя флеш-память изнашивается быстрее."
+"Лучше всего жёсткий диск или USB-накопитель; внутренняя флеш-память "
+"изнашивается быстрее."
 
 msgid ""
 "Where should the swap space be created?\n"
-"zram compresses memory inside the RAM; it can be combined with a swap file on a drive."
+"zram compresses memory inside the RAM; it can be combined with a swap file "
+"on a drive."
 msgstr ""
 "Где создать область подкачки?\n"
-"zram сжимает память внутри ОЗУ; его можно сочетать с файлом подкачки на накопителе."
+"zram сжимает память внутри ОЗУ; его можно сочетать с файлом подкачки на "
+"накопителе."
+
+#, python-format
+msgid ""
+"A drive marked %s already has a swap file; choosing it changes the size."
+msgstr ""
+"На носителе с отметкой %s уже есть файл подкачки; при выборе меняется его "
+"размер."
 
 msgid "Create swap file  1/2"
 msgstr "Создание файла подкачки  1/2"
@@ -720,11 +1082,14 @@ msgid "Use SD card?"
 msgstr "Использовать SD-карту?"
 
 msgid ""
-"Swapping writes to the card again and again, so SD cards wear out faster. A USB drive or hard disk is recommended.\n"
+"Swapping writes to the card again and again, so SD cards wear out faster. A "
+"USB drive or hard disk is recommended.\n"
 "If you use the card: a low swappiness (10-20) keeps the writes to a minimum."
 msgstr ""
-"Подкачка снова и снова записывает данные на карту, поэтому SD-карты изнашиваются быстрее. Рекомендуется USB-накопитель или жёсткий диск.\n"
-"Если используете карту: низкое значение swappiness (10-20) сводит запись к минимуму."
+"Подкачка снова и снова записывает данные на карту, поэтому SD-карты "
+"изнашиваются быстрее. Рекомендуется USB-накопитель или жёсткий диск.\n"
+"Если используете карту: низкое значение swappiness (10-20) сводит запись к "
+"минимуму."
 
 msgid "Use SD card anyway"
 msgstr "Всё равно использовать SD-карту"
@@ -774,11 +1139,11 @@ msgid "%s already exists and is not a swap file. Please remove it first."
 msgstr "%s уже существует и не является файлом подкачки. Сначала удалите его."
 
 msgid ""
-"The existing swap file is in use and there is not enough free RAM to replace"
-" it."
+"The existing swap file is in use and there is not enough free RAM to replace "
+"it."
 msgstr ""
-"Существующий файл подкачки используется, и свободной ОЗУ недостаточно, чтобы"
-" заменить его."
+"Существующий файл подкачки используется, и свободной ОЗУ недостаточно, чтобы "
+"заменить его."
 
 #, python-format
 msgid "%s will be recreated with %s instead of %s."
@@ -858,10 +1223,12 @@ msgstr "Сжатая ОЗУ (zram)  2/2"
 #, python-format
 msgid ""
 "Select the size of the compressed swap (RAM: %s).\n"
-"The memory is only used when data is actually swapped out; about half the RAM is a good value."
+"The memory is only used when data is actually swapped out; about half the "
+"RAM is a good value."
 msgstr ""
 "Выберите размер сжатой подкачки (ОЗУ: %s).\n"
-"Память используется только тогда, когда данные действительно выгружаются; около половины ОЗУ — хорошее значение."
+"Память используется только тогда, когда данные действительно выгружаются; "
+"около половины ОЗУ — хорошее значение."
 
 #, python-format
 msgid ""
@@ -906,69 +1273,28 @@ msgstr ""
 "Сжатая подкачка в ОЗУ будет отключена и больше не будет настраиваться при "
 "запуске."
 
-msgid "Check for updates"
-msgstr "Проверять обновления"
-
 #, python-format
-msgid "When the plugin is opened, it asks GitHub at most once a day whether a new version exists, and shows a hint at the top. Only your IP address is transmitted; nothing is installed automatically. Downloads: %s"
-msgstr "При открытии плагин не чаще одного раза в день спрашивает GitHub, есть ли новая версия, и показывает уведомление вверху. Передаётся только IP-адрес; ничего не устанавливается автоматически. Загрузки: %s"
-
-#, python-format
-msgid "Update available: v%s"
-msgstr "Доступно обновление: v%s"
-
-msgid "Check for updates?"
-msgstr "Проверять обновления?"
+msgid ""
+"enigma2 uses %(used)s of %(total)s (RAM + swap) and keeps growing. A restart "
+"of the GUI gives the memory back (about 20 seconds)."
+msgstr ""
+"enigma2 использует %(used)s из %(total)s (ОЗУ + подкачка) и продолжает "
+"расти. Перезапуск GUI освобождает память (около 20 секунд)."
 
 msgid ""
-"Simple Swap Manager can ask GitHub whether a new version is available. Only the IP address of this receiver is transmitted; nothing is installed automatically.\n"
-"This can be changed at any time in the settings."
+"Otherwise the GUI is restarted the next time the receiver is in standby."
 msgstr ""
-"Simple Swap Manager может спрашивать GitHub, доступна ли новая версия. Передаётся только IP-адрес этого ресивера; ничего не устанавливается автоматически.\n"
-"Это можно изменить в любое время в настройках."
+"Иначе GUI будет перезапущен, когда ресивер в следующий раз окажется в режиме "
+"ожидания."
 
-msgid "Yes, check for updates"
-msgstr "Да, проверять обновления"
+msgid "Restart GUI now"
+msgstr "Перезапустить GUI сейчас"
 
-msgid "At most once a day, when the plugin is opened"
-msgstr "Не чаще одного раза в день, при открытии плагина"
+msgid "Recordings are not interrupted: you are asked first"
+msgstr "Записи не прерываются: сначала будет вопрос"
 
-msgid "No"
-msgstr "Нет"
+msgid "Asks again in six hours"
+msgstr "Спросит снова через шесть часов"
 
-msgid "Can be switched on later in the settings"
-msgstr "Можно включить позже в настройках"
-
-msgid "EXISTS"
-msgstr "ЕСТЬ"
-
-#, python-format
-msgid "swap file %s"
-msgstr "файл подкачки %s"
-
-#, python-format
-msgid "A drive marked %s already has a swap file; choosing it changes the size."
-msgstr "На носителе с отметкой %s уже есть файл подкачки; при выборе меняется его размер."
-
-msgid "Check for updates now"
-msgstr "Проверить обновления сейчас"
-
-msgid "Check now"
-msgstr "Проверить"
-
-msgid "Checking..."
-msgstr "Проверка..."
-
-msgid "Asks GitHub right away whether a new version is available, also when the automatic check is off. Only your IP address is transmitted; nothing is installed automatically."
-msgstr "Сразу спрашивает GitHub, есть ли новая версия, даже если автоматическая проверка выключена. Передаётся только IP-адрес; ничего не устанавливается автоматически."
-
-msgid "GitHub could not be reached. Please check the internet connection and try again later."
-msgstr "GitHub недоступен. Проверьте подключение к интернету и повторите попытку позже."
-
-#, python-format
-msgid "Simple Swap Manager %(new)s is available (installed: %(old)s).\nDownload: %(url)s"
-msgstr "Доступен Simple Swap Manager %(new)s (установлен: %(old)s).\nЗагрузка: %(url)s"
-
-#, python-format
-msgid "Simple Swap Manager is up to date (v%s)."
-msgstr "Simple Swap Manager актуален (v%s)."
+msgid "Memory almost full"
+msgstr "Память почти заполнена"

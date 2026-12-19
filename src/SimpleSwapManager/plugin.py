@@ -15,7 +15,7 @@ from Plugins.Plugin import PluginDescriptor
 from . import _
 from . import swaputil
 
-VERSION = "1.1.1"
+VERSION = "1.2.0"
 
 config.plugins.simpleswapmanager = ConfigSubsection()
 config.plugins.simpleswapmanager.bootfile = ConfigText(default="")
@@ -35,6 +35,14 @@ config.plugins.simpleswapmanager.update_check = ConfigYesNo(default=False)
 config.plugins.simpleswapmanager.update_asked = ConfigYesNo(default=False)
 config.plugins.simpleswapmanager.update_last = ConfigText(default="")    # time of the last check
 config.plugins.simpleswapmanager.update_latest = ConfigText(default="")  # latest version found
+# memory watch: measures enigma2 itself, warns and (mode "auto") restarts the GUI in standby
+config.plugins.simpleswapmanager.memguard = ConfigSelection(
+	default="warn",
+	choices=[("off", _("Off")), ("warn", _("Warn only")), ("auto", _("Warn, restart in standby"))])
+config.plugins.simpleswapmanager.memguard_limit = ConfigSelection(
+	default="60", choices=[(str(p), "%d %%" % p) for p in swaputil.GUARD_LIMITS])
+config.plugins.simpleswapmanager.memlog = ConfigYesNo(default=True)
+config.plugins.simpleswapmanager.memguard_last = ConfigText(default="")  # time of the last automatic restart
 
 
 def zramAlgorithm():
@@ -119,6 +127,13 @@ def sessionstart(reason, session=None, **kwargs):
 	if reason == 0 and autoStarter is None:
 		autoStarter = SwapAutoStart()
 		autoStarter.start()
+		if session is not None:
+			try:
+				from . import memguard
+				memguard.start(session)
+			except Exception:
+				import traceback
+				traceback.print_exc()
 
 
 def main(session, **kwargs):

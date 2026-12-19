@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimpleSwapManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-04 01:43+0100\n"
+"POT-Creation-Date: 2026-12-19 05:01+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0000\n"
 "Last-Translator: Claude (AI translation, corrections welcome)\n"
 "Language-Team: th\n"
@@ -22,11 +22,62 @@ msgstr "ปลั๊กอินและเมนูอุปกรณ์จั
 msgid "Plugin browser only"
 msgstr "เฉพาะเบราว์เซอร์ปลั๊กอิน"
 
+msgid "Off"
+msgstr "ปิด"
+
+msgid "Warn only"
+msgstr "เตือนเท่านั้น"
+
+msgid "Warn, restart in standby"
+msgstr "เตือน และรีสตาร์ทในโหมดสแตนด์บาย"
+
 msgid "Simple Swap Manager"
 msgstr "Simple Swap Manager"
 
 msgid "Create and manage swap files"
 msgstr "สร้างและจัดการไฟล์สว็อป"
+
+msgid "OK  Select     EXIT  Back"
+msgstr "OK  เลือก     EXIT  กลับ"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+msgid "OK  Refresh     ▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "‹ ›  Change     OK  Change / open     EXIT  Back"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Save"
+msgstr "บันทึก"
+
+msgid "Settings"
+msgstr "ตั้งค่า"
+
+msgid "On"
+msgstr "เปิด"
+
+msgid "Discard changes"
+msgstr ""
+
+msgid "Back to the settings"
+msgstr ""
+
+msgid "Save changes?"
+msgstr ""
+
+msgid "Some settings were changed."
+msgstr ""
 
 msgid "Hard disk"
 msgstr "ฮาร์ดดิสก์"
@@ -39,15 +90,6 @@ msgstr "การ์ด SD"
 
 msgid "Internal flash"
 msgstr "แฟลชภายใน"
-
-msgid "OK  Select     EXIT  Back"
-msgstr "OK  เลือก     EXIT  กลับ"
-
-msgid "OK"
-msgstr "OK"
-
-msgid "Cancel"
-msgstr "ยกเลิก"
 
 msgid ""
 "The zram device could not be created. This kernel probably does not support "
@@ -94,8 +136,7 @@ msgid ""
 "The kernel of this receiver (%s) was built without zram. A swap file on a "
 "drive is the best solution here."
 msgstr ""
-"เคอร์เนลของเครื่องรับนี้ (%s) ถูกสร้างโดยไม่มี zram "
-"ไฟล์สว็อปบนไดรฟ์จึงเป็นทางเลือกที่ดีที่สุด"
+"เคอร์เนลของเครื่องรับนี้ (%s) ถูกสร้างโดยไม่มี zram ไฟล์สว็อปบนไดรฟ์จึงเป็นทางเลือกที่ดีที่สุด"
 
 #, python-format
 msgid ""
@@ -163,9 +204,8 @@ msgid ""
 "(counted since the plugin was installed). If it happens, a swap file - or a "
 "bigger one - helps."
 msgstr ""
-"จำนวนครั้งที่ RAM และสว็อปเต็มจนเคอร์เนลต้องปิดโปรแกรม "
-"(นับตั้งแต่ติดตั้งปลั๊กอิน) หากเกิดขึ้น ไฟล์สว็อป - หรือไฟล์ที่ใหญ่ขึ้น - "
-"จะช่วยได้"
+"จำนวนครั้งที่ RAM และสว็อปเต็มจนเคอร์เนลต้องปิดโปรแกรม (นับตั้งแต่ติดตั้งปลั๊กอิน) หากเกิดขึ้น "
+"ไฟล์สว็อป - หรือไฟล์ที่ใหญ่ขึ้น - จะช่วยได้"
 
 msgid "Swap support"
 msgstr "การรองรับสว็อป"
@@ -183,8 +223,7 @@ msgid ""
 "zram compresses swapped out memory inside the RAM (about 2-3:1) - no drive "
 "needed."
 msgstr ""
-"zram บีบอัดหน่วยความจำที่ถูกสว็อปออกไว้ใน RAM โดยตรง (ประมาณ 2-3:1) - "
-"ไม่ต้องใช้ไดรฟ์"
+"zram บีบอัดหน่วยความจำที่ถูกสว็อปออกไว้ใน RAM โดยตรง (ประมาณ 2-3:1) - ไม่ต้องใช้ไดรฟ์"
 
 msgid "zram (compressed RAM)"
 msgstr "zram (RAM แบบบีบอัด)"
@@ -198,8 +237,7 @@ msgstr "ทราบหลังจากโหลด"
 msgid ""
 "Compression algorithms offered by the kernel. lz4 is fastest, zstd "
 "compresses best."
-msgstr ""
-"อัลกอริทึมการบีบอัดที่เคอร์เนลมีให้ lz4 เร็วที่สุด zstd บีบอัดได้ดีที่สุด"
+msgstr "อัลกอริทึมการบีบอัดที่เคอร์เนลมีให้ lz4 เร็วที่สุด zstd บีบอัดได้ดีที่สุด"
 
 #, python-format
 msgid "active (%s)"
@@ -214,9 +252,7 @@ msgstr "zswap"
 msgid ""
 "zswap is a compressed cache in front of a swap file. It is only shown here "
 "for information."
-msgstr ""
-"zswap คือแคชแบบบีบอัดที่อยู่หน้าไฟล์สว็อป "
-"แสดงไว้ที่นี่เพื่อเป็นข้อมูลเท่านั้น"
+msgstr "zswap คือแคชแบบบีบอัดที่อยู่หน้าไฟล์สว็อป แสดงไว้ที่นี่เพื่อเป็นข้อมูลเท่านั้น"
 
 msgid "none (only internal flash)"
 msgstr "ไม่มี (มีเฉพาะแฟลชภายใน)"
@@ -238,9 +274,7 @@ msgstr "การกำหนดค่าเคอร์เนล"
 msgid ""
 "/proc/config.gz lets the plugin see exactly which features the kernel was "
 "built with."
-msgstr ""
-"/proc/config.gz "
-"ทำให้ปลั๊กอินรู้ได้แน่ชัดว่าเคอร์เนลถูกสร้างพร้อมฟังก์ชันใดบ้าง"
+msgstr "/proc/config.gz ทำให้ปลั๊กอินรู้ได้แน่ชัดว่าเคอร์เนลถูกสร้างพร้อมฟังก์ชันใดบ้าง"
 
 msgid "Swappiness"
 msgstr "Swappiness"
@@ -252,14 +286,181 @@ msgstr "ขนาดหน้า"
 msgid "%d bytes"
 msgstr "%d ไบต์"
 
+msgid "being measured (needs 6 hours)"
+msgstr "กำลังวัด (ต้องใช้ 6 ชั่วโมง)"
+
+msgid "not growing"
+msgstr "ไม่เพิ่มขึ้น"
+
+#, python-format
+msgid "+%s per day"
+msgstr "+%s ต่อวัน"
+
+msgid "Restart GUI?"
+msgstr "รีสตาร์ท GUI หรือไม่?"
+
+#, python-format
+msgid ""
+"enigma2 uses %s. A restart of the GUI gives this memory back; it takes about "
+"20 seconds. Running recordings are not interrupted: you are asked first."
+msgstr ""
+"enigma2 ใช้หน่วยความจำ %s การรีสตาร์ท GUI จะคืนหน่วยความจำนี้และใช้เวลาประมาณ 20 วินาที "
+"การบันทึกที่กำลังทำอยู่จะไม่ถูกขัดจังหวะ: จะมีคำถามก่อน"
+
+msgid "Restart now"
+msgstr "รีสตาร์ทตอนนี้"
+
+msgid "Memory of enigma2"
+msgstr "หน่วยความจำของ enigma2"
+
+msgid "Restart GUI"
+msgstr "รีสตาร์ท GUI"
+
+msgid "enigma2 now"
+msgstr "enigma2 ตอนนี้"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM + swap"
+msgstr "%(used)s  ·  %(pct)d %% ของ RAM + สว็อป"
+
+msgid ""
+"Memory that enigma2 itself uses, in RAM and swapped out. It includes all "
+"plugins, the skin, the EPG and the players. Emptying caches does not make it "
+"smaller; only a restart of the GUI does."
+msgstr ""
+"หน่วยความจำที่ enigma2 ใช้เอง ทั้งใน RAM และที่ย้ายไปสว็อป รวมปลั๊กอินทั้งหมด สกิน EPG "
+"และเครื่องเล่น การล้างแคชไม่ทำให้ลดลง มีเพียงการรีสตาร์ท GUI เท่านั้น"
+
+msgid "Growth"
+msgstr "การเพิ่มขึ้น"
+
+msgid ""
+"Measured over the last two days since the GUI was started. A few MB per day "
+"are normal (EPG, pictures). If enigma2 grows by 50 MB or more every day, a "
+"part of it does not give memory back (a memory leak)."
+msgstr ""
+"วัดในช่วงสองวันล่าสุดนับตั้งแต่เริ่ม GUI การเพิ่มขึ้นไม่กี่ MB ต่อวันถือว่าปกติ (EPG, รูปภาพ) หาก "
+"enigma2 เพิ่มขึ้น 50 MB หรือมากกว่าทุกวัน แสดงว่ามีบางส่วนไม่คืนหน่วยความจำ (หน่วยความจำรั่ว)"
+
+#, python-format
+msgid "reached in about %d days"
+msgstr "จะถึงในประมาณ %d วัน"
+
+msgid "Limit"
+msgstr "ขีดจำกัด"
+
+msgid ""
+"When enigma2 uses more than this share of RAM + swap, the memory watch "
+"becomes active. Can be changed in the settings."
+msgstr ""
+"เมื่อ enigma2 ใช้มากกว่าสัดส่วนนี้ของ RAM + สว็อป ตัวเฝ้าหน่วยความจำจะทำงาน "
+"เปลี่ยนได้ในการตั้งค่า"
+
+msgid "Memory watch"
+msgstr "ตัวเฝ้าหน่วยความจำ"
+
+msgid ""
+"Warn only: a message suggests restarting the GUI.\n"
+"Warn, restart in standby: in addition, the GUI is restarted automatically "
+"after ten minutes in standby, never during a recording or shortly before a "
+"timer. Afterwards the receiver goes back to standby."
+msgstr ""
+"เตือนเท่านั้น: ข้อความจะแนะนำให้รีสตาร์ท GUI\n"
+"เตือน และรีสตาร์ทในโหมดสแตนด์บาย: นอกจากนี้ GUI "
+"จะรีสตาร์ทอัตโนมัติหลังอยู่ในโหมดสแตนด์บายสิบนาที ไม่ทำระหว่างการบันทึกหรือก่อนตัวตั้งเวลาไม่นาน "
+"จากนั้นเครื่องรับจะกลับสู่โหมดสแตนด์บาย"
+
+msgid "no files"
+msgstr "ไม่มีไฟล์"
+
+msgid "Files in RAM (tmpfs)"
+msgstr "ไฟล์ใน RAM (tmpfs)"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM"
+msgstr "%(used)s  ·  %(pct)d %% ของ RAM"
+
+msgid ""
+"Files in /tmp and other file systems in RAM (tmpfs) use memory like programs "
+"do. A restart of the GUI does not free it, only deleting the files or "
+"restarting the receiver. Plugins may still need them, so nothing is deleted "
+"automatically."
+msgstr "ไฟล์ใน /tmp และระบบไฟล์อื่นใน RAM (tmpfs) ใช้หน่วยความจำเหมือนโปรแกรม การรีสตาร์ท GUI ไม่ได้คืนหน่วยความจำนี้ มีเพียงการลบไฟล์หรือรีสตาร์ทเครื่องรับเท่านั้น ปลั๊กอินอาจยังต้องใช้ไฟล์เหล่านี้ จึงไม่มีการลบอัตโนมัติ"
+
+#, python-format
+msgid "Largest: %s"
+msgstr "ใหญ่ที่สุด: %s"
+
+msgid "Memory log"
+msgstr "บันทึกหน่วยความจำ"
+
+msgid "off"
+msgstr "ปิด"
+
+msgid ""
+"Without the log, growth and history cannot be shown. It can be switched on "
+"in the settings."
+msgstr "หากไม่มีบันทึก จะแสดงการเพิ่มขึ้นและประวัติไม่ได้ เปิดได้ในการตั้งค่า"
+
+msgid ""
+"How much enigma2 grew while the receiver was doing this (last 7 days). If it "
+"grows mainly during one activity, the cause is there - for IPTV, for "
+"example, the player for streams."
+msgstr ""
+"enigma2 เพิ่มขึ้นเท่าใดขณะที่เครื่องรับทำสิ่งนี้ (7 วันล่าสุด) หากเพิ่มขึ้นส่วนใหญ่ระหว่างกิจกรรมเดียว "
+"สาเหตุอยู่ที่นั่น เช่น สำหรับ IPTV คือเครื่องเล่นสตรีม"
+
+msgid "While watching IPTV"
+msgstr "ขณะดู IPTV"
+
+msgid "While watching TV"
+msgstr "ขณะดูทีวี"
+
+msgid "During media playback"
+msgstr "ขณะเล่นสื่อ"
+
+msgid "In standby"
+msgstr "ในโหมดสแตนด์บาย"
+
+msgid "Other"
+msgstr "อื่น ๆ"
+
+#, python-format
+msgid "%(kb)s in %(hours)d h"
+msgstr "%(kb)s ใน %(hours)d ชม."
+
+msgid "automatically"
+msgstr "อัตโนมัติ"
+
+msgid "from the plugin"
+msgstr "จากปลั๊กอิน"
+
+msgid "Last GUI restart"
+msgstr "การรีสตาร์ท GUI ครั้งล่าสุด"
+
+#, python-format
+msgid ""
+"Last restart of the GUI by the memory watch or from the plugin. enigma2 used "
+"%s before."
+msgstr ""
+"การรีสตาร์ท GUI ครั้งล่าสุดโดยตัวเฝ้าหน่วยความจำหรือจากปลั๊กอิน ก่อนหน้านั้น enigma2 ใช้ %s"
+
+msgid ""
+"Lowest and highest value of enigma2 on that day. After a restart of the GUI "
+"it starts low again."
+msgstr "ค่าต่ำสุดและสูงสุดของ enigma2 ในวันนั้น หลังรีสตาร์ท GUI ค่าจะเริ่มต่ำอีกครั้ง"
+
+msgid "History"
+msgstr "ประวัติ"
+
+msgid "first value in 30 minutes"
+msgstr "ค่าแรกในอีก 30 นาที"
+
+msgid "The memory watch writes one value every 30 minutes and keeps one week."
+msgstr "ตัวเฝ้าหน่วยความจำบันทึกค่าทุก 30 นาทีและเก็บไว้หนึ่งสัปดาห์"
+
 msgid "Simple Swap Manager settings"
 msgstr "การตั้งค่า Simple Swap Manager"
-
-msgid "Save"
-msgstr "บันทึก"
-
-msgid "Off"
-msgstr "ปิด"
 
 msgid "Swap file at startup"
 msgstr "ไฟล์สว็อปเมื่อเริ่มระบบ"
@@ -276,13 +477,12 @@ msgid ""
 "How eagerly the kernel moves memory to swap (0-100). Lower values keep data "
 "in RAM longer; 10-30 is a good choice for receivers. Current value: %d"
 msgstr ""
-"ระดับที่เคอร์เนลย้ายหน่วยความจำไปยังสว็อป (0-100) ค่าต่ำจะเก็บข้อมูลไว้ใน "
-"RAM นานกว่า สำหรับเครื่องรับ 10-30 เป็นค่าที่ดี ค่าปัจจุบัน: %d"
+"ระดับที่เคอร์เนลย้ายหน่วยความจำไปยังสว็อป (0-100) ค่าต่ำจะเก็บข้อมูลไว้ใน RAM นานกว่า "
+"สำหรับเครื่องรับ 10-30 เป็นค่าที่ดี ค่าปัจจุบัน: %d"
 
 msgid ""
 "Lower values also mean fewer writes, which spares SD cards and USB sticks."
-msgstr ""
-"ค่าที่ต่ำลงยังหมายถึงการเขียนที่น้อยลง ช่วยถนอมการ์ด SD และแฟลชไดรฟ์ USB"
+msgstr "ค่าที่ต่ำลงยังหมายถึงการเขียนที่น้อยลง ช่วยถนอมการ์ด SD และแฟลชไดรฟ์ USB"
 
 #, python-format
 msgid "Automatic (%s)"
@@ -293,12 +493,11 @@ msgstr "การบีบอัด zram"
 
 msgid ""
 "Compression algorithm for the compressed RAM swap. lz4 is fastest, zstd "
-"compresses best but needs more CPU. A change takes effect the next time zram"
-" is set up."
+"compresses best but needs more CPU. A change takes effect the next time zram "
+"is set up."
 msgstr ""
-"อัลกอริทึมการบีบอัดสำหรับสว็อปใน RAM แบบบีบอัด lz4 เร็วที่สุด zstd "
-"บีบอัดได้ดีที่สุดแต่ใช้ CPU มากกว่า การเปลี่ยนแปลงมีผลเมื่อตั้งค่า zram "
-"ครั้งถัดไป"
+"อัลกอริทึมการบีบอัดสำหรับสว็อปใน RAM แบบบีบอัด lz4 เร็วที่สุด zstd บีบอัดได้ดีที่สุดแต่ใช้ CPU "
+"มากกว่า การเปลี่ยนแปลงมีผลเมื่อตั้งค่า zram ครั้งถัดไป"
 
 msgid "zram at startup"
 msgstr "zram เมื่อเริ่มระบบ"
@@ -307,8 +506,80 @@ msgstr "zram เมื่อเริ่มระบบ"
 msgid "Set up the compressed RAM swap (%s) every time the receiver starts."
 msgstr "ตั้งค่าสว็อปใน RAM แบบบีบอัด (%s) ทุกครั้งที่เครื่องรับเริ่มทำงาน"
 
-msgid "On"
+msgid ""
+"Watches the memory of enigma2 itself. If it keeps growing, RAM and swap fill "
+"up over days until the kernel ends programs; only a restart of the GUI gives "
+"the memory back."
+msgstr ""
+"เฝ้าดูหน่วยความจำของ enigma2 เอง หากเพิ่มขึ้นตลอด RAM "
+"และสว็อปจะเต็มภายในไม่กี่วันจนเคอร์เนลต้องปิดโปรแกรม มีเพียงการรีสตาร์ท GUI "
+"ที่คืนหน่วยความจำได้"
+
+msgid ""
+"Warn, restart in standby: restarts the GUI after ten minutes in standby, "
+"never during a recording or shortly before a timer."
+msgstr ""
+"เตือน และรีสตาร์ทในโหมดสแตนด์บาย: รีสตาร์ท GUI หลังอยู่ในโหมดสแตนด์บายสิบนาที "
+"ไม่ทำระหว่างการบันทึกหรือก่อนตัวตั้งเวลาไม่นาน"
+
+msgid "Limit for enigma2"
+msgstr "ขีดจำกัดสำหรับ enigma2"
+
+#, python-format
+msgid ""
+"The memory watch becomes active when enigma2 uses more than this share of "
+"RAM + swap (%s). Without a swap file, the limit is reached sooner."
+msgstr ""
+"ตัวเฝ้าหน่วยความจำจะทำงานเมื่อ enigma2 ใช้มากกว่าสัดส่วนนี้ของ RAM + สว็อป (%s) "
+"หากไม่มีไฟล์สว็อป จะถึงขีดจำกัดเร็วขึ้น"
+
+#, python-format
+msgid ""
+"Writes the memory of enigma2 every 30 minutes into a small file (%s, one "
+"week). It shows how fast enigma2 grows and during which activity - this "
+"helps to find the cause."
+msgstr ""
+"บันทึกหน่วยความจำของ enigma2 ทุก 30 นาทีลงในไฟล์เล็ก ๆ (%s, หนึ่งสัปดาห์) ช่วยให้เห็นว่า "
+"enigma2 เพิ่มขึ้นเร็วแค่ไหนและระหว่างกิจกรรมใด ซึ่งช่วยหาสาเหตุ"
+
+msgid ""
+"Shows how much memory enigma2 uses, how fast it grows and while doing what. "
+"A restart of the GUI is possible there. Press OK to open."
+msgstr ""
+"แสดงว่า enigma2 ใช้หน่วยความจำเท่าใด เพิ่มขึ้นเร็วแค่ไหน และระหว่างทำอะไร รีสตาร์ท GUI "
+"ได้จากที่นั่นด้วย กด OK เพื่อเปิด"
+
+msgid "Open"
 msgstr "เปิด"
+
+msgid "Check for updates"
+msgstr "ตรวจหาอัปเดต"
+
+#, python-format
+msgid ""
+"When the plugin is opened, it asks GitHub at most once a day whether a new "
+"version exists, and shows a hint at the top. Only your IP address is "
+"transmitted; nothing is installed automatically. Downloads: %s"
+msgstr ""
+"เมื่อเปิดปลั๊กอิน จะถาม GitHub ไม่เกินวันละครั้งว่ามีเวอร์ชันใหม่หรือไม่ และแสดงข้อความแจ้งด้านบน "
+"ส่งเพียงที่อยู่ IP เท่านั้น ไม่มีการติดตั้งสิ่งใดโดยอัตโนมัติ ดาวน์โหลด: %s"
+
+msgid "Check for updates now"
+msgstr "ตรวจหาอัปเดตตอนนี้"
+
+msgid ""
+"Asks GitHub right away whether a new version is available, also when the "
+"automatic check is off. Only your IP address is transmitted; nothing is "
+"installed automatically."
+msgstr ""
+"ถาม GitHub ทันทีว่ามีเวอร์ชันใหม่หรือไม่ แม้ปิดการตรวจอัตโนมัติไว้ ส่งเฉพาะที่อยู่ IP เท่านั้น "
+"ไม่มีการติดตั้งใดๆ โดยอัตโนมัติ"
+
+msgid "Check now"
+msgstr "ตรวจตอนนี้"
+
+msgid "Checking..."
+msgstr "กำลังตรวจ..."
 
 msgid "Show plugin in"
 msgstr "แสดงปลั๊กอินใน"
@@ -316,18 +587,12 @@ msgstr "แสดงปลั๊กอินใน"
 msgid ""
 "Where Simple Swap Manager can be opened. A change takes effect after "
 "restarting the GUI."
-msgstr ""
-"ตำแหน่งที่เปิด Simple Swap Manager ได้ การเปลี่ยนแปลงมีผลหลังรีสตาร์ท GUI"
+msgstr "ตำแหน่งที่เปิด Simple Swap Manager ได้ การเปลี่ยนแปลงมีผลหลังรีสตาร์ท GUI"
 
 msgid ""
 "Shows what this receiver supports: kernel, zram, zswap and drives. Press OK "
 "to open."
-msgstr ""
-"แสดงสิ่งที่เครื่องรับนี้รองรับ: เคอร์เนล, zram, zswap และไดรฟ์ กด OK "
-"เพื่อเปิด"
-
-msgid "Open"
-msgstr "เปิด"
+msgstr "แสดงสิ่งที่เครื่องรับนี้รองรับ: เคอร์เนล, zram, zswap และไดรฟ์ กด OK เพื่อเปิด"
 
 msgid "Uninstall plugin..."
 msgstr "ถอนการติดตั้งปลั๊กอิน..."
@@ -335,12 +600,31 @@ msgstr "ถอนการติดตั้งปลั๊กอิน..."
 msgid ""
 "Removes Simple Swap Manager from this receiver. You can choose whether the "
 "swap space is kept or deleted."
-msgstr ""
-"ลบ Simple Swap Manager ออกจากเครื่องรับนี้ "
-"คุณเลือกได้ว่าจะเก็บหรือลบพื้นที่สว็อป"
+msgstr "ลบ Simple Swap Manager ออกจากเครื่องรับนี้ คุณเลือกได้ว่าจะเก็บหรือลบพื้นที่สว็อป"
 
 msgid "Uninstall"
 msgstr "ถอนการติดตั้ง"
+
+msgid ""
+"GitHub could not be reached. Please check the internet connection and try "
+"again later."
+msgstr "ไม่สามารถเชื่อมต่อ GitHub ได้ โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่ภายหลัง"
+
+#, python-format
+msgid "Update available: v%s"
+msgstr "มีอัปเดต: v%s"
+
+#, python-format
+msgid ""
+"Simple Swap Manager %(new)s is available (installed: %(old)s).\n"
+"Download: %(url)s"
+msgstr ""
+"มี Simple Swap Manager %(new)s แล้ว (ที่ติดตั้ง: %(old)s)\n"
+"ดาวน์โหลด: %(url)s"
+
+#, python-format
+msgid "Simple Swap Manager is up to date (v%s)."
+msgstr "Simple Swap Manager เป็นเวอร์ชันล่าสุดแล้ว (v%s)"
 
 msgid "Uninstall Simple Swap Manager"
 msgstr "ถอนการติดตั้ง Simple Swap Manager"
@@ -371,11 +655,11 @@ msgstr "หน่วยความจำว่างไม่เพียงพ
 
 #, python-format
 msgid ""
-"%s are currently stored in this swap space, but there is not enough free RAM"
-" to take it back. Close some plugins or restart the GUI first."
+"%s are currently stored in this swap space, but there is not enough free RAM "
+"to take it back. Close some plugins or restart the GUI first."
 msgstr ""
-"ขณะนี้พื้นที่สว็อปนี้เก็บข้อมูลอยู่ %s แต่ RAM ว่างไม่พอที่จะดึงกลับมา "
-"โปรดปิดปลั๊กอินบางตัวหรือรีสตาร์ท GUI ก่อน"
+"ขณะนี้พื้นที่สว็อปนี้เก็บข้อมูลอยู่ %s แต่ RAM ว่างไม่พอที่จะดึงกลับมา โปรดปิดปลั๊กอินบางตัวหรือรีสตาร์ท "
+"GUI ก่อน"
 
 msgid "Moving data back to RAM..."
 msgstr "กำลังย้ายข้อมูลกลับไปยัง RAM..."
@@ -394,6 +678,9 @@ msgstr "สว็อป"
 
 msgid "Total"
 msgstr "รวม"
+
+msgid "Enigma2"
+msgstr "Enigma2"
 
 msgid "CPU"
 msgstr "CPU"
@@ -414,12 +701,34 @@ msgstr "OK  ตัวเลือก     MENU  ตั้งค่า     INFO  �
 msgid "Create"
 msgstr "สร้าง"
 
-msgid "Settings"
-msgstr "ตั้งค่า"
-
 #, python-format
 msgid "Out of memory %d times since start - INFO for details"
 msgstr "หน่วยความจำไม่พอ %d ครั้งตั้งแต่เปิดเครื่อง - ดูรายละเอียดด้วย INFO"
+
+msgid "Yes, check for updates"
+msgstr "ใช่ ตรวจหาอัปเดต"
+
+msgid "At most once a day, when the plugin is opened"
+msgstr "ไม่เกินวันละครั้ง เมื่อเปิดปลั๊กอิน"
+
+msgid "No"
+msgstr "ไม่"
+
+msgid "Can be switched on later in the settings"
+msgstr "เปิดใช้ภายหลังได้ในการตั้งค่า"
+
+msgid "Check for updates?"
+msgstr "ตรวจหาอัปเดตหรือไม่?"
+
+msgid ""
+"Simple Swap Manager can ask GitHub whether a new version is available. Only "
+"the IP address of this receiver is transmitted; nothing is installed "
+"automatically.\n"
+"This can be changed at any time in the settings."
+msgstr ""
+"Simple Swap Manager สามารถถาม GitHub ว่ามีเวอร์ชันใหม่หรือไม่ ส่งเพียงที่อยู่ IP "
+"ของเครื่องรับนี้เท่านั้น ไม่มีการติดตั้งสิ่งใดโดยอัตโนมัติ\n"
+"เปลี่ยนได้ทุกเมื่อในการตั้งค่า"
 
 #, python-format
 msgid "%s of %s used"
@@ -442,6 +751,10 @@ msgstr "เริ่มระบบ: ปิด"
 #, python-format
 msgid "zram: %s"
 msgstr "zram: %s"
+
+#, python-format
+msgid "limit %s"
+msgstr "ขีดจำกัด %s"
 
 #, python-format
 msgid "Swap in: %s/s, out: %s/s"
@@ -472,17 +785,20 @@ msgstr "เริ่มอัตโนมัติ"
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted - press YELLOW for compressed RAM (zram)."
+"No external drive with a Linux file system (ext4, ...) is mounted - press "
+"YELLOW for compressed RAM (zram)."
 msgstr ""
 "ไม่พบพื้นที่สว็อป\n"
 "ไม่มีไดรฟ์ภายนอกที่ใช้ระบบไฟล์ Linux (ext4, ...) - กดปุ่มเหลืองเพื่อใช้ RAM แบบบีบอัด (zram)"
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted. Connect a USB drive or hard disk and mount it in the image's drive settings."
+"No external drive with a Linux file system (ext4, ...) is mounted. Connect a "
+"USB drive or hard disk and mount it in the image's drive settings."
 msgstr ""
 "ไม่พบพื้นที่สว็อป\n"
-"ไม่มีไดรฟ์ภายนอกที่ใช้ระบบไฟล์ Linux (ext4, ...) เชื่อมต่อไดรฟ์ USB หรือฮาร์ดดิสก์ แล้วเมานต์ในการตั้งค่าดิสก์ของอิมเมจ"
+"ไม่มีไดรฟ์ภายนอกที่ใช้ระบบไฟล์ Linux (ext4, ...) เชื่อมต่อไดรฟ์ USB หรือฮาร์ดดิสก์ "
+"แล้วเมานต์ในการตั้งค่าดิสก์ของอิมเมจ"
 
 #, python-format
 msgid "%s RAM"
@@ -546,6 +862,9 @@ msgstr "ลบไฟล์สว็อปและคืนพื้นที่
 msgid "Create new swap file"
 msgstr "สร้างไฟล์สว็อปใหม่"
 
+msgid "Growth, history, restart the GUI"
+msgstr "การเพิ่มขึ้น ประวัติ รีสตาร์ท GUI"
+
 msgid "What this receiver supports"
 msgstr "สิ่งที่เครื่องรับนี้รองรับ"
 
@@ -608,17 +927,9 @@ msgstr "ลบไฟล์สว็อปหรือไม่?"
 msgid "%s (%s) will be deactivated and deleted."
 msgstr "%s (%s) จะถูกปิดใช้งานและลบ"
 
-msgid "Restart GUI?"
-msgstr "รีสตาร์ท GUI หรือไม่?"
-
 msgid ""
 "The plugin is unloaded completely after restarting the GUI. Restart now?"
-msgstr ""
-"ปลั๊กอินจะถูกนำออกจากหน่วยความจำทั้งหมดหลังรีสตาร์ท GUI เท่านั้น "
-"รีสตาร์ทตอนนี้หรือไม่?"
-
-msgid "Restart now"
-msgstr "รีสตาร์ทตอนนี้"
+msgstr "ปลั๊กอินจะถูกนำออกจากหน่วยความจำทั้งหมดหลังรีสตาร์ท GUI เท่านั้น รีสตาร์ทตอนนี้หรือไม่?"
 
 msgid "Later"
 msgstr "ภายหลัง"
@@ -661,6 +972,13 @@ msgstr "แนะนำ"
 msgid "FULL"
 msgstr "เต็ม"
 
+#, python-format
+msgid "swap file %s"
+msgstr "ไฟล์สว็อป %s"
+
+msgid "EXISTS"
+msgstr "มีอยู่แล้ว"
+
 msgid ""
 "Where should the swap file be stored?\n"
 "A hard disk or USB drive is best; internal flash wears out faster."
@@ -670,10 +988,16 @@ msgstr ""
 
 msgid ""
 "Where should the swap space be created?\n"
-"zram compresses memory inside the RAM; it can be combined with a swap file on a drive."
+"zram compresses memory inside the RAM; it can be combined with a swap file "
+"on a drive."
 msgstr ""
 "จะสร้างพื้นที่สว็อปที่ไหน?\n"
 "zram บีบอัดหน่วยความจำภายใน RAM และใช้ร่วมกับไฟล์สว็อปบนไดรฟ์ได้"
+
+#, python-format
+msgid ""
+"A drive marked %s already has a swap file; choosing it changes the size."
+msgstr "ไดรฟ์ที่มีป้าย %s มีไฟล์สว็อปอยู่แล้ว การเลือกจะเปลี่ยนขนาด"
 
 msgid "Create swap file  1/2"
 msgstr "สร้างไฟล์สว็อป  1/2"
@@ -695,15 +1019,15 @@ msgid ""
 "Swapping to the internal flash memory causes many write cycles and may "
 "shorten its life. A USB drive or hard disk is recommended."
 msgstr ""
-"การสว็อปบนหน่วยความจำแฟลชภายในทำให้เกิดการเขียนจำนวนมากและอาจทำให้อายุการใช้งานสั้นลง"
-" แนะนำให้ใช้ไดรฟ์ USB หรือฮาร์ดดิสก์"
+"การสว็อปบนหน่วยความจำแฟลชภายในทำให้เกิดการเขียนจำนวนมากและอาจทำให้อายุการใช้งานสั้นลง "
+"แนะนำให้ใช้ไดรฟ์ USB หรือฮาร์ดดิสก์"
 
 msgid ""
 "The internal flash is soldered in and cannot be replaced like an SD card or "
 "USB drive - if it wears out, the receiver itself is affected."
 msgstr ""
-"แฟลชภายในถูกบัดกรีติดไว้ เปลี่ยนแบบการ์ด SD หรือไดรฟ์ USB ไม่ได้ - หากสึกหรอ"
-" ตัวเครื่องรับเองจะได้รับผลกระทบ"
+"แฟลชภายในถูกบัดกรีติดไว้ เปลี่ยนแบบการ์ด SD หรือไดรฟ์ USB ไม่ได้ - หากสึกหรอ "
+"ตัวเครื่องรับเองจะได้รับผลกระทบ"
 
 msgid "Use internal flash anyway"
 msgstr "ใช้แฟลชภายในต่อไป"
@@ -712,10 +1036,12 @@ msgid "Use SD card?"
 msgstr "ใช้การ์ด SD หรือไม่?"
 
 msgid ""
-"Swapping writes to the card again and again, so SD cards wear out faster. A USB drive or hard disk is recommended.\n"
+"Swapping writes to the card again and again, so SD cards wear out faster. A "
+"USB drive or hard disk is recommended.\n"
 "If you use the card: a low swappiness (10-20) keeps the writes to a minimum."
 msgstr ""
-"การสว็อปจะเขียนลงการ์ดซ้ำแล้วซ้ำเล่า การ์ด SD จึงสึกหรอเร็วขึ้น แนะนำให้ใช้ไดรฟ์ USB หรือฮาร์ดดิสก์\n"
+"การสว็อปจะเขียนลงการ์ดซ้ำแล้วซ้ำเล่า การ์ด SD จึงสึกหรอเร็วขึ้น แนะนำให้ใช้ไดรฟ์ USB "
+"หรือฮาร์ดดิสก์\n"
 "หากใช้การ์ด: ค่า swappiness ต่ำ (10-20) ช่วยลดการเขียนให้น้อยที่สุด"
 
 msgid "Use SD card anyway"
@@ -766,8 +1092,8 @@ msgid "%s already exists and is not a swap file. Please remove it first."
 msgstr "%s มีอยู่แล้วและไม่ใช่ไฟล์สว็อป โปรดลบออกก่อน"
 
 msgid ""
-"The existing swap file is in use and there is not enough free RAM to replace"
-" it."
+"The existing swap file is in use and there is not enough free RAM to replace "
+"it."
 msgstr "ไฟล์สว็อปที่มีอยู่กำลังใช้งาน และ RAM ว่างไม่พอที่จะแทนที่"
 
 #, python-format
@@ -827,9 +1153,7 @@ msgstr "ถนอมการ์ด SD หรือไม่?"
 msgid ""
 "The swappiness is %d. With 10, the receiver swaps out less often and writes "
 "less to the card."
-msgstr ""
-"ค่า swappiness คือ %d หากตั้งเป็น 10 "
-"เครื่องรับจะสว็อปน้อยลงและเขียนลงการ์ดน้อยลง"
+msgstr "ค่า swappiness คือ %d หากตั้งเป็น 10 เครื่องรับจะสว็อปน้อยลงและเขียนลงการ์ดน้อยลง"
 
 msgid "Set swappiness to 10"
 msgstr "ตั้ง swappiness เป็น 10"
@@ -848,7 +1172,8 @@ msgstr "RAM แบบบีบอัด (zram)  2/2"
 #, python-format
 msgid ""
 "Select the size of the compressed swap (RAM: %s).\n"
-"The memory is only used when data is actually swapped out; about half the RAM is a good value."
+"The memory is only used when data is actually swapped out; about half the "
+"RAM is a good value."
 msgstr ""
 "เลือกขนาดของสว็อปแบบบีบอัด (RAM: %s)\n"
 "หน่วยความจำจะถูกใช้เมื่อมีการสว็อปข้อมูลจริงเท่านั้น ประมาณครึ่งหนึ่งของ RAM เป็นค่าที่ดี"
@@ -857,9 +1182,7 @@ msgstr ""
 msgid ""
 "A compressed RAM swap of %s will be set up (algorithm: %s) and activated at "
 "every startup."
-msgstr ""
-"จะตั้งค่าสว็อปใน RAM แบบบีบอัดขนาด %s (อัลกอริทึม: %s) "
-"และเปิดใช้งานทุกครั้งที่เริ่มระบบ"
+msgstr "จะตั้งค่าสว็อปใน RAM แบบบีบอัดขนาด %s (อัลกอริทึม: %s) และเปิดใช้งานทุกครั้งที่เริ่มระบบ"
 
 msgid "kernel default"
 msgstr "ค่าเริ่มต้นของเคอร์เนล"
@@ -892,72 +1215,28 @@ msgstr "เอา zram ออกหรือไม่?"
 msgid ""
 "The compressed RAM swap will be deactivated and will no longer be set up at "
 "startup."
+msgstr "สว็อปใน RAM แบบบีบอัดจะถูกปิดใช้งาน และจะไม่ถูกตั้งค่าเมื่อเริ่มระบบอีก"
+
+#, python-format
+msgid ""
+"enigma2 uses %(used)s of %(total)s (RAM + swap) and keeps growing. A restart "
+"of the GUI gives the memory back (about 20 seconds)."
 msgstr ""
-"สว็อปใน RAM แบบบีบอัดจะถูกปิดใช้งาน และจะไม่ถูกตั้งค่าเมื่อเริ่มระบบอีก"
-
-msgid "Check for updates"
-msgstr "ตรวจหาอัปเดต"
-
-#, python-format
-msgid "When the plugin is opened, it asks GitHub at most once a day whether a new version exists, and shows a hint at the top. Only your IP address is transmitted; nothing is installed automatically. Downloads: %s"
-msgstr "เมื่อเปิดปลั๊กอิน จะถาม GitHub ไม่เกินวันละครั้งว่ามีเวอร์ชันใหม่หรือไม่ และแสดงข้อความแจ้งด้านบน ส่งเพียงที่อยู่ IP เท่านั้น ไม่มีการติดตั้งสิ่งใดโดยอัตโนมัติ ดาวน์โหลด: %s"
-
-#, python-format
-msgid "Update available: v%s"
-msgstr "มีอัปเดต: v%s"
-
-msgid "Check for updates?"
-msgstr "ตรวจหาอัปเดตหรือไม่?"
+"enigma2 ใช้ %(used)s จาก %(total)s (RAM + สว็อป) และยังเพิ่มขึ้นเรื่อย ๆ การรีสตาร์ท "
+"GUI จะคืนหน่วยความจำ (ประมาณ 20 วินาที)"
 
 msgid ""
-"Simple Swap Manager can ask GitHub whether a new version is available. Only the IP address of this receiver is transmitted; nothing is installed automatically.\n"
-"This can be changed at any time in the settings."
-msgstr ""
-"Simple Swap Manager สามารถถาม GitHub ว่ามีเวอร์ชันใหม่หรือไม่ ส่งเพียงที่อยู่ IP ของเครื่องรับนี้เท่านั้น ไม่มีการติดตั้งสิ่งใดโดยอัตโนมัติ\n"
-"เปลี่ยนได้ทุกเมื่อในการตั้งค่า"
+"Otherwise the GUI is restarted the next time the receiver is in standby."
+msgstr "มิฉะนั้น GUI จะรีสตาร์ทเมื่อเครื่องรับอยู่ในโหมดสแตนด์บายครั้งถัดไป"
 
-msgid "Yes, check for updates"
-msgstr "ใช่ ตรวจหาอัปเดต"
+msgid "Restart GUI now"
+msgstr "รีสตาร์ท GUI ตอนนี้"
 
-msgid "At most once a day, when the plugin is opened"
-msgstr "ไม่เกินวันละครั้ง เมื่อเปิดปลั๊กอิน"
+msgid "Recordings are not interrupted: you are asked first"
+msgstr "การบันทึกจะไม่ถูกขัดจังหวะ: จะมีคำถามก่อน"
 
-msgid "No"
-msgstr "ไม่"
+msgid "Asks again in six hours"
+msgstr "จะถามอีกครั้งในอีกหกชั่วโมง"
 
-msgid "Can be switched on later in the settings"
-msgstr "เปิดใช้ภายหลังได้ในการตั้งค่า"
-
-msgid "EXISTS"
-msgstr "มีอยู่แล้ว"
-
-#, python-format
-msgid "swap file %s"
-msgstr "ไฟล์สว็อป %s"
-
-#, python-format
-msgid "A drive marked %s already has a swap file; choosing it changes the size."
-msgstr "ไดรฟ์ที่มีป้าย %s มีไฟล์สว็อปอยู่แล้ว การเลือกจะเปลี่ยนขนาด"
-
-msgid "Check for updates now"
-msgstr "ตรวจหาอัปเดตตอนนี้"
-
-msgid "Check now"
-msgstr "ตรวจตอนนี้"
-
-msgid "Checking..."
-msgstr "กำลังตรวจ..."
-
-msgid "Asks GitHub right away whether a new version is available, also when the automatic check is off. Only your IP address is transmitted; nothing is installed automatically."
-msgstr "ถาม GitHub ทันทีว่ามีเวอร์ชันใหม่หรือไม่ แม้ปิดการตรวจอัตโนมัติไว้ ส่งเฉพาะที่อยู่ IP เท่านั้น ไม่มีการติดตั้งใดๆ โดยอัตโนมัติ"
-
-msgid "GitHub could not be reached. Please check the internet connection and try again later."
-msgstr "ไม่สามารถเชื่อมต่อ GitHub ได้ โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่ภายหลัง"
-
-#, python-format
-msgid "Simple Swap Manager %(new)s is available (installed: %(old)s).\nDownload: %(url)s"
-msgstr "มี Simple Swap Manager %(new)s แล้ว (ที่ติดตั้ง: %(old)s)\nดาวน์โหลด: %(url)s"
-
-#, python-format
-msgid "Simple Swap Manager is up to date (v%s)."
-msgstr "Simple Swap Manager เป็นเวอร์ชันล่าสุดแล้ว (v%s)"
+msgid "Memory almost full"
+msgstr "หน่วยความจำใกล้เต็ม"

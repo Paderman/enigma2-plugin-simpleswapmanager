@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimpleSwapManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-04 01:43+0100\n"
+"POT-Creation-Date: 2026-12-19 05:01+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0000\n"
 "Last-Translator: Claude (AI translation, corrections welcome)\n"
 "Language-Team: nb\n"
@@ -22,11 +22,62 @@ msgstr "Programtillegg og lagringsmeny"
 msgid "Plugin browser only"
 msgstr "Kun programtilleggsleser"
 
+msgid "Off"
+msgstr "Av"
+
+msgid "Warn only"
+msgstr "Bare varsle"
+
+msgid "Warn, restart in standby"
+msgstr "Varsle, start på nytt i standby"
+
 msgid "Simple Swap Manager"
 msgstr "Simple Swap Manager"
 
 msgid "Create and manage swap files"
 msgstr "Opprett og administrer vekselfiler"
+
+msgid "OK  Select     EXIT  Back"
+msgstr "OK  Velg     EXIT  Tilbake"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "OK  Refresh     ▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "‹ ›  Change     OK  Change / open     EXIT  Back"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Save"
+msgstr "Lagre"
+
+msgid "Settings"
+msgstr "Innstillinger"
+
+msgid "On"
+msgstr "På"
+
+msgid "Discard changes"
+msgstr ""
+
+msgid "Back to the settings"
+msgstr ""
+
+msgid "Save changes?"
+msgstr ""
+
+msgid "Some settings were changed."
+msgstr ""
 
 msgid "Hard disk"
 msgstr "Harddisk"
@@ -39,15 +90,6 @@ msgstr "SD-kort"
 
 msgid "Internal flash"
 msgstr "Intern flash"
-
-msgid "OK  Select     EXIT  Back"
-msgstr "OK  Velg     EXIT  Tilbake"
-
-msgid "OK"
-msgstr "OK"
-
-msgid "Cancel"
-msgstr "Avbryt"
 
 msgid ""
 "The zram device could not be created. This kernel probably does not support "
@@ -138,8 +180,8 @@ msgid ""
 "The kernel decides which memory features are available. It is part of the "
 "image and cannot be changed by a plugin."
 msgstr ""
-"Kjernen bestemmer hvilke minnefunksjoner som finnes. Den er en del av imaget"
-" og kan ikke endres av et programtillegg."
+"Kjernen bestemmer hvilke minnefunksjoner som finnes. Den er en del av imaget "
+"og kan ikke endres av et programtillegg."
 
 msgid "Python"
 msgstr "Python"
@@ -202,8 +244,8 @@ msgid ""
 "Compression algorithms offered by the kernel. lz4 is fastest, zstd "
 "compresses best."
 msgstr ""
-"Komprimeringsalgoritmer som kjernen tilbyr. lz4 er raskest, zstd komprimerer"
-" best."
+"Komprimeringsalgoritmer som kjernen tilbyr. lz4 er raskest, zstd komprimerer "
+"best."
 
 #, python-format
 msgid "active (%s)"
@@ -258,14 +300,189 @@ msgstr "Sidestørrelse"
 msgid "%d bytes"
 msgstr "%d byte"
 
+msgid "being measured (needs 6 hours)"
+msgstr "måles (trenger 6 timer)"
+
+msgid "not growing"
+msgstr "vokser ikke"
+
+#, python-format
+msgid "+%s per day"
+msgstr "+%s per dag"
+
+msgid "Restart GUI?"
+msgstr "Starte GUI på nytt?"
+
+#, python-format
+msgid ""
+"enigma2 uses %s. A restart of the GUI gives this memory back; it takes about "
+"20 seconds. Running recordings are not interrupted: you are asked first."
+msgstr ""
+"enigma2 bruker %s. En omstart av GUI-et frigjør dette minnet og tar omtrent "
+"20 sekunder. Pågående opptak avbrytes ikke: først kommer et spørsmål."
+
+msgid "Restart now"
+msgstr "Start på nytt nå"
+
+msgid "Memory of enigma2"
+msgstr "Minne for enigma2"
+
+msgid "Restart GUI"
+msgstr "Start GUI på nytt"
+
+msgid "enigma2 now"
+msgstr "enigma2 nå"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM + swap"
+msgstr "%(used)s  ·  %(pct)d %% av RAM + swap"
+
+msgid ""
+"Memory that enigma2 itself uses, in RAM and swapped out. It includes all "
+"plugins, the skin, the EPG and the players. Emptying caches does not make it "
+"smaller; only a restart of the GUI does."
+msgstr ""
+"Minne som enigma2 selv bruker, i RAM og flyttet til swap. Det omfatter alle "
+"plugins, skinnet, EPG-en og avspillerne. Å tømme hurtigbuffere gjør det ikke "
+"mindre; bare en omstart av GUI-et gjør det."
+
+msgid "Growth"
+msgstr "Vekst"
+
+msgid ""
+"Measured over the last two days since the GUI was started. A few MB per day "
+"are normal (EPG, pictures). If enigma2 grows by 50 MB or more every day, a "
+"part of it does not give memory back (a memory leak)."
+msgstr ""
+"Målt over de siste to dagene siden GUI-et ble startet. Noen få MB per dag er "
+"normalt (EPG, bilder). Vokser enigma2 med 50 MB eller mer hver dag, gir en "
+"del av det ikke minne tilbake (minnelekkasje)."
+
+#, python-format
+msgid "reached in about %d days"
+msgstr "nås om omtrent %d dager"
+
+msgid "Limit"
+msgstr "Grense"
+
+msgid ""
+"When enigma2 uses more than this share of RAM + swap, the memory watch "
+"becomes active. Can be changed in the settings."
+msgstr ""
+"Når enigma2 bruker mer enn denne andelen av RAM + swap, blir minnevakten "
+"aktiv. Kan endres i innstillingene."
+
+msgid "Memory watch"
+msgstr "Minnevakt"
+
+msgid ""
+"Warn only: a message suggests restarting the GUI.\n"
+"Warn, restart in standby: in addition, the GUI is restarted automatically "
+"after ten minutes in standby, never during a recording or shortly before a "
+"timer. Afterwards the receiver goes back to standby."
+msgstr ""
+"Bare varsle: en melding foreslår å starte GUI-et på nytt.\n"
+"Varsle, start på nytt i standby: i tillegg startes GUI-et automatisk på nytt "
+"etter ti minutter i standby, aldri under et opptak eller like før en timer. "
+"Etterpå går mottakeren tilbake til standby."
+
+msgid "no files"
+msgstr "ingen filer"
+
+msgid "Files in RAM (tmpfs)"
+msgstr "Filer i RAM (tmpfs)"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM"
+msgstr "%(used)s  ·  %(pct)d %% av RAM"
+
+msgid ""
+"Files in /tmp and other file systems in RAM (tmpfs) use memory like programs "
+"do. A restart of the GUI does not free it, only deleting the files or "
+"restarting the receiver. Plugins may still need them, so nothing is deleted "
+"automatically."
+msgstr "Filer i /tmp og andre filsystemer i RAM (tmpfs) bruker minne akkurat som programmer. En omstart av GUI-et frigjør det ikke, bare sletting av filene eller en omstart av mottakeren. Programtillegg kan fortsatt trenge dem, derfor slettes ingenting automatisk."
+
+#, python-format
+msgid "Largest: %s"
+msgstr "Største: %s"
+
+msgid "Memory log"
+msgstr "Minnelogg"
+
+msgid "off"
+msgstr "av"
+
+msgid ""
+"Without the log, growth and history cannot be shown. It can be switched on "
+"in the settings."
+msgstr ""
+"Uten loggen kan ikke vekst og historikk vises. Den kan slås på i "
+"innstillingene."
+
+msgid ""
+"How much enigma2 grew while the receiver was doing this (last 7 days). If it "
+"grows mainly during one activity, the cause is there - for IPTV, for "
+"example, the player for streams."
+msgstr ""
+"Hvor mye enigma2 vokste mens mottakeren gjorde dette (siste 7 dager). Vokser "
+"det mest ved én aktivitet, ligger årsaken der – ved IPTV for eksempel "
+"avspilleren for strømmer."
+
+msgid "While watching IPTV"
+msgstr "Ved IPTV"
+
+msgid "While watching TV"
+msgstr "Ved TV"
+
+msgid "During media playback"
+msgstr "Ved medieavspilling"
+
+msgid "In standby"
+msgstr "I standby"
+
+msgid "Other"
+msgstr "Annet"
+
+#, python-format
+msgid "%(kb)s in %(hours)d h"
+msgstr "%(kb)s på %(hours)d t"
+
+msgid "automatically"
+msgstr "automatisk"
+
+msgid "from the plugin"
+msgstr "fra programtillegget"
+
+msgid "Last GUI restart"
+msgstr "Siste GUI-omstart"
+
+#, python-format
+msgid ""
+"Last restart of the GUI by the memory watch or from the plugin. enigma2 used "
+"%s before."
+msgstr ""
+"Siste omstart av GUI-et av minnevakten eller fra programtillegget. enigma2 "
+"brukte %s før."
+
+msgid ""
+"Lowest and highest value of enigma2 on that day. After a restart of the GUI "
+"it starts low again."
+msgstr ""
+"Laveste og høyeste verdi for enigma2 den dagen. Etter en omstart av GUI-et "
+"starter det lavt igjen."
+
+msgid "History"
+msgstr "Historikk"
+
+msgid "first value in 30 minutes"
+msgstr "første verdi om 30 minutter"
+
+msgid "The memory watch writes one value every 30 minutes and keeps one week."
+msgstr "Minnevakten skriver en verdi hvert 30. minutt og tar vare på en uke."
+
 msgid "Simple Swap Manager settings"
 msgstr "Innstillinger for Simple Swap Manager"
-
-msgid "Save"
-msgstr "Lagre"
-
-msgid "Off"
-msgstr "Av"
 
 msgid "Swap file at startup"
 msgstr "Vekselfil ved oppstart"
@@ -300,11 +517,11 @@ msgstr "zram-komprimering"
 
 msgid ""
 "Compression algorithm for the compressed RAM swap. lz4 is fastest, zstd "
-"compresses best but needs more CPU. A change takes effect the next time zram"
-" is set up."
+"compresses best but needs more CPU. A change takes effect the next time zram "
+"is set up."
 msgstr ""
-"Komprimeringsalgoritme for den komprimerte RAM-swappen. lz4 er raskest, zstd"
-" komprimerer best, men krever mer CPU. Endringen gjelder neste gang zram "
+"Komprimeringsalgoritme for den komprimerte RAM-swappen. lz4 er raskest, zstd "
+"komprimerer best, men krever mer CPU. Endringen gjelder neste gang zram "
 "settes opp."
 
 msgid "zram at startup"
@@ -315,8 +532,83 @@ msgid "Set up the compressed RAM swap (%s) every time the receiver starts."
 msgstr ""
 "Sett opp den komprimerte RAM-swappen (%s) hver gang mottakeren starter."
 
-msgid "On"
-msgstr "På"
+msgid ""
+"Watches the memory of enigma2 itself. If it keeps growing, RAM and swap fill "
+"up over days until the kernel ends programs; only a restart of the GUI gives "
+"the memory back."
+msgstr ""
+"Overvåker minnet til enigma2 selv. Vokser det hele tiden, fylles RAM og swap "
+"i løpet av dager til kjernen avslutter programmer; bare en omstart av GUI-et "
+"gir minnet tilbake."
+
+msgid ""
+"Warn, restart in standby: restarts the GUI after ten minutes in standby, "
+"never during a recording or shortly before a timer."
+msgstr ""
+"Varsle, start på nytt i standby: starter GUI-et på nytt etter ti minutter i "
+"standby, aldri under et opptak eller like før en timer."
+
+msgid "Limit for enigma2"
+msgstr "Grense for enigma2"
+
+#, python-format
+msgid ""
+"The memory watch becomes active when enigma2 uses more than this share of "
+"RAM + swap (%s). Without a swap file, the limit is reached sooner."
+msgstr ""
+"Minnevakten blir aktiv når enigma2 bruker mer enn denne andelen av RAM + "
+"swap (%s). Uten swapfil nås grensen tidligere."
+
+#, python-format
+msgid ""
+"Writes the memory of enigma2 every 30 minutes into a small file (%s, one "
+"week). It shows how fast enigma2 grows and during which activity - this "
+"helps to find the cause."
+msgstr ""
+"Skriver minnet til enigma2 hvert 30. minutt i en liten fil (%s, en uke). Den "
+"viser hvor raskt enigma2 vokser og ved hvilken aktivitet – det hjelper med å "
+"finne årsaken."
+
+msgid ""
+"Shows how much memory enigma2 uses, how fast it grows and while doing what. "
+"A restart of the GUI is possible there. Press OK to open."
+msgstr ""
+"Viser hvor mye minne enigma2 bruker, hvor raskt det vokser og ved hva. Der "
+"kan GUI-et også startes på nytt. OK for å åpne."
+
+msgid "Open"
+msgstr "Åpne"
+
+msgid "Check for updates"
+msgstr "Se etter oppdateringer"
+
+#, python-format
+msgid ""
+"When the plugin is opened, it asks GitHub at most once a day whether a new "
+"version exists, and shows a hint at the top. Only your IP address is "
+"transmitted; nothing is installed automatically. Downloads: %s"
+msgstr ""
+"Når programtillegget åpnes, spør det GitHub høyst én gang om dagen om det "
+"finnes en ny versjon, og viser et varsel øverst. Bare IP-adressen overføres; "
+"ingenting installeres automatisk. Nedlastinger: %s"
+
+msgid "Check for updates now"
+msgstr "Se etter oppdateringer nå"
+
+msgid ""
+"Asks GitHub right away whether a new version is available, also when the "
+"automatic check is off. Only your IP address is transmitted; nothing is "
+"installed automatically."
+msgstr ""
+"Spør GitHub med en gang om en ny versjon er tilgjengelig, også når det "
+"automatiske søket er slått av. Bare IP-adressen overføres; ingenting "
+"installeres automatisk."
+
+msgid "Check now"
+msgstr "Søk nå"
+
+msgid "Checking..."
+msgstr "Søker..."
 
 msgid "Show plugin in"
 msgstr "Vis programtillegget i"
@@ -334,9 +626,6 @@ msgstr ""
 "Viser hva denne mottakeren støtter: kjerne, zram, zswap og stasjoner. Trykk "
 "OK for å åpne."
 
-msgid "Open"
-msgstr "Åpne"
-
 msgid "Uninstall plugin..."
 msgstr "Avinstaller programtillegget..."
 
@@ -349,6 +638,29 @@ msgstr ""
 
 msgid "Uninstall"
 msgstr "Avinstaller"
+
+msgid ""
+"GitHub could not be reached. Please check the internet connection and try "
+"again later."
+msgstr ""
+"Får ikke kontakt med GitHub. Kontroller internettforbindelsen og prøv igjen "
+"senere."
+
+#, python-format
+msgid "Update available: v%s"
+msgstr "Oppdatering tilgjengelig: v%s"
+
+#, python-format
+msgid ""
+"Simple Swap Manager %(new)s is available (installed: %(old)s).\n"
+"Download: %(url)s"
+msgstr ""
+"Simple Swap Manager %(new)s er tilgjengelig (installert: %(old)s).\n"
+"Nedlasting: %(url)s"
+
+#, python-format
+msgid "Simple Swap Manager is up to date (v%s)."
+msgstr "Simple Swap Manager er oppdatert (v%s)."
 
 msgid "Uninstall Simple Swap Manager"
 msgstr "Avinstaller Simple Swap Manager"
@@ -379,8 +691,8 @@ msgstr "Ikke nok ledig minne"
 
 #, python-format
 msgid ""
-"%s are currently stored in this swap space, but there is not enough free RAM"
-" to take it back. Close some plugins or restart the GUI first."
+"%s are currently stored in this swap space, but there is not enough free RAM "
+"to take it back. Close some plugins or restart the GUI first."
 msgstr ""
 "Det er for øyeblikket lagret %s i dette vekselområdet, men det er ikke nok "
 "ledig RAM til å ta det tilbake. Lukk først noen programtillegg, eller start "
@@ -404,6 +716,9 @@ msgstr "Swap"
 msgid "Total"
 msgstr "Totalt"
 
+msgid "Enigma2"
+msgstr "Enigma2"
+
 msgid "CPU"
 msgstr "CPU"
 
@@ -423,12 +738,35 @@ msgstr "OK  Valg     MENU  Innstillinger     INFO  Systeminfo     EXIT  Lukk"
 msgid "Create"
 msgstr "Opprett"
 
-msgid "Settings"
-msgstr "Innstillinger"
-
 #, python-format
 msgid "Out of memory %d times since start - INFO for details"
 msgstr "Tomt for minne %d ganger siden start – detaljer med INFO"
+
+msgid "Yes, check for updates"
+msgstr "Ja, se etter oppdateringer"
+
+msgid "At most once a day, when the plugin is opened"
+msgstr "Høyst én gang om dagen, når programtillegget åpnes"
+
+msgid "No"
+msgstr "Nei"
+
+msgid "Can be switched on later in the settings"
+msgstr "Kan slås på senere i innstillingene"
+
+msgid "Check for updates?"
+msgstr "Se etter oppdateringer?"
+
+msgid ""
+"Simple Swap Manager can ask GitHub whether a new version is available. Only "
+"the IP address of this receiver is transmitted; nothing is installed "
+"automatically.\n"
+"This can be changed at any time in the settings."
+msgstr ""
+"Simple Swap Manager kan spørre GitHub om en ny versjon er tilgjengelig. Bare "
+"IP-adressen til denne mottakeren overføres; ingenting installeres "
+"automatisk.\n"
+"Dette kan endres når som helst i innstillingene."
 
 #, python-format
 msgid "%s of %s used"
@@ -451,6 +789,10 @@ msgstr "Oppstart: av"
 #, python-format
 msgid "zram: %s"
 msgstr "zram: %s"
+
+#, python-format
+msgid "limit %s"
+msgstr "grense %s"
 
 #, python-format
 msgid "Swap in: %s/s, out: %s/s"
@@ -481,17 +823,21 @@ msgstr "VED START"
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted - press YELLOW for compressed RAM (zram)."
+"No external drive with a Linux file system (ext4, ...) is mounted - press "
+"YELLOW for compressed RAM (zram)."
 msgstr ""
 "Fant ikke noe vekselområde.\n"
-"Ingen ekstern stasjon med Linux-filsystem (ext4, ...) er montert – trykk GUL for komprimert RAM (zram)."
+"Ingen ekstern stasjon med Linux-filsystem (ext4, ...) er montert – trykk GUL "
+"for komprimert RAM (zram)."
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted. Connect a USB drive or hard disk and mount it in the image's drive settings."
+"No external drive with a Linux file system (ext4, ...) is mounted. Connect a "
+"USB drive or hard disk and mount it in the image's drive settings."
 msgstr ""
 "Fant ikke noe vekselområde.\n"
-"Ingen ekstern stasjon med Linux-filsystem (ext4, ...) er montert. Koble til en USB-stasjon eller harddisk og monter den i imagets diskinnstillinger."
+"Ingen ekstern stasjon med Linux-filsystem (ext4, ...) er montert. Koble til "
+"en USB-stasjon eller harddisk og monter den i imagets diskinnstillinger."
 
 #, python-format
 msgid "%s RAM"
@@ -555,6 +901,9 @@ msgstr "Slett vekselfilen og frigjør diskplass"
 msgid "Create new swap file"
 msgstr "Opprett ny vekselfil"
 
+msgid "Growth, history, restart the GUI"
+msgstr "Vekst, historikk, start GUI på nytt"
+
 msgid "What this receiver supports"
 msgstr "Hva denne mottakeren støtter"
 
@@ -617,17 +966,11 @@ msgstr "Slette vekselfilen?"
 msgid "%s (%s) will be deactivated and deleted."
 msgstr "%s (%s) blir deaktivert og slettet."
 
-msgid "Restart GUI?"
-msgstr "Starte GUI på nytt?"
-
 msgid ""
 "The plugin is unloaded completely after restarting the GUI. Restart now?"
 msgstr ""
 "Programtillegget fjernes helt fra minnet først etter omstart av GUI. Starte "
 "på nytt nå?"
-
-msgid "Restart now"
-msgstr "Start på nytt nå"
 
 msgid "Later"
 msgstr "Senere"
@@ -670,6 +1013,13 @@ msgstr "ANBEFALT"
 msgid "FULL"
 msgstr "FULL"
 
+#, python-format
+msgid "swap file %s"
+msgstr "swap-fil %s"
+
+msgid "EXISTS"
+msgstr "FINNES"
+
 msgid ""
 "Where should the swap file be stored?\n"
 "A hard disk or USB drive is best; internal flash wears out faster."
@@ -679,10 +1029,18 @@ msgstr ""
 
 msgid ""
 "Where should the swap space be created?\n"
-"zram compresses memory inside the RAM; it can be combined with a swap file on a drive."
+"zram compresses memory inside the RAM; it can be combined with a swap file "
+"on a drive."
 msgstr ""
 "Hvor skal vekselområdet opprettes?\n"
-"zram komprimerer minnet i RAM; det kan kombineres med en vekselfil på en stasjon."
+"zram komprimerer minnet i RAM; det kan kombineres med en vekselfil på en "
+"stasjon."
+
+#, python-format
+msgid ""
+"A drive marked %s already has a swap file; choosing it changes the size."
+msgstr ""
+"En stasjon merket %s har allerede en swap-fil; velges den, endres størrelsen."
 
 msgid "Create swap file  1/2"
 msgstr "Opprett vekselfil  1/2"
@@ -721,11 +1079,14 @@ msgid "Use SD card?"
 msgstr "Bruke SD-kort?"
 
 msgid ""
-"Swapping writes to the card again and again, so SD cards wear out faster. A USB drive or hard disk is recommended.\n"
+"Swapping writes to the card again and again, so SD cards wear out faster. A "
+"USB drive or hard disk is recommended.\n"
 "If you use the card: a low swappiness (10-20) keeps the writes to a minimum."
 msgstr ""
-"Veksling skriver til kortet igjen og igjen, så SD-kort slites raskere. En USB-stasjon eller harddisk anbefales.\n"
-"Hvis du bruker kortet: en lav swappiness (10-20) holder skrivingen på et minimum."
+"Veksling skriver til kortet igjen og igjen, så SD-kort slites raskere. En "
+"USB-stasjon eller harddisk anbefales.\n"
+"Hvis du bruker kortet: en lav swappiness (10-20) holder skrivingen på et "
+"minimum."
 
 msgid "Use SD card anyway"
 msgstr "Bruk SD-kort likevel"
@@ -775,8 +1136,8 @@ msgid "%s already exists and is not a swap file. Please remove it first."
 msgstr "%s finnes allerede og er ikke en vekselfil. Fjern den først."
 
 msgid ""
-"The existing swap file is in use and there is not enough free RAM to replace"
-" it."
+"The existing swap file is in use and there is not enough free RAM to replace "
+"it."
 msgstr ""
 "Den eksisterende vekselfilen er i bruk, og det er ikke nok ledig RAM til å "
 "erstatte den."
@@ -859,10 +1220,12 @@ msgstr "Komprimert RAM (zram)  2/2"
 #, python-format
 msgid ""
 "Select the size of the compressed swap (RAM: %s).\n"
-"The memory is only used when data is actually swapped out; about half the RAM is a good value."
+"The memory is only used when data is actually swapped out; about half the "
+"RAM is a good value."
 msgstr ""
 "Velg størrelse på den komprimerte swappen (RAM: %s).\n"
-"Minnet brukes bare når data faktisk veksles ut; omtrent halve RAM er en god verdi."
+"Minnet brukes bare når data faktisk veksles ut; omtrent halve RAM er en god "
+"verdi."
 
 #, python-format
 msgid ""
@@ -906,69 +1269,26 @@ msgid ""
 msgstr ""
 "Den komprimerte RAM-swappen slås av og settes ikke lenger opp ved oppstart."
 
-msgid "Check for updates"
-msgstr "Se etter oppdateringer"
-
 #, python-format
-msgid "When the plugin is opened, it asks GitHub at most once a day whether a new version exists, and shows a hint at the top. Only your IP address is transmitted; nothing is installed automatically. Downloads: %s"
-msgstr "Når programtillegget åpnes, spør det GitHub høyst én gang om dagen om det finnes en ny versjon, og viser et varsel øverst. Bare IP-adressen overføres; ingenting installeres automatisk. Nedlastinger: %s"
-
-#, python-format
-msgid "Update available: v%s"
-msgstr "Oppdatering tilgjengelig: v%s"
-
-msgid "Check for updates?"
-msgstr "Se etter oppdateringer?"
+msgid ""
+"enigma2 uses %(used)s of %(total)s (RAM + swap) and keeps growing. A restart "
+"of the GUI gives the memory back (about 20 seconds)."
+msgstr ""
+"enigma2 bruker %(used)s av %(total)s (RAM + swap) og vokser fortsatt. En "
+"omstart av GUI-et frigjør minnet (omtrent 20 sekunder)."
 
 msgid ""
-"Simple Swap Manager can ask GitHub whether a new version is available. Only the IP address of this receiver is transmitted; nothing is installed automatically.\n"
-"This can be changed at any time in the settings."
-msgstr ""
-"Simple Swap Manager kan spørre GitHub om en ny versjon er tilgjengelig. Bare IP-adressen til denne mottakeren overføres; ingenting installeres automatisk.\n"
-"Dette kan endres når som helst i innstillingene."
+"Otherwise the GUI is restarted the next time the receiver is in standby."
+msgstr "Ellers startes GUI-et på nytt neste gang mottakeren er i standby."
 
-msgid "Yes, check for updates"
-msgstr "Ja, se etter oppdateringer"
+msgid "Restart GUI now"
+msgstr "Start GUI på nytt nå"
 
-msgid "At most once a day, when the plugin is opened"
-msgstr "Høyst én gang om dagen, når programtillegget åpnes"
+msgid "Recordings are not interrupted: you are asked first"
+msgstr "Opptak avbrytes ikke: først kommer et spørsmål"
 
-msgid "No"
-msgstr "Nei"
+msgid "Asks again in six hours"
+msgstr "Spør igjen om seks timer"
 
-msgid "Can be switched on later in the settings"
-msgstr "Kan slås på senere i innstillingene"
-
-msgid "EXISTS"
-msgstr "FINNES"
-
-#, python-format
-msgid "swap file %s"
-msgstr "swap-fil %s"
-
-#, python-format
-msgid "A drive marked %s already has a swap file; choosing it changes the size."
-msgstr "En stasjon merket %s har allerede en swap-fil; velges den, endres størrelsen."
-
-msgid "Check for updates now"
-msgstr "Se etter oppdateringer nå"
-
-msgid "Check now"
-msgstr "Søk nå"
-
-msgid "Checking..."
-msgstr "Søker..."
-
-msgid "Asks GitHub right away whether a new version is available, also when the automatic check is off. Only your IP address is transmitted; nothing is installed automatically."
-msgstr "Spør GitHub med en gang om en ny versjon er tilgjengelig, også når det automatiske søket er slått av. Bare IP-adressen overføres; ingenting installeres automatisk."
-
-msgid "GitHub could not be reached. Please check the internet connection and try again later."
-msgstr "Får ikke kontakt med GitHub. Kontroller internettforbindelsen og prøv igjen senere."
-
-#, python-format
-msgid "Simple Swap Manager %(new)s is available (installed: %(old)s).\nDownload: %(url)s"
-msgstr "Simple Swap Manager %(new)s er tilgjengelig (installert: %(old)s).\nNedlasting: %(url)s"
-
-#, python-format
-msgid "Simple Swap Manager is up to date (v%s)."
-msgstr "Simple Swap Manager er oppdatert (v%s)."
+msgid "Memory almost full"
+msgstr "Minnet nesten fullt"

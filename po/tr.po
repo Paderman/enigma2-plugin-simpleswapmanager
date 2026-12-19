@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimpleSwapManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-04 01:43+0100\n"
+"POT-Creation-Date: 2026-12-19 05:01+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0000\n"
 "Last-Translator: Claude (AI translation, corrections welcome)\n"
 "Language-Team: tr\n"
@@ -22,11 +22,62 @@ msgstr "Eklentiler ve depolama menüsü"
 msgid "Plugin browser only"
 msgstr "Yalnızca eklenti tarayıcısı"
 
+msgid "Off"
+msgstr "Kapalı"
+
+msgid "Warn only"
+msgstr "Yalnızca uyar"
+
+msgid "Warn, restart in standby"
+msgstr "Uyar, bekleme modunda yeniden başlat"
+
 msgid "Simple Swap Manager"
 msgstr "Simple Swap Manager"
 
 msgid "Create and manage swap files"
 msgstr "Takas dosyaları oluşturun ve yönetin"
+
+msgid "OK  Select     EXIT  Back"
+msgstr "OK  Seç     EXIT  Geri"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "OK  Refresh     ▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "‹ ›  Change     OK  Change / open     EXIT  Back"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Save"
+msgstr "Kaydet"
+
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgid "On"
+msgstr "Açık"
+
+msgid "Discard changes"
+msgstr ""
+
+msgid "Back to the settings"
+msgstr ""
+
+msgid "Save changes?"
+msgstr ""
+
+msgid "Some settings were changed."
+msgstr ""
 
 msgid "Hard disk"
 msgstr "Sabit disk"
@@ -39,15 +90,6 @@ msgstr "SD kart"
 
 msgid "Internal flash"
 msgstr "Dahili flash"
-
-msgid "OK  Select     EXIT  Back"
-msgstr "OK  Seç     EXIT  Geri"
-
-msgid "OK"
-msgstr "OK"
-
-msgid "Cancel"
-msgstr "İptal"
 
 msgid ""
 "The zram device could not be created. This kernel probably does not support "
@@ -103,8 +145,8 @@ msgid ""
 "The kernel supports zram as a module, but the module is not installed "
 "(kernel %s)."
 msgstr ""
-"Çekirdek zram'ı modül olarak destekliyor, ancak modül kurulu değil (çekirdek"
-" %s)."
+"Çekirdek zram'ı modül olarak destekliyor, ancak modül kurulu değil (çekirdek "
+"%s)."
 
 #, python-format
 msgid "No zram support was found in the kernel (%s)."
@@ -138,8 +180,8 @@ msgid ""
 "The kernel decides which memory features are available. It is part of the "
 "image and cannot be changed by a plugin."
 msgstr ""
-"Hangi bellek özelliklerinin kullanılabileceğine çekirdek karar verir. İmajın"
-" bir parçasıdır ve bir eklenti tarafından değiştirilemez."
+"Hangi bellek özelliklerinin kullanılabileceğine çekirdek karar verir. İmajın "
+"bir parçasıdır ve bir eklenti tarafından değiştirilemez."
 
 msgid "Python"
 msgstr "Python"
@@ -258,14 +300,187 @@ msgstr "Sayfa boyutu"
 msgid "%d bytes"
 msgstr "%d bayt"
 
+msgid "being measured (needs 6 hours)"
+msgstr "ölçülüyor (6 saat gerekir)"
+
+msgid "not growing"
+msgstr "büyümüyor"
+
+#, python-format
+msgid "+%s per day"
+msgstr "günde +%s"
+
+msgid "Restart GUI?"
+msgstr "GUI yeniden başlatılsın mı?"
+
+#, python-format
+msgid ""
+"enigma2 uses %s. A restart of the GUI gives this memory back; it takes about "
+"20 seconds. Running recordings are not interrupted: you are asked first."
+msgstr ""
+"enigma2 %s kullanıyor. GUI'nin yeniden başlatılması bu belleği serbest "
+"bırakır ve yaklaşık 20 saniye sürer. Süren kayıtlar kesilmez: önce bir soru "
+"gelir."
+
+msgid "Restart now"
+msgstr "Şimdi yeniden başlat"
+
+msgid "Memory of enigma2"
+msgstr "enigma2 belleği"
+
+msgid "Restart GUI"
+msgstr "GUI'yi yeniden başlat"
+
+msgid "enigma2 now"
+msgstr "enigma2 şu an"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM + swap"
+msgstr "%(used)s  ·  RAM + takasın %%%(pct)d kadarı"
+
+msgid ""
+"Memory that enigma2 itself uses, in RAM and swapped out. It includes all "
+"plugins, the skin, the EPG and the players. Emptying caches does not make it "
+"smaller; only a restart of the GUI does."
+msgstr ""
+"enigma2'nin kendisinin kullandığı bellek; RAM'de ve takasa aktarılmış "
+"olarak. Tüm eklentiler, skin, EPG ve oynatıcılar buna dahildir. Önbellekleri "
+"boşaltmak onu küçültmez; yalnızca GUI'nin yeniden başlatılması küçültür."
+
+msgid "Growth"
+msgstr "Büyüme"
+
+msgid ""
+"Measured over the last two days since the GUI was started. A few MB per day "
+"are normal (EPG, pictures). If enigma2 grows by 50 MB or more every day, a "
+"part of it does not give memory back (a memory leak)."
+msgstr ""
+"GUI başlatıldığından beri son iki gün üzerinden ölçülür. Günde birkaç MB "
+"normaldir (EPG, resimler). enigma2 her gün 50 MB veya daha fazla büyüyorsa, "
+"bir kısmı belleği geri vermiyordur (bellek sızıntısı)."
+
+#, python-format
+msgid "reached in about %d days"
+msgstr "yaklaşık %d gün içinde ulaşılır"
+
+msgid "Limit"
+msgstr "Sınır"
+
+msgid ""
+"When enigma2 uses more than this share of RAM + swap, the memory watch "
+"becomes active. Can be changed in the settings."
+msgstr ""
+"enigma2, RAM + takasın bu payından fazlasını kullandığında bellek bekçisi "
+"devreye girer. Ayarlardan değiştirilebilir."
+
+msgid "Memory watch"
+msgstr "Bellek bekçisi"
+
+msgid ""
+"Warn only: a message suggests restarting the GUI.\n"
+"Warn, restart in standby: in addition, the GUI is restarted automatically "
+"after ten minutes in standby, never during a recording or shortly before a "
+"timer. Afterwards the receiver goes back to standby."
+msgstr ""
+"Yalnızca uyar: bir mesaj GUI'nin yeniden başlatılmasını önerir.\n"
+"Uyar, bekleme modunda yeniden başlat: ayrıca GUI, bekleme modunda on dakika "
+"sonra otomatik olarak yeniden başlatılır; asla bir kayıt sırasında veya bir "
+"zamanlayıcıdan hemen önce değil. Ardından alıcı bekleme moduna geri döner."
+
+msgid "no files"
+msgstr "dosya yok"
+
+msgid "Files in RAM (tmpfs)"
+msgstr "RAM'deki dosyalar (tmpfs)"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM"
+msgstr "%(used)s  ·  RAM'in %%%(pct)d kadarı"
+
+msgid ""
+"Files in /tmp and other file systems in RAM (tmpfs) use memory like programs "
+"do. A restart of the GUI does not free it, only deleting the files or "
+"restarting the receiver. Plugins may still need them, so nothing is deleted "
+"automatically."
+msgstr "/tmp ve RAM'deki diğer dosya sistemlerindeki (tmpfs) dosyalar, programlar gibi bellek kullanır. GUI'nin yeniden başlatılması bunu serbest bırakmaz; yalnızca dosyaları silmek veya alıcıyı yeniden başlatmak bırakır. Eklentiler bunlara hâlâ ihtiyaç duyabilir, bu yüzden hiçbir şey otomatik olarak silinmez."
+
+#, python-format
+msgid "Largest: %s"
+msgstr "En büyükler: %s"
+
+msgid "Memory log"
+msgstr "Bellek günlüğü"
+
+msgid "off"
+msgstr "kapalı"
+
+msgid ""
+"Without the log, growth and history cannot be shown. It can be switched on "
+"in the settings."
+msgstr "Günlük olmadan büyüme ve geçmiş gösterilemez. Ayarlardan açılabilir."
+
+msgid ""
+"How much enigma2 grew while the receiver was doing this (last 7 days). If it "
+"grows mainly during one activity, the cause is there - for IPTV, for "
+"example, the player for streams."
+msgstr ""
+"Alıcı bunu yaparken enigma2'nin ne kadar büyüdüğü (son 7 gün). Özellikle bir "
+"etkinlikte büyüyorsa neden oradadır – IPTV'de örneğin akış oynatıcısı."
+
+msgid "While watching IPTV"
+msgstr "IPTV izlerken"
+
+msgid "While watching TV"
+msgstr "TV izlerken"
+
+msgid "During media playback"
+msgstr "Medya oynatırken"
+
+msgid "In standby"
+msgstr "Bekleme modunda"
+
+msgid "Other"
+msgstr "Diğer"
+
+#, python-format
+msgid "%(kb)s in %(hours)d h"
+msgstr "%(hours)d saatte %(kb)s"
+
+msgid "automatically"
+msgstr "otomatik"
+
+msgid "from the plugin"
+msgstr "eklentiden"
+
+msgid "Last GUI restart"
+msgstr "Son GUI yeniden başlatması"
+
+#, python-format
+msgid ""
+"Last restart of the GUI by the memory watch or from the plugin. enigma2 used "
+"%s before."
+msgstr ""
+"GUI'nin bellek bekçisi tarafından veya eklentiden son yeniden başlatılması. "
+"Öncesinde enigma2 %s kullanıyordu."
+
+msgid ""
+"Lowest and highest value of enigma2 on that day. After a restart of the GUI "
+"it starts low again."
+msgstr ""
+"enigma2'nin o gün en düşük ve en yüksek değeri. GUI yeniden başlatıldıktan "
+"sonra yine düşükten başlar."
+
+msgid "History"
+msgstr "Geçmiş"
+
+msgid "first value in 30 minutes"
+msgstr "ilk değer 30 dakika içinde"
+
+msgid "The memory watch writes one value every 30 minutes and keeps one week."
+msgstr "Bellek bekçisi her 30 dakikada bir değer yazar ve bir hafta saklar."
+
 msgid "Simple Swap Manager settings"
 msgstr "Simple Swap Manager ayarları"
-
-msgid "Save"
-msgstr "Kaydet"
-
-msgid "Off"
-msgstr "Kapalı"
 
 msgid "Swap file at startup"
 msgstr "Açılışta takas dosyası"
@@ -301,8 +516,8 @@ msgstr "zram sıkıştırma"
 
 msgid ""
 "Compression algorithm for the compressed RAM swap. lz4 is fastest, zstd "
-"compresses best but needs more CPU. A change takes effect the next time zram"
-" is set up."
+"compresses best but needs more CPU. A change takes effect the next time zram "
+"is set up."
 msgstr ""
 "Sıkıştırılmış RAM takası için sıkıştırma algoritması. lz4 en hızlısıdır, "
 "zstd en iyi sıkıştırır ama daha fazla CPU gerektirir. Değişiklik, zram bir "
@@ -315,8 +530,85 @@ msgstr "Açılışta zram"
 msgid "Set up the compressed RAM swap (%s) every time the receiver starts."
 msgstr "Sıkıştırılmış RAM takasını (%s) alıcı her açıldığında kur."
 
-msgid "On"
-msgstr "Açık"
+msgid ""
+"Watches the memory of enigma2 itself. If it keeps growing, RAM and swap fill "
+"up over days until the kernel ends programs; only a restart of the GUI gives "
+"the memory back."
+msgstr ""
+"enigma2'nin kendi belleğini izler. Sürekli büyürse RAM ve takas günler "
+"içinde dolar ve sonunda çekirdek programları sonlandırır; belleği yalnızca "
+"GUI'nin yeniden başlatılması geri verir."
+
+msgid ""
+"Warn, restart in standby: restarts the GUI after ten minutes in standby, "
+"never during a recording or shortly before a timer."
+msgstr ""
+"Uyar, bekleme modunda yeniden başlat: GUI'yi bekleme modunda on dakika sonra "
+"yeniden başlatır; asla bir kayıt sırasında veya bir zamanlayıcıdan hemen "
+"önce değil."
+
+msgid "Limit for enigma2"
+msgstr "enigma2 için sınır"
+
+#, python-format
+msgid ""
+"The memory watch becomes active when enigma2 uses more than this share of "
+"RAM + swap (%s). Without a swap file, the limit is reached sooner."
+msgstr ""
+"enigma2, RAM + takasın (%s) bu payından fazlasını kullandığında bellek "
+"bekçisi devreye girer. Takas dosyası olmadan sınıra daha erken ulaşılır."
+
+#, python-format
+msgid ""
+"Writes the memory of enigma2 every 30 minutes into a small file (%s, one "
+"week). It shows how fast enigma2 grows and during which activity - this "
+"helps to find the cause."
+msgstr ""
+"enigma2'nin belleğini her 30 dakikada bir küçük bir dosyaya yazar (%s, bir "
+"hafta). enigma2'nin ne kadar hızlı ve hangi etkinlikte büyüdüğünü gösterir – "
+"bu, nedeni bulmaya yardımcı olur."
+
+msgid ""
+"Shows how much memory enigma2 uses, how fast it grows and while doing what. "
+"A restart of the GUI is possible there. Press OK to open."
+msgstr ""
+"enigma2'nin ne kadar bellek kullandığını, ne kadar hızlı ve ne sırasında "
+"büyüdüğünü gösterir. Orada GUI'yi yeniden başlatmak da mümkündür. Açmak için "
+"OK."
+
+msgid "Open"
+msgstr "Aç"
+
+msgid "Check for updates"
+msgstr "Güncellemeleri denetle"
+
+#, python-format
+msgid ""
+"When the plugin is opened, it asks GitHub at most once a day whether a new "
+"version exists, and shows a hint at the top. Only your IP address is "
+"transmitted; nothing is installed automatically. Downloads: %s"
+msgstr ""
+"Eklenti açıldığında GitHub'a günde en fazla bir kez yeni sürüm olup "
+"olmadığını sorar ve üstte bir bildirim gösterir. Yalnızca IP adresi "
+"iletilir; hiçbir şey otomatik olarak kurulmaz. İndirmeler: %s"
+
+msgid "Check for updates now"
+msgstr "Güncellemeleri şimdi denetle"
+
+msgid ""
+"Asks GitHub right away whether a new version is available, also when the "
+"automatic check is off. Only your IP address is transmitted; nothing is "
+"installed automatically."
+msgstr ""
+"Otomatik denetim kapalı olsa bile yeni bir sürüm olup olmadığını hemen "
+"GitHub'a sorar. Yalnızca IP adresi iletilir; hiçbir şey otomatik olarak "
+"kurulmaz."
+
+msgid "Check now"
+msgstr "Şimdi denetle"
+
+msgid "Checking..."
+msgstr "Denetleniyor..."
 
 msgid "Show plugin in"
 msgstr "Eklentiyi göster"
@@ -335,9 +627,6 @@ msgstr ""
 "Bu alıcının neleri desteklediğini gösterir: çekirdek, zram, zswap ve "
 "sürücüler. Açmak için OK'a basın."
 
-msgid "Open"
-msgstr "Aç"
-
 msgid "Uninstall plugin..."
 msgstr "Eklentiyi kaldır..."
 
@@ -350,6 +639,29 @@ msgstr ""
 
 msgid "Uninstall"
 msgstr "Kaldır"
+
+msgid ""
+"GitHub could not be reached. Please check the internet connection and try "
+"again later."
+msgstr ""
+"GitHub'a ulaşılamıyor. İnternet bağlantısını kontrol edin ve daha sonra "
+"yeniden deneyin."
+
+#, python-format
+msgid "Update available: v%s"
+msgstr "Güncelleme mevcut: v%s"
+
+#, python-format
+msgid ""
+"Simple Swap Manager %(new)s is available (installed: %(old)s).\n"
+"Download: %(url)s"
+msgstr ""
+"Simple Swap Manager %(new)s kullanılabilir (yüklü: %(old)s).\n"
+"İndirme: %(url)s"
+
+#, python-format
+msgid "Simple Swap Manager is up to date (v%s)."
+msgstr "Simple Swap Manager güncel (v%s)."
 
 msgid "Uninstall Simple Swap Manager"
 msgstr "Simple Swap Manager'ı kaldır"
@@ -381,8 +693,8 @@ msgstr "Yeterli boş bellek yok"
 
 #, python-format
 msgid ""
-"%s are currently stored in this swap space, but there is not enough free RAM"
-" to take it back. Close some plugins or restart the GUI first."
+"%s are currently stored in this swap space, but there is not enough free RAM "
+"to take it back. Close some plugins or restart the GUI first."
 msgstr ""
 "Bu takas alanında şu anda %s saklanıyor, ancak bunu geri almak için yeterli "
 "boş RAM yok. Önce bazı eklentileri kapatın veya GUI'yi yeniden başlatın."
@@ -405,6 +717,9 @@ msgstr "Takas"
 msgid "Total"
 msgstr "Toplam"
 
+msgid "Enigma2"
+msgstr "Enigma2"
+
 msgid "CPU"
 msgstr "CPU"
 
@@ -425,12 +740,35 @@ msgstr ""
 msgid "Create"
 msgstr "Oluştur"
 
-msgid "Settings"
-msgstr "Ayarlar"
-
 #, python-format
 msgid "Out of memory %d times since start - INFO for details"
 msgstr "Açılıştan beri %d kez bellek yetersiz – ayrıntılar INFO ile"
+
+msgid "Yes, check for updates"
+msgstr "Evet, güncellemeleri denetle"
+
+msgid "At most once a day, when the plugin is opened"
+msgstr "Günde en fazla bir kez, eklenti açıldığında"
+
+msgid "No"
+msgstr "Hayır"
+
+msgid "Can be switched on later in the settings"
+msgstr "Daha sonra ayarlardan açılabilir"
+
+msgid "Check for updates?"
+msgstr "Güncellemeler denetlensin mi?"
+
+msgid ""
+"Simple Swap Manager can ask GitHub whether a new version is available. Only "
+"the IP address of this receiver is transmitted; nothing is installed "
+"automatically.\n"
+"This can be changed at any time in the settings."
+msgstr ""
+"Simple Swap Manager, GitHub'a yeni bir sürüm olup olmadığını sorabilir. "
+"Yalnızca bu alıcının IP adresi iletilir; hiçbir şey otomatik olarak "
+"kurulmaz.\n"
+"Bu, ayarlardan istediğiniz zaman değiştirilebilir."
 
 #, python-format
 msgid "%s of %s used"
@@ -453,6 +791,10 @@ msgstr "Açılış: kapalı"
 #, python-format
 msgid "zram: %s"
 msgstr "zram: %s"
+
+#, python-format
+msgid "limit %s"
+msgstr "sınır %s"
 
 #, python-format
 msgid "Swap in: %s/s, out: %s/s"
@@ -483,17 +825,21 @@ msgstr "AÇILIŞ"
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted - press YELLOW for compressed RAM (zram)."
+"No external drive with a Linux file system (ext4, ...) is mounted - press "
+"YELLOW for compressed RAM (zram)."
 msgstr ""
 "Takas alanı bulunamadı.\n"
-"Linux dosya sistemli (ext4, ...) harici sürücü bağlı değil – sıkıştırılmış RAM (zram) için SARI."
+"Linux dosya sistemli (ext4, ...) harici sürücü bağlı değil – sıkıştırılmış "
+"RAM (zram) için SARI."
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted. Connect a USB drive or hard disk and mount it in the image's drive settings."
+"No external drive with a Linux file system (ext4, ...) is mounted. Connect a "
+"USB drive or hard disk and mount it in the image's drive settings."
 msgstr ""
 "Takas alanı bulunamadı.\n"
-"Linux dosya sistemli (ext4, ...) harici sürücü bağlı değil. Bir USB sürücü veya sabit disk takın ve imajın disk ayarlarında bağlayın."
+"Linux dosya sistemli (ext4, ...) harici sürücü bağlı değil. Bir USB sürücü "
+"veya sabit disk takın ve imajın disk ayarlarında bağlayın."
 
 #, python-format
 msgid "%s RAM"
@@ -557,6 +903,9 @@ msgstr "Takas dosyasını sil ve disk alanını boşalt"
 msgid "Create new swap file"
 msgstr "Yeni takas dosyası oluştur"
 
+msgid "Growth, history, restart the GUI"
+msgstr "Büyüme, geçmiş, GUI'yi yeniden başlatma"
+
 msgid "What this receiver supports"
 msgstr "Bu alıcının destekledikleri"
 
@@ -619,17 +968,11 @@ msgstr "Takas dosyası silinsin mi?"
 msgid "%s (%s) will be deactivated and deleted."
 msgstr "%s (%s) devre dışı bırakılacak ve silinecek."
 
-msgid "Restart GUI?"
-msgstr "GUI yeniden başlatılsın mı?"
-
 msgid ""
 "The plugin is unloaded completely after restarting the GUI. Restart now?"
 msgstr ""
 "Eklenti ancak GUI yeniden başlatıldıktan sonra tamamen kaldırılır. Şimdi "
 "yeniden başlatılsın mı?"
-
-msgid "Restart now"
-msgstr "Şimdi yeniden başlat"
 
 msgid "Later"
 msgstr "Daha sonra"
@@ -672,6 +1015,13 @@ msgstr "ÖNERİLEN"
 msgid "FULL"
 msgstr "DOLU"
 
+#, python-format
+msgid "swap file %s"
+msgstr "takas dosyası %s"
+
+msgid "EXISTS"
+msgstr "MEVCUT"
+
 msgid ""
 "Where should the swap file be stored?\n"
 "A hard disk or USB drive is best; internal flash wears out faster."
@@ -681,10 +1031,19 @@ msgstr ""
 
 msgid ""
 "Where should the swap space be created?\n"
-"zram compresses memory inside the RAM; it can be combined with a swap file on a drive."
+"zram compresses memory inside the RAM; it can be combined with a swap file "
+"on a drive."
 msgstr ""
 "Takas alanı nerede oluşturulsun?\n"
-"zram belleği RAM içinde sıkıştırır; bir sürücüdeki takas dosyasıyla birlikte kullanılabilir."
+"zram belleği RAM içinde sıkıştırır; bir sürücüdeki takas dosyasıyla birlikte "
+"kullanılabilir."
+
+#, python-format
+msgid ""
+"A drive marked %s already has a swap file; choosing it changes the size."
+msgstr ""
+"%s olarak işaretli sürücüde zaten bir takas dosyası var; seçilirse boyutu "
+"değiştirilir."
 
 msgid "Create swap file  1/2"
 msgstr "Takas dosyası oluştur  1/2"
@@ -713,8 +1072,8 @@ msgid ""
 "The internal flash is soldered in and cannot be replaced like an SD card or "
 "USB drive - if it wears out, the receiver itself is affected."
 msgstr ""
-"Dahili flash lehimlidir ve bir SD kart veya USB sürücü gibi değiştirilemez –"
-" yıpranırsa alıcının kendisi etkilenir."
+"Dahili flash lehimlidir ve bir SD kart veya USB sürücü gibi değiştirilemez – "
+"yıpranırsa alıcının kendisi etkilenir."
 
 msgid "Use internal flash anyway"
 msgstr "Yine de dahili flash kullan"
@@ -723,10 +1082,12 @@ msgid "Use SD card?"
 msgstr "SD kart kullanılsın mı?"
 
 msgid ""
-"Swapping writes to the card again and again, so SD cards wear out faster. A USB drive or hard disk is recommended.\n"
+"Swapping writes to the card again and again, so SD cards wear out faster. A "
+"USB drive or hard disk is recommended.\n"
 "If you use the card: a low swappiness (10-20) keeps the writes to a minimum."
 msgstr ""
-"Takas, karta tekrar tekrar yazar; bu yüzden SD kartlar daha hızlı yıpranır. USB sürücü veya sabit disk önerilir.\n"
+"Takas, karta tekrar tekrar yazar; bu yüzden SD kartlar daha hızlı yıpranır. "
+"USB sürücü veya sabit disk önerilir.\n"
 "Kartı kullanırsanız: düşük swappiness (10-20) yazmaları en aza indirir."
 
 msgid "Use SD card anyway"
@@ -777,8 +1138,8 @@ msgid "%s already exists and is not a swap file. Please remove it first."
 msgstr "%s zaten mevcut ve bir takas dosyası değil. Lütfen önce kaldırın."
 
 msgid ""
-"The existing swap file is in use and there is not enough free RAM to replace"
-" it."
+"The existing swap file is in use and there is not enough free RAM to replace "
+"it."
 msgstr ""
 "Mevcut takas dosyası kullanımda ve onu değiştirmek için yeterli boş RAM yok."
 
@@ -860,10 +1221,12 @@ msgstr "Sıkıştırılmış RAM (zram)  2/2"
 #, python-format
 msgid ""
 "Select the size of the compressed swap (RAM: %s).\n"
-"The memory is only used when data is actually swapped out; about half the RAM is a good value."
+"The memory is only used when data is actually swapped out; about half the "
+"RAM is a good value."
 msgstr ""
 "Sıkıştırılmış takasın boyutunu seçin (RAM: %s).\n"
-"Bellek yalnızca veriler gerçekten takasa alındığında kullanılır; RAM'in yaklaşık yarısı iyi bir değerdir."
+"Bellek yalnızca veriler gerçekten takasa alındığında kullanılır; RAM'in "
+"yaklaşık yarısı iyi bir değerdir."
 
 #, python-format
 msgid ""
@@ -908,69 +1271,29 @@ msgstr ""
 "Sıkıştırılmış RAM takası devre dışı bırakılacak ve açılışta artık "
 "kurulmayacak."
 
-msgid "Check for updates"
-msgstr "Güncellemeleri denetle"
-
 #, python-format
-msgid "When the plugin is opened, it asks GitHub at most once a day whether a new version exists, and shows a hint at the top. Only your IP address is transmitted; nothing is installed automatically. Downloads: %s"
-msgstr "Eklenti açıldığında GitHub'a günde en fazla bir kez yeni sürüm olup olmadığını sorar ve üstte bir bildirim gösterir. Yalnızca IP adresi iletilir; hiçbir şey otomatik olarak kurulmaz. İndirmeler: %s"
-
-#, python-format
-msgid "Update available: v%s"
-msgstr "Güncelleme mevcut: v%s"
-
-msgid "Check for updates?"
-msgstr "Güncellemeler denetlensin mi?"
+msgid ""
+"enigma2 uses %(used)s of %(total)s (RAM + swap) and keeps growing. A restart "
+"of the GUI gives the memory back (about 20 seconds)."
+msgstr ""
+"enigma2, %(total)s (RAM + takas) belleğin %(used)s kadarını kullanıyor ve "
+"büyümeye devam ediyor. GUI'nin yeniden başlatılması belleği serbest bırakır "
+"(yaklaşık 20 saniye)."
 
 msgid ""
-"Simple Swap Manager can ask GitHub whether a new version is available. Only the IP address of this receiver is transmitted; nothing is installed automatically.\n"
-"This can be changed at any time in the settings."
+"Otherwise the GUI is restarted the next time the receiver is in standby."
 msgstr ""
-"Simple Swap Manager, GitHub'a yeni bir sürüm olup olmadığını sorabilir. Yalnızca bu alıcının IP adresi iletilir; hiçbir şey otomatik olarak kurulmaz.\n"
-"Bu, ayarlardan istediğiniz zaman değiştirilebilir."
+"Aksi halde GUI, alıcı bir sonraki sefer bekleme modundayken yeniden "
+"başlatılır."
 
-msgid "Yes, check for updates"
-msgstr "Evet, güncellemeleri denetle"
+msgid "Restart GUI now"
+msgstr "GUI'yi şimdi yeniden başlat"
 
-msgid "At most once a day, when the plugin is opened"
-msgstr "Günde en fazla bir kez, eklenti açıldığında"
+msgid "Recordings are not interrupted: you are asked first"
+msgstr "Kayıtlar kesilmez: önce bir soru gelir"
 
-msgid "No"
-msgstr "Hayır"
+msgid "Asks again in six hours"
+msgstr "Altı saat sonra yeniden sorar"
 
-msgid "Can be switched on later in the settings"
-msgstr "Daha sonra ayarlardan açılabilir"
-
-msgid "EXISTS"
-msgstr "MEVCUT"
-
-#, python-format
-msgid "swap file %s"
-msgstr "takas dosyası %s"
-
-#, python-format
-msgid "A drive marked %s already has a swap file; choosing it changes the size."
-msgstr "%s olarak işaretli sürücüde zaten bir takas dosyası var; seçilirse boyutu değiştirilir."
-
-msgid "Check for updates now"
-msgstr "Güncellemeleri şimdi denetle"
-
-msgid "Check now"
-msgstr "Şimdi denetle"
-
-msgid "Checking..."
-msgstr "Denetleniyor..."
-
-msgid "Asks GitHub right away whether a new version is available, also when the automatic check is off. Only your IP address is transmitted; nothing is installed automatically."
-msgstr "Otomatik denetim kapalı olsa bile yeni bir sürüm olup olmadığını hemen GitHub'a sorar. Yalnızca IP adresi iletilir; hiçbir şey otomatik olarak kurulmaz."
-
-msgid "GitHub could not be reached. Please check the internet connection and try again later."
-msgstr "GitHub'a ulaşılamıyor. İnternet bağlantısını kontrol edin ve daha sonra yeniden deneyin."
-
-#, python-format
-msgid "Simple Swap Manager %(new)s is available (installed: %(old)s).\nDownload: %(url)s"
-msgstr "Simple Swap Manager %(new)s kullanılabilir (yüklü: %(old)s).\nİndirme: %(url)s"
-
-#, python-format
-msgid "Simple Swap Manager is up to date (v%s)."
-msgstr "Simple Swap Manager güncel (v%s)."
+msgid "Memory almost full"
+msgstr "Bellek neredeyse dolu"

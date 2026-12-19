@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimpleSwapManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-04 01:43+0100\n"
+"POT-Creation-Date: 2026-12-19 05:01+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0000\n"
 "Last-Translator: Claude (AI translation, corrections welcome)\n"
 "Language-Team: et\n"
@@ -22,11 +22,62 @@ msgstr "Pluginad ja andmekandjate menüü"
 msgid "Plugin browser only"
 msgstr "Ainult pluginate brauser"
 
+msgid "Off"
+msgstr "Väljas"
+
+msgid "Warn only"
+msgstr "Ainult hoiatus"
+
+msgid "Warn, restart in standby"
+msgstr "Hoiatus, taaskäivitus ooterežiimis"
+
 msgid "Simple Swap Manager"
 msgstr "Simple Swap Manager"
 
 msgid "Create and manage swap files"
 msgstr "Saalefailide loomine ja haldamine"
+
+msgid "OK  Select     EXIT  Back"
+msgstr "OK  Vali     EXIT  Tagasi"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Cancel"
+msgstr "Tühista"
+
+msgid "OK  Refresh     ▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "‹ ›  Change     OK  Change / open     EXIT  Back"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Save"
+msgstr "Salvesta"
+
+msgid "Settings"
+msgstr "Seaded"
+
+msgid "On"
+msgstr "Sees"
+
+msgid "Discard changes"
+msgstr ""
+
+msgid "Back to the settings"
+msgstr ""
+
+msgid "Save changes?"
+msgstr ""
+
+msgid "Some settings were changed."
+msgstr ""
 
 msgid "Hard disk"
 msgstr "Kõvaketas"
@@ -39,15 +90,6 @@ msgstr "SD-kaart"
 
 msgid "Internal flash"
 msgstr "Sisemine välkmälu"
-
-msgid "OK  Select     EXIT  Back"
-msgstr "OK  Vali     EXIT  Tagasi"
-
-msgid "OK"
-msgstr "OK"
-
-msgid "Cancel"
-msgstr "Tühista"
 
 msgid ""
 "The zram device could not be created. This kernel probably does not support "
@@ -135,8 +177,8 @@ msgid ""
 "The kernel decides which memory features are available. It is part of the "
 "image and cannot be changed by a plugin."
 msgstr ""
-"Tuum määrab, millised mälufunktsioonid on saadaval. See on tarkvarapildi osa"
-" ja plugin ei saa seda muuta."
+"Tuum määrab, millised mälufunktsioonid on saadaval. See on tarkvarapildi osa "
+"ja plugin ei saa seda muuta."
 
 msgid "Python"
 msgstr "Python"
@@ -163,8 +205,8 @@ msgid ""
 "(counted since the plugin was installed). If it happens, a swap file - or a "
 "bigger one - helps."
 msgstr ""
-"Kui tihti olid RAM ja saale täis ning kernel pidi programmi lõpetama (alates"
-" plugina paigaldamisest). Kui see juhtub, aitab saalefail – või suurem."
+"Kui tihti olid RAM ja saale täis ning kernel pidi programmi lõpetama (alates "
+"plugina paigaldamisest). Kui see juhtub, aitab saalefail – või suurem."
 
 msgid "Swap support"
 msgstr "Saale tugi"
@@ -254,14 +296,192 @@ msgstr "Lehekülje suurus"
 msgid "%d bytes"
 msgstr "%d baiti"
 
+msgid "being measured (needs 6 hours)"
+msgstr "mõõdetakse (vaja 6 tundi)"
+
+msgid "not growing"
+msgstr "ei kasva"
+
+#, python-format
+msgid "+%s per day"
+msgstr "+%s päevas"
+
+msgid "Restart GUI?"
+msgstr "Kas taaskäivitada kasutajaliides?"
+
+#, python-format
+msgid ""
+"enigma2 uses %s. A restart of the GUI gives this memory back; it takes about "
+"20 seconds. Running recordings are not interrupted: you are asked first."
+msgstr ""
+"enigma2 kasutab %s. Kasutajaliidese taaskäivitus vabastab selle mälu ja "
+"kestab umbes 20 sekundit. Käimasolevaid salvestusi ei katkestata: enne tuleb "
+"küsimus."
+
+msgid "Restart now"
+msgstr "Taaskäivita kohe"
+
+msgid "Memory of enigma2"
+msgstr "enigma2 mälu"
+
+msgid "Restart GUI"
+msgstr "Taaskäivita kasutajaliides"
+
+msgid "enigma2 now"
+msgstr "enigma2 praegu"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM + swap"
+msgstr "%(used)s  ·  %(pct)d %% RAM-ist + saalest"
+
+msgid ""
+"Memory that enigma2 itself uses, in RAM and swapped out. It includes all "
+"plugins, the skin, the EPG and the players. Emptying caches does not make it "
+"smaller; only a restart of the GUI does."
+msgstr ""
+"Mälu, mida enigma2 ise kasutab, RAM-is ja saalele viiduna. Sinna kuuluvad "
+"kõik pluginad, kujundus, EPG ja mängijad. Vahemälude tühjendamine seda ei "
+"vähenda; ainult kasutajaliidese taaskäivitus."
+
+msgid "Growth"
+msgstr "Kasv"
+
+msgid ""
+"Measured over the last two days since the GUI was started. A few MB per day "
+"are normal (EPG, pictures). If enigma2 grows by 50 MB or more every day, a "
+"part of it does not give memory back (a memory leak)."
+msgstr ""
+"Mõõdetud viimase kahe päeva jooksul alates kasutajaliidese käivitamisest. "
+"Mõni MB päevas on normaalne (EPG, pildid). Kui enigma2 kasvab iga päev 50 MB "
+"või rohkem, ei anna mingi osa mälu tagasi (mäluleke)."
+
+#, python-format
+msgid "reached in about %d days"
+msgstr "saabub umbes %d päeva pärast"
+
+msgid "Limit"
+msgstr "Piir"
+
+msgid ""
+"When enigma2 uses more than this share of RAM + swap, the memory watch "
+"becomes active. Can be changed in the settings."
+msgstr ""
+"Kui enigma2 kasutab rohkem kui selle osa RAM-ist + saalest, hakkab "
+"mäluvalvur tegutsema. Muudetav seadetes."
+
+msgid "Memory watch"
+msgstr "Mäluvalvur"
+
+msgid ""
+"Warn only: a message suggests restarting the GUI.\n"
+"Warn, restart in standby: in addition, the GUI is restarted automatically "
+"after ten minutes in standby, never during a recording or shortly before a "
+"timer. Afterwards the receiver goes back to standby."
+msgstr ""
+"Ainult hoiatus: teade soovitab kasutajaliidese taaskäivitada.\n"
+"Hoiatus, taaskäivitus ooterežiimis: lisaks taaskäivitatakse kasutajaliides "
+"automaatselt pärast kümmet minutit ooterežiimis, mitte kunagi salvestuse "
+"ajal ega vahetult enne taimerit. Seejärel läheb vastuvõtja tagasi "
+"ooterežiimi."
+
+msgid "no files"
+msgstr "faile pole"
+
+msgid "Files in RAM (tmpfs)"
+msgstr "Failid RAM-is (tmpfs)"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM"
+msgstr "%(used)s  ·  %(pct)d %% RAM-ist"
+
+msgid ""
+"Files in /tmp and other file systems in RAM (tmpfs) use memory like programs "
+"do. A restart of the GUI does not free it, only deleting the files or "
+"restarting the receiver. Plugins may still need them, so nothing is deleted "
+"automatically."
+msgstr "Failid kataloogis /tmp ja teistes RAM-i failisüsteemides (tmpfs) võtavad mälu nagu programmid. Kasutajaliidese taaskäivitus seda ei vabasta, ainult failide kustutamine või vastuvõtja taaskäivitus. Pluginad võivad neid veel vajada, seetõttu ei kustutata midagi automaatselt."
+
+#, python-format
+msgid "Largest: %s"
+msgstr "Suurimad: %s"
+
+msgid "Memory log"
+msgstr "Mälulogi"
+
+msgid "off"
+msgstr "väljas"
+
+msgid ""
+"Without the log, growth and history cannot be shown. It can be switched on "
+"in the settings."
+msgstr ""
+"Ilma logita ei saa kasvu ja ajalugu näidata. Selle saab seadetes sisse "
+"lülitada."
+
+msgid ""
+"How much enigma2 grew while the receiver was doing this (last 7 days). If it "
+"grows mainly during one activity, the cause is there - for IPTV, for "
+"example, the player for streams."
+msgstr ""
+"Kui palju enigma2 kasvas, kui vastuvõtja tegi seda (viimased 7 päeva). Kui "
+"see kasvab peamiselt ühe tegevuse ajal, on põhjus seal – IPTV puhul näiteks "
+"voogude mängija."
+
+msgid "While watching IPTV"
+msgstr "IPTV vaatamisel"
+
+msgid "While watching TV"
+msgstr "Teleri vaatamisel"
+
+msgid "During media playback"
+msgstr "Meedia esitamisel"
+
+msgid "In standby"
+msgstr "Ooterežiimis"
+
+msgid "Other"
+msgstr "Muu"
+
+#, python-format
+msgid "%(kb)s in %(hours)d h"
+msgstr "%(kb)s %(hours)d h jooksul"
+
+msgid "automatically"
+msgstr "automaatselt"
+
+msgid "from the plugin"
+msgstr "pluginast"
+
+msgid "Last GUI restart"
+msgstr "Viimane kasutajaliidese taaskäivitus"
+
+#, python-format
+msgid ""
+"Last restart of the GUI by the memory watch or from the plugin. enigma2 used "
+"%s before."
+msgstr ""
+"Viimane kasutajaliidese taaskäivitus mäluvalvuri poolt või pluginast. "
+"enigma2 kasutas enne %s."
+
+msgid ""
+"Lowest and highest value of enigma2 on that day. After a restart of the GUI "
+"it starts low again."
+msgstr ""
+"enigma2 madalaim ja kõrgeim väärtus sel päeval. Pärast kasutajaliidese "
+"taaskäivitust algab see jälle madalalt."
+
+msgid "History"
+msgstr "Ajalugu"
+
+msgid "first value in 30 minutes"
+msgstr "esimene väärtus 30 minuti pärast"
+
+msgid "The memory watch writes one value every 30 minutes and keeps one week."
+msgstr ""
+"Mäluvalvur kirjutab väärtuse iga 30 minuti järel ja hoiab alles ühe nädala."
+
 msgid "Simple Swap Manager settings"
 msgstr "Simple Swap Manageri seaded"
-
-msgid "Save"
-msgstr "Salvesta"
-
-msgid "Off"
-msgstr "Väljas"
 
 msgid "Swap file at startup"
 msgstr "Saalefail käivitamisel"
@@ -296,8 +516,8 @@ msgstr "zrami pakkimine"
 
 msgid ""
 "Compression algorithm for the compressed RAM swap. lz4 is fastest, zstd "
-"compresses best but needs more CPU. A change takes effect the next time zram"
-" is set up."
+"compresses best but needs more CPU. A change takes effect the next time zram "
+"is set up."
 msgstr ""
 "Pakkimisalgoritm pakitud RAM-saale jaoks. lz4 on kiireim, zstd pakib kõige "
 "paremini, kuid vajab rohkem protsessorit. Muudatus kehtib zrami järgmisel "
@@ -310,8 +530,84 @@ msgstr "zram käivitamisel"
 msgid "Set up the compressed RAM swap (%s) every time the receiver starts."
 msgstr "Seadista pakitud RAM-saale (%s) igal vastuvõtja käivitamisel."
 
-msgid "On"
-msgstr "Sees"
+msgid ""
+"Watches the memory of enigma2 itself. If it keeps growing, RAM and swap fill "
+"up over days until the kernel ends programs; only a restart of the GUI gives "
+"the memory back."
+msgstr ""
+"Jälgib enigma2 enda mälu. Kui see pidevalt kasvab, täituvad RAM ja saale "
+"päevadega, kuni kernel lõpetab programme; ainult kasutajaliidese "
+"taaskäivitus annab mälu tagasi."
+
+msgid ""
+"Warn, restart in standby: restarts the GUI after ten minutes in standby, "
+"never during a recording or shortly before a timer."
+msgstr ""
+"Hoiatus, taaskäivitus ooterežiimis: taaskäivitab kasutajaliidese pärast "
+"kümmet minutit ooterežiimis, mitte kunagi salvestuse ajal ega vahetult enne "
+"taimerit."
+
+msgid "Limit for enigma2"
+msgstr "enigma2 piir"
+
+#, python-format
+msgid ""
+"The memory watch becomes active when enigma2 uses more than this share of "
+"RAM + swap (%s). Without a swap file, the limit is reached sooner."
+msgstr ""
+"Mäluvalvur hakkab tegutsema, kui enigma2 kasutab rohkem kui selle osa RAM-"
+"ist + saalest (%s). Ilma saalefailita saabub piir varem."
+
+#, python-format
+msgid ""
+"Writes the memory of enigma2 every 30 minutes into a small file (%s, one "
+"week). It shows how fast enigma2 grows and during which activity - this "
+"helps to find the cause."
+msgstr ""
+"Kirjutab enigma2 mälu iga 30 minuti järel väikesesse faili (%s, üks nädal). "
+"Sellest näeb, kui kiiresti enigma2 kasvab ja millise tegevuse ajal – see "
+"aitab põhjust leida."
+
+msgid ""
+"Shows how much memory enigma2 uses, how fast it grows and while doing what. "
+"A restart of the GUI is possible there. Press OK to open."
+msgstr ""
+"Näitab, kui palju mälu enigma2 kasutab, kui kiiresti see kasvab ja mille "
+"ajal. Seal saab ka kasutajaliidese taaskäivitada. Avamiseks OK."
+
+msgid "Open"
+msgstr "Ava"
+
+msgid "Check for updates"
+msgstr "Otsi uuendusi"
+
+#, python-format
+msgid ""
+"When the plugin is opened, it asks GitHub at most once a day whether a new "
+"version exists, and shows a hint at the top. Only your IP address is "
+"transmitted; nothing is installed automatically. Downloads: %s"
+msgstr ""
+"Plugina avamisel küsib see GitHubilt kõige rohkem kord päevas, kas on uus "
+"versioon, ja näitab üleval teadet. Edastatakse ainult IP-aadress; midagi ei "
+"paigaldata automaatselt. Allalaadimine: %s"
+
+msgid "Check for updates now"
+msgstr "Otsi uuendusi kohe"
+
+msgid ""
+"Asks GitHub right away whether a new version is available, also when the "
+"automatic check is off. Only your IP address is transmitted; nothing is "
+"installed automatically."
+msgstr ""
+"Küsib GitHubilt kohe, kas uus versioon on saadaval, ka siis, kui automaatne "
+"otsing on välja lülitatud. Edastatakse ainult IP-aadress; midagi ei "
+"paigaldata automaatselt."
+
+msgid "Check now"
+msgstr "Otsi kohe"
+
+msgid "Checking..."
+msgstr "Otsimine..."
 
 msgid "Show plugin in"
 msgstr "Näita pluginat"
@@ -320,8 +616,8 @@ msgid ""
 "Where Simple Swap Manager can be opened. A change takes effect after "
 "restarting the GUI."
 msgstr ""
-"Kust saab Simple Swap Manageri avada. Muudatus kehtib pärast kasutajaliidese"
-" taaskäivitust."
+"Kust saab Simple Swap Manageri avada. Muudatus kehtib pärast kasutajaliidese "
+"taaskäivitust."
 
 msgid ""
 "Shows what this receiver supports: kernel, zram, zswap and drives. Press OK "
@@ -329,9 +625,6 @@ msgid ""
 msgstr ""
 "Näitab, mida see vastuvõtja toetab: tuum, zram, zswap ja andmekandjad. "
 "Avamiseks vajuta OK."
-
-msgid "Open"
-msgstr "Ava"
 
 msgid "Uninstall plugin..."
 msgstr "Eemalda plugin..."
@@ -345,6 +638,28 @@ msgstr ""
 
 msgid "Uninstall"
 msgstr "Eemalda"
+
+msgid ""
+"GitHub could not be reached. Please check the internet connection and try "
+"again later."
+msgstr ""
+"GitHub pole kättesaadav. Kontrolli internetiühendust ja proovi hiljem uuesti."
+
+#, python-format
+msgid "Update available: v%s"
+msgstr "Uuendus saadaval: v%s"
+
+#, python-format
+msgid ""
+"Simple Swap Manager %(new)s is available (installed: %(old)s).\n"
+"Download: %(url)s"
+msgstr ""
+"Simple Swap Manager %(new)s on saadaval (paigaldatud: %(old)s).\n"
+"Allalaadimine: %(url)s"
+
+#, python-format
+msgid "Simple Swap Manager is up to date (v%s)."
+msgstr "Simple Swap Manager on ajakohane (v%s)."
 
 msgid "Uninstall Simple Swap Manager"
 msgstr "Eemalda Simple Swap Manager"
@@ -376,8 +691,8 @@ msgstr "Pole piisavalt vaba mälu"
 
 #, python-format
 msgid ""
-"%s are currently stored in this swap space, but there is not enough free RAM"
-" to take it back. Close some plugins or restart the GUI first."
+"%s are currently stored in this swap space, but there is not enough free RAM "
+"to take it back. Close some plugins or restart the GUI first."
 msgstr ""
 "Selles saalealas on praegu %s andmeid, kuid nende tagasi võtmiseks pole "
 "piisavalt vaba RAM-i. Sulge esmalt mõni plugin või taaskäivita "
@@ -401,6 +716,9 @@ msgstr "Saale"
 msgid "Total"
 msgstr "Kokku"
 
+msgid "Enigma2"
+msgstr "Enigma2"
+
 msgid "CPU"
 msgstr "CPU"
 
@@ -420,12 +738,35 @@ msgstr "OK  Valikud     MENU  Seaded     INFO  Süsteemi teave     EXIT  Sulge"
 msgid "Create"
 msgstr "Loo"
 
-msgid "Settings"
-msgstr "Seaded"
-
 #, python-format
 msgid "Out of memory %d times since start - INFO for details"
 msgstr "Mälu sai otsa %d korda alates käivitusest – üksikasjad INFO-ga"
+
+msgid "Yes, check for updates"
+msgstr "Jah, otsi uuendusi"
+
+msgid "At most once a day, when the plugin is opened"
+msgstr "Kõige rohkem kord päevas, kui pluginat avatakse"
+
+msgid "No"
+msgstr "Ei"
+
+msgid "Can be switched on later in the settings"
+msgstr "Saab hiljem seadetes sisse lülitada"
+
+msgid "Check for updates?"
+msgstr "Kas otsida uuendusi?"
+
+msgid ""
+"Simple Swap Manager can ask GitHub whether a new version is available. Only "
+"the IP address of this receiver is transmitted; nothing is installed "
+"automatically.\n"
+"This can be changed at any time in the settings."
+msgstr ""
+"Simple Swap Manager saab GitHubilt küsida, kas uus versioon on saadaval. "
+"Edastatakse ainult selle vastuvõtja IP-aadress; midagi ei paigaldata "
+"automaatselt.\n"
+"Seda saab igal ajal seadetes muuta."
 
 #, python-format
 msgid "%s of %s used"
@@ -448,6 +789,10 @@ msgstr "Käivitamine: väljas"
 #, python-format
 msgid "zram: %s"
 msgstr "zram: %s"
+
+#, python-format
+msgid "limit %s"
+msgstr "piir %s"
 
 #, python-format
 msgid "Swap in: %s/s, out: %s/s"
@@ -478,17 +823,21 @@ msgstr "KÄIVITUS"
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted - press YELLOW for compressed RAM (zram)."
+"No external drive with a Linux file system (ext4, ...) is mounted - press "
+"YELLOW for compressed RAM (zram)."
 msgstr ""
 "Saaleala ei leitud.\n"
-"Ühtegi Linuxi failisüsteemiga (ext4, ...) välist ketast pole ühendatud – vajuta KOLLAST pakitud RAM-i (zram) jaoks."
+"Ühtegi Linuxi failisüsteemiga (ext4, ...) välist ketast pole ühendatud – "
+"vajuta KOLLAST pakitud RAM-i (zram) jaoks."
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted. Connect a USB drive or hard disk and mount it in the image's drive settings."
+"No external drive with a Linux file system (ext4, ...) is mounted. Connect a "
+"USB drive or hard disk and mount it in the image's drive settings."
 msgstr ""
 "Saaleala ei leitud.\n"
-"Ühtegi Linuxi failisüsteemiga (ext4, ...) välist ketast pole ühendatud. Ühenda USB-ketas või kõvaketas ja haagi see tarkvara kettaseadetes."
+"Ühtegi Linuxi failisüsteemiga (ext4, ...) välist ketast pole ühendatud. "
+"Ühenda USB-ketas või kõvaketas ja haagi see tarkvara kettaseadetes."
 
 #, python-format
 msgid "%s RAM"
@@ -552,6 +901,9 @@ msgstr "Eemalda saalefail ja vabasta kettaruum"
 msgid "Create new swap file"
 msgstr "Loo uus saalefail"
 
+msgid "Growth, history, restart the GUI"
+msgstr "Kasv, ajalugu, kasutajaliidese taaskäivitus"
+
 msgid "What this receiver supports"
 msgstr "Mida see vastuvõtja toetab"
 
@@ -614,17 +966,11 @@ msgstr "Kas kustutada saalefail?"
 msgid "%s (%s) will be deactivated and deleted."
 msgstr "%s (%s) lülitatakse välja ja kustutatakse."
 
-msgid "Restart GUI?"
-msgstr "Kas taaskäivitada kasutajaliides?"
-
 msgid ""
 "The plugin is unloaded completely after restarting the GUI. Restart now?"
 msgstr ""
 "Plugin eemaldatakse mälust täielikult alles pärast kasutajaliidese "
 "taaskäivitust. Kas taaskäivitada kohe?"
-
-msgid "Restart now"
-msgstr "Taaskäivita kohe"
 
 msgid "Later"
 msgstr "Hiljem"
@@ -667,6 +1013,13 @@ msgstr "SOOVITATUD"
 msgid "FULL"
 msgstr "TÄIS"
 
+#, python-format
+msgid "swap file %s"
+msgstr "saalefail %s"
+
+msgid "EXISTS"
+msgstr "OLEMAS"
+
 msgid ""
 "Where should the swap file be stored?\n"
 "A hard disk or USB drive is best; internal flash wears out faster."
@@ -676,10 +1029,17 @@ msgstr ""
 
 msgid ""
 "Where should the swap space be created?\n"
-"zram compresses memory inside the RAM; it can be combined with a swap file on a drive."
+"zram compresses memory inside the RAM; it can be combined with a swap file "
+"on a drive."
 msgstr ""
 "Kuhu saaleala luua?\n"
 "zram pakib mälu RAM-i sees; seda saab kombineerida saalefailiga andmekandjal."
+
+#, python-format
+msgid ""
+"A drive marked %s already has a swap file; choosing it changes the size."
+msgstr ""
+"Märgisega %s andmekandjal on juba saalefail; selle valimine muudab suurust."
 
 msgid "Create swap file  1/2"
 msgstr "Saalefaili loomine  1/2"
@@ -701,8 +1061,8 @@ msgid ""
 "Swapping to the internal flash memory causes many write cycles and may "
 "shorten its life. A USB drive or hard disk is recommended."
 msgstr ""
-"Saalimine sisemisse välkmällu põhjustab palju kirjutustsükleid ja võib selle"
-" eluiga lühendada. Soovitatav on USB-ketas või kõvaketas."
+"Saalimine sisemisse välkmällu põhjustab palju kirjutustsükleid ja võib selle "
+"eluiga lühendada. Soovitatav on USB-ketas või kõvaketas."
 
 msgid ""
 "The internal flash is soldered in and cannot be replaced like an SD card or "
@@ -718,10 +1078,12 @@ msgid "Use SD card?"
 msgstr "Kas kasutada SD-kaarti?"
 
 msgid ""
-"Swapping writes to the card again and again, so SD cards wear out faster. A USB drive or hard disk is recommended.\n"
+"Swapping writes to the card again and again, so SD cards wear out faster. A "
+"USB drive or hard disk is recommended.\n"
 "If you use the card: a low swappiness (10-20) keeps the writes to a minimum."
 msgstr ""
-"Saalimisel kirjutatakse kaardile ikka ja jälle, seetõttu kuluvad SD-kaardid kiiremini. Soovitatav on USB-ketas või kõvaketas.\n"
+"Saalimisel kirjutatakse kaardile ikka ja jälle, seetõttu kuluvad SD-kaardid "
+"kiiremini. Soovitatav on USB-ketas või kõvaketas.\n"
 "Kaardi kasutamisel: madal swappiness (10-20) hoiab kirjutamise minimaalsena."
 
 msgid "Use SD card anyway"
@@ -772,8 +1134,8 @@ msgid "%s already exists and is not a swap file. Please remove it first."
 msgstr "%s on juba olemas ega ole saalefail. Palun eemalda see esmalt."
 
 msgid ""
-"The existing swap file is in use and there is not enough free RAM to replace"
-" it."
+"The existing swap file is in use and there is not enough free RAM to replace "
+"it."
 msgstr ""
 "Olemasolev saalefail on kasutusel ja selle asendamiseks pole piisavalt vaba "
 "RAM-i."
@@ -856,10 +1218,12 @@ msgstr "Pakitud RAM (zram)  2/2"
 #, python-format
 msgid ""
 "Select the size of the compressed swap (RAM: %s).\n"
-"The memory is only used when data is actually swapped out; about half the RAM is a good value."
+"The memory is only used when data is actually swapped out; about half the "
+"RAM is a good value."
 msgstr ""
 "Vali pakitud saale suurus (RAM: %s).\n"
-"Mälu kasutatakse ainult siis, kui andmeid tegelikult välja saalitakse; umbes pool RAM-ist on hea väärtus."
+"Mälu kasutatakse ainult siis, kui andmeid tegelikult välja saalitakse; umbes "
+"pool RAM-ist on hea väärtus."
 
 #, python-format
 msgid ""
@@ -903,69 +1267,28 @@ msgid ""
 msgstr ""
 "Pakitud RAM-saale lülitatakse välja ja seda ei seadistata enam käivitamisel."
 
-msgid "Check for updates"
-msgstr "Otsi uuendusi"
-
 #, python-format
-msgid "When the plugin is opened, it asks GitHub at most once a day whether a new version exists, and shows a hint at the top. Only your IP address is transmitted; nothing is installed automatically. Downloads: %s"
-msgstr "Plugina avamisel küsib see GitHubilt kõige rohkem kord päevas, kas on uus versioon, ja näitab üleval teadet. Edastatakse ainult IP-aadress; midagi ei paigaldata automaatselt. Allalaadimine: %s"
-
-#, python-format
-msgid "Update available: v%s"
-msgstr "Uuendus saadaval: v%s"
-
-msgid "Check for updates?"
-msgstr "Kas otsida uuendusi?"
+msgid ""
+"enigma2 uses %(used)s of %(total)s (RAM + swap) and keeps growing. A restart "
+"of the GUI gives the memory back (about 20 seconds)."
+msgstr ""
+"enigma2 kasutab %(used)s / %(total)s (RAM + saale) ja kasvab edasi. "
+"Kasutajaliidese taaskäivitus vabastab mälu (umbes 20 sekundit)."
 
 msgid ""
-"Simple Swap Manager can ask GitHub whether a new version is available. Only the IP address of this receiver is transmitted; nothing is installed automatically.\n"
-"This can be changed at any time in the settings."
+"Otherwise the GUI is restarted the next time the receiver is in standby."
 msgstr ""
-"Simple Swap Manager saab GitHubilt küsida, kas uus versioon on saadaval. Edastatakse ainult selle vastuvõtja IP-aadress; midagi ei paigaldata automaatselt.\n"
-"Seda saab igal ajal seadetes muuta."
+"Muidu taaskäivitatakse kasutajaliides, kui vastuvõtja on järgmine kord "
+"ooterežiimis."
 
-msgid "Yes, check for updates"
-msgstr "Jah, otsi uuendusi"
+msgid "Restart GUI now"
+msgstr "Taaskäivita kasutajaliides kohe"
 
-msgid "At most once a day, when the plugin is opened"
-msgstr "Kõige rohkem kord päevas, kui pluginat avatakse"
+msgid "Recordings are not interrupted: you are asked first"
+msgstr "Salvestusi ei katkestata: enne tuleb küsimus"
 
-msgid "No"
-msgstr "Ei"
+msgid "Asks again in six hours"
+msgstr "Küsib uuesti kuue tunni pärast"
 
-msgid "Can be switched on later in the settings"
-msgstr "Saab hiljem seadetes sisse lülitada"
-
-msgid "EXISTS"
-msgstr "OLEMAS"
-
-#, python-format
-msgid "swap file %s"
-msgstr "saalefail %s"
-
-#, python-format
-msgid "A drive marked %s already has a swap file; choosing it changes the size."
-msgstr "Märgisega %s andmekandjal on juba saalefail; selle valimine muudab suurust."
-
-msgid "Check for updates now"
-msgstr "Otsi uuendusi kohe"
-
-msgid "Check now"
-msgstr "Otsi kohe"
-
-msgid "Checking..."
-msgstr "Otsimine..."
-
-msgid "Asks GitHub right away whether a new version is available, also when the automatic check is off. Only your IP address is transmitted; nothing is installed automatically."
-msgstr "Küsib GitHubilt kohe, kas uus versioon on saadaval, ka siis, kui automaatne otsing on välja lülitatud. Edastatakse ainult IP-aadress; midagi ei paigaldata automaatselt."
-
-msgid "GitHub could not be reached. Please check the internet connection and try again later."
-msgstr "GitHub pole kättesaadav. Kontrolli internetiühendust ja proovi hiljem uuesti."
-
-#, python-format
-msgid "Simple Swap Manager %(new)s is available (installed: %(old)s).\nDownload: %(url)s"
-msgstr "Simple Swap Manager %(new)s on saadaval (paigaldatud: %(old)s).\nAllalaadimine: %(url)s"
-
-#, python-format
-msgid "Simple Swap Manager is up to date (v%s)."
-msgstr "Simple Swap Manager on ajakohane (v%s)."
+msgid "Memory almost full"
+msgstr "Mälu peaaegu täis"

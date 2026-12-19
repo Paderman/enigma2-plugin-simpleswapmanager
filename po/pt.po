@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimpleSwapManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-04 01:43+0100\n"
+"POT-Creation-Date: 2026-12-19 05:01+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0000\n"
 "Last-Translator: Claude (AI translation, corrections welcome)\n"
 "Language-Team: pt\n"
@@ -22,11 +22,62 @@ msgstr "Plugins e menu de armazenamento"
 msgid "Plugin browser only"
 msgstr "Apenas navegador de plugins"
 
+msgid "Off"
+msgstr "Desligado"
+
+msgid "Warn only"
+msgstr "Apenas avisar"
+
+msgid "Warn, restart in standby"
+msgstr "Avisar, reiniciar em standby"
+
 msgid "Simple Swap Manager"
 msgstr "Simple Swap Manager"
 
 msgid "Create and manage swap files"
 msgstr "Criar e gerir ficheiros de swap"
+
+msgid "OK  Select     EXIT  Back"
+msgstr "OK  Escolher     EXIT  Voltar"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "OK  Refresh     ▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "‹ ›  Change     OK  Change / open     EXIT  Back"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Settings"
+msgstr "Definições"
+
+msgid "On"
+msgstr "Ligado"
+
+msgid "Discard changes"
+msgstr ""
+
+msgid "Back to the settings"
+msgstr ""
+
+msgid "Save changes?"
+msgstr ""
+
+msgid "Some settings were changed."
+msgstr ""
 
 msgid "Hard disk"
 msgstr "Disco rígido"
@@ -39,15 +90,6 @@ msgstr "Cartão SD"
 
 msgid "Internal flash"
 msgstr "Flash interna"
-
-msgid "OK  Select     EXIT  Back"
-msgstr "OK  Escolher     EXIT  Voltar"
-
-msgid "OK"
-msgstr "OK"
-
-msgid "Cancel"
-msgstr "Cancelar"
 
 msgid ""
 "The zram device could not be created. This kernel probably does not support "
@@ -90,16 +132,15 @@ msgstr "O zram está integrado no kernel."
 
 msgid "zram is available as a kernel module and is loaded when needed."
 msgstr ""
-"O zram está disponível como módulo do kernel e é carregado quando "
-"necessário."
+"O zram está disponível como módulo do kernel e é carregado quando necessário."
 
 #, python-format
 msgid ""
 "The kernel of this receiver (%s) was built without zram. A swap file on a "
 "drive is the best solution here."
 msgstr ""
-"O kernel deste recetor (%s) foi compilado sem zram. Um ficheiro de swap numa"
-" unidade é aqui a melhor solução."
+"O kernel deste recetor (%s) foi compilado sem zram. Um ficheiro de swap numa "
+"unidade é aqui a melhor solução."
 
 #, python-format
 msgid ""
@@ -261,14 +302,192 @@ msgstr "Tamanho de página"
 msgid "%d bytes"
 msgstr "%d bytes"
 
+msgid "being measured (needs 6 hours)"
+msgstr "a medir (precisa de 6 horas)"
+
+msgid "not growing"
+msgstr "não cresce"
+
+#, python-format
+msgid "+%s per day"
+msgstr "+%s por dia"
+
+msgid "Restart GUI?"
+msgstr "Reiniciar a GUI?"
+
+#, python-format
+msgid ""
+"enigma2 uses %s. A restart of the GUI gives this memory back; it takes about "
+"20 seconds. Running recordings are not interrupted: you are asked first."
+msgstr ""
+"O enigma2 usa %s. Um reinício da GUI liberta esta memória; demora cerca de "
+"20 segundos. As gravações em curso não são interrompidas: antes é pedida "
+"confirmação."
+
+msgid "Restart now"
+msgstr "Reiniciar agora"
+
+msgid "Memory of enigma2"
+msgstr "Memória do enigma2"
+
+msgid "Restart GUI"
+msgstr "Reiniciar a GUI"
+
+msgid "enigma2 now"
+msgstr "enigma2 agora"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM + swap"
+msgstr "%(used)s  ·  %(pct)d %% da RAM + swap"
+
+msgid ""
+"Memory that enigma2 itself uses, in RAM and swapped out. It includes all "
+"plugins, the skin, the EPG and the players. Emptying caches does not make it "
+"smaller; only a restart of the GUI does."
+msgstr ""
+"Memória usada pelo próprio enigma2, na RAM e movida para o swap. Inclui "
+"todos os plugins, o skin, o EPG e os leitores. Limpar caches não a reduz; só "
+"um reinício da GUI."
+
+msgid "Growth"
+msgstr "Crescimento"
+
+msgid ""
+"Measured over the last two days since the GUI was started. A few MB per day "
+"are normal (EPG, pictures). If enigma2 grows by 50 MB or more every day, a "
+"part of it does not give memory back (a memory leak)."
+msgstr ""
+"Medido nos últimos dois dias desde o início da GUI. Alguns MB por dia são "
+"normais (EPG, imagens). Se o enigma2 cresce 50 MB ou mais todos os dias, uma "
+"parte não devolve memória (fuga de memória)."
+
+#, python-format
+msgid "reached in about %d days"
+msgstr "atingido em cerca de %d dias"
+
+msgid "Limit"
+msgstr "Limite"
+
+msgid ""
+"When enigma2 uses more than this share of RAM + swap, the memory watch "
+"becomes active. Can be changed in the settings."
+msgstr ""
+"Quando o enigma2 usa mais do que esta parte da RAM + swap, o vigilante de "
+"memória atua. Pode ser alterado nas definições."
+
+msgid "Memory watch"
+msgstr "Vigilante de memória"
+
+msgid ""
+"Warn only: a message suggests restarting the GUI.\n"
+"Warn, restart in standby: in addition, the GUI is restarted automatically "
+"after ten minutes in standby, never during a recording or shortly before a "
+"timer. Afterwards the receiver goes back to standby."
+msgstr ""
+"Apenas avisar: uma mensagem sugere reiniciar a GUI.\n"
+"Avisar, reiniciar em standby: além disso, a GUI é reiniciada automaticamente "
+"após dez minutos em standby, nunca durante uma gravação ou pouco antes de um "
+"temporizador. Depois o recetor volta ao standby."
+
+msgid "no files"
+msgstr "nenhum ficheiro"
+
+msgid "Files in RAM (tmpfs)"
+msgstr "Ficheiros na RAM (tmpfs)"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM"
+msgstr "%(used)s  ·  %(pct)d %% da RAM"
+
+msgid ""
+"Files in /tmp and other file systems in RAM (tmpfs) use memory like programs "
+"do. A restart of the GUI does not free it, only deleting the files or "
+"restarting the receiver. Plugins may still need them, so nothing is deleted "
+"automatically."
+msgstr "Os ficheiros em /tmp e noutros sistemas de ficheiros na RAM (tmpfs) ocupam memória tal como os programas. Um reinício da GUI não a liberta; só apagar os ficheiros ou reiniciar o recetor. Os plugins podem ainda precisar deles, por isso nada é apagado automaticamente."
+
+#, python-format
+msgid "Largest: %s"
+msgstr "Maiores: %s"
+
+msgid "Memory log"
+msgstr "Registo de memória"
+
+msgid "off"
+msgstr "desligado"
+
+msgid ""
+"Without the log, growth and history cannot be shown. It can be switched on "
+"in the settings."
+msgstr ""
+"Sem o registo não é possível mostrar o crescimento nem o histórico. Pode ser "
+"ligado nas definições."
+
+msgid ""
+"How much enigma2 grew while the receiver was doing this (last 7 days). If it "
+"grows mainly during one activity, the cause is there - for IPTV, for "
+"example, the player for streams."
+msgstr ""
+"Quanto o enigma2 cresceu enquanto o recetor fazia isto (últimos 7 dias). Se "
+"cresce sobretudo numa atividade, a causa está aí; no IPTV, por exemplo, o "
+"leitor de streams."
+
+msgid "While watching IPTV"
+msgstr "A ver IPTV"
+
+msgid "While watching TV"
+msgstr "A ver TV"
+
+msgid "During media playback"
+msgstr "Na reprodução de multimédia"
+
+msgid "In standby"
+msgstr "Em standby"
+
+msgid "Other"
+msgstr "Outros"
+
+#, python-format
+msgid "%(kb)s in %(hours)d h"
+msgstr "%(kb)s em %(hours)d h"
+
+msgid "automatically"
+msgstr "automaticamente"
+
+msgid "from the plugin"
+msgstr "a partir do plugin"
+
+msgid "Last GUI restart"
+msgstr "Último reinício da GUI"
+
+#, python-format
+msgid ""
+"Last restart of the GUI by the memory watch or from the plugin. enigma2 used "
+"%s before."
+msgstr ""
+"Último reinício da GUI pelo vigilante de memória ou a partir do plugin. "
+"Antes o enigma2 usava %s."
+
+msgid ""
+"Lowest and highest value of enigma2 on that day. After a restart of the GUI "
+"it starts low again."
+msgstr ""
+"Valor mais baixo e mais alto do enigma2 nesse dia. Após um reinício da GUI "
+"volta a começar baixo."
+
+msgid "History"
+msgstr "Histórico"
+
+msgid "first value in 30 minutes"
+msgstr "primeiro valor dentro de 30 minutos"
+
+msgid "The memory watch writes one value every 30 minutes and keeps one week."
+msgstr ""
+"O vigilante de memória regista um valor a cada 30 minutos e guarda uma "
+"semana."
+
 msgid "Simple Swap Manager settings"
 msgstr "Definições do Simple Swap Manager"
-
-msgid "Save"
-msgstr "Guardar"
-
-msgid "Off"
-msgstr "Desligado"
 
 msgid "Swap file at startup"
 msgstr "Ficheiro de swap no arranque"
@@ -304,8 +523,8 @@ msgstr "Compressão zram"
 
 msgid ""
 "Compression algorithm for the compressed RAM swap. lz4 is fastest, zstd "
-"compresses best but needs more CPU. A change takes effect the next time zram"
-" is set up."
+"compresses best but needs more CPU. A change takes effect the next time zram "
+"is set up."
 msgstr ""
 "Algoritmo de compressão para o swap comprimido na RAM. lz4 é o mais rápido, "
 "zstd comprime melhor mas precisa de mais CPU. A alteração aplica-se na "
@@ -316,11 +535,85 @@ msgstr "zram no arranque"
 
 #, python-format
 msgid "Set up the compressed RAM swap (%s) every time the receiver starts."
-msgstr ""
-"Configurar o swap comprimido na RAM (%s) sempre que o recetor arranca."
+msgstr "Configurar o swap comprimido na RAM (%s) sempre que o recetor arranca."
 
-msgid "On"
-msgstr "Ligado"
+msgid ""
+"Watches the memory of enigma2 itself. If it keeps growing, RAM and swap fill "
+"up over days until the kernel ends programs; only a restart of the GUI gives "
+"the memory back."
+msgstr ""
+"Vigia a memória do próprio enigma2. Se cresce sem parar, a RAM e o swap "
+"enchem-se em dias até o kernel terminar programas; só um reinício da GUI "
+"devolve a memória."
+
+msgid ""
+"Warn, restart in standby: restarts the GUI after ten minutes in standby, "
+"never during a recording or shortly before a timer."
+msgstr ""
+"Avisar, reiniciar em standby: reinicia a GUI após dez minutos em standby, "
+"nunca durante uma gravação ou pouco antes de um temporizador."
+
+msgid "Limit for enigma2"
+msgstr "Limite para o enigma2"
+
+#, python-format
+msgid ""
+"The memory watch becomes active when enigma2 uses more than this share of "
+"RAM + swap (%s). Without a swap file, the limit is reached sooner."
+msgstr ""
+"O vigilante de memória atua quando o enigma2 usa mais do que esta parte da "
+"RAM + swap (%s). Sem ficheiro swap, o limite é atingido mais cedo."
+
+#, python-format
+msgid ""
+"Writes the memory of enigma2 every 30 minutes into a small file (%s, one "
+"week). It shows how fast enigma2 grows and during which activity - this "
+"helps to find the cause."
+msgstr ""
+"Regista a memória do enigma2 a cada 30 minutos num pequeno ficheiro (%s, uma "
+"semana). Mostra a rapidez com que o enigma2 cresce e em que atividade; isto "
+"ajuda a encontrar a causa."
+
+msgid ""
+"Shows how much memory enigma2 uses, how fast it grows and while doing what. "
+"A restart of the GUI is possible there. Press OK to open."
+msgstr ""
+"Mostra quanta memória o enigma2 usa, a rapidez com que cresce e a fazer o "
+"quê. Também é possível reiniciar a GUI aí. OK para abrir."
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Check for updates"
+msgstr "Procurar atualizações"
+
+#, python-format
+msgid ""
+"When the plugin is opened, it asks GitHub at most once a day whether a new "
+"version exists, and shows a hint at the top. Only your IP address is "
+"transmitted; nothing is installed automatically. Downloads: %s"
+msgstr ""
+"Ao abrir o plugin, ele pergunta ao GitHub no máximo uma vez por dia se "
+"existe uma nova versão e mostra um aviso no topo. Apenas o endereço IP é "
+"transmitido; nada é instalado automaticamente. Transferências: %s"
+
+msgid "Check for updates now"
+msgstr "Procurar atualizações agora"
+
+msgid ""
+"Asks GitHub right away whether a new version is available, also when the "
+"automatic check is off. Only your IP address is transmitted; nothing is "
+"installed automatically."
+msgstr ""
+"Pergunta de imediato ao GitHub se existe uma nova versão, mesmo com a "
+"procura automática desligada. Apenas o endereço IP é transmitido; nada é "
+"instalado automaticamente."
+
+msgid "Check now"
+msgstr "Procurar agora"
+
+msgid "Checking..."
+msgstr "A procurar..."
 
 msgid "Show plugin in"
 msgstr "Mostrar plugin em"
@@ -339,9 +632,6 @@ msgstr ""
 "Mostra o que este recetor suporta: kernel, zram, zswap e unidades. Prima OK "
 "para abrir."
 
-msgid "Open"
-msgstr "Abrir"
-
 msgid "Uninstall plugin..."
 msgstr "Desinstalar plugin..."
 
@@ -354,6 +644,29 @@ msgstr ""
 
 msgid "Uninstall"
 msgstr "Desinstalar"
+
+msgid ""
+"GitHub could not be reached. Please check the internet connection and try "
+"again later."
+msgstr ""
+"Não é possível aceder ao GitHub. Verifique a ligação à Internet e tente "
+"novamente mais tarde."
+
+#, python-format
+msgid "Update available: v%s"
+msgstr "Atualização disponível: v%s"
+
+#, python-format
+msgid ""
+"Simple Swap Manager %(new)s is available (installed: %(old)s).\n"
+"Download: %(url)s"
+msgstr ""
+"O Simple Swap Manager %(new)s está disponível (instalado: %(old)s).\n"
+"Transferência: %(url)s"
+
+#, python-format
+msgid "Simple Swap Manager is up to date (v%s)."
+msgstr "O Simple Swap Manager está atualizado (v%s)."
 
 msgid "Uninstall Simple Swap Manager"
 msgstr "Desinstalar o Simple Swap Manager"
@@ -384,8 +697,8 @@ msgstr "Memória livre insuficiente"
 
 #, python-format
 msgid ""
-"%s are currently stored in this swap space, but there is not enough free RAM"
-" to take it back. Close some plugins or restart the GUI first."
+"%s are currently stored in this swap space, but there is not enough free RAM "
+"to take it back. Close some plugins or restart the GUI first."
 msgstr ""
 "Estão guardados %s neste espaço de swap, mas não há RAM livre suficiente "
 "para os recuperar. Feche primeiro alguns plugins ou reinicie a GUI."
@@ -408,6 +721,9 @@ msgstr "Swap"
 msgid "Total"
 msgstr "Total"
 
+msgid "Enigma2"
+msgstr "Enigma2"
+
 msgid "CPU"
 msgstr "CPU"
 
@@ -428,12 +744,35 @@ msgstr ""
 msgid "Create"
 msgstr "Criar"
 
-msgid "Settings"
-msgstr "Definições"
-
 #, python-format
 msgid "Out of memory %d times since start - INFO for details"
 msgstr "Memória esgotada %d vezes desde o arranque – detalhes com INFO"
+
+msgid "Yes, check for updates"
+msgstr "Sim, procurar atualizações"
+
+msgid "At most once a day, when the plugin is opened"
+msgstr "No máximo uma vez por dia, ao abrir o plugin"
+
+msgid "No"
+msgstr "Não"
+
+msgid "Can be switched on later in the settings"
+msgstr "Pode ser ativado mais tarde nas definições"
+
+msgid "Check for updates?"
+msgstr "Procurar atualizações?"
+
+msgid ""
+"Simple Swap Manager can ask GitHub whether a new version is available. Only "
+"the IP address of this receiver is transmitted; nothing is installed "
+"automatically.\n"
+"This can be changed at any time in the settings."
+msgstr ""
+"O Simple Swap Manager pode perguntar ao GitHub se existe uma nova versão. "
+"Apenas o endereço IP deste recetor é transmitido; nada é instalado "
+"automaticamente.\n"
+"Pode ser alterado a qualquer momento nas definições."
 
 #, python-format
 msgid "%s of %s used"
@@ -456,6 +795,10 @@ msgstr "Arranque: desligado"
 #, python-format
 msgid "zram: %s"
 msgstr "zram: %s"
+
+#, python-format
+msgid "limit %s"
+msgstr "limite %s"
 
 #, python-format
 msgid "Swap in: %s/s, out: %s/s"
@@ -486,17 +829,22 @@ msgstr "ARRANQUE"
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted - press YELLOW for compressed RAM (zram)."
+"No external drive with a Linux file system (ext4, ...) is mounted - press "
+"YELLOW for compressed RAM (zram)."
 msgstr ""
 "Nenhum espaço de swap encontrado.\n"
-"Nenhuma unidade externa com sistema de ficheiros Linux (ext4, ...) montada – prima AMARELO para RAM comprimida (zram)."
+"Nenhuma unidade externa com sistema de ficheiros Linux (ext4, ...) montada – "
+"prima AMARELO para RAM comprimida (zram)."
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted. Connect a USB drive or hard disk and mount it in the image's drive settings."
+"No external drive with a Linux file system (ext4, ...) is mounted. Connect a "
+"USB drive or hard disk and mount it in the image's drive settings."
 msgstr ""
 "Nenhum espaço de swap encontrado.\n"
-"Nenhuma unidade externa com sistema de ficheiros Linux (ext4, ...) montada. Ligue uma unidade USB ou um disco rígido e monte-o nas definições de discos da imagem."
+"Nenhuma unidade externa com sistema de ficheiros Linux (ext4, ...) montada. "
+"Ligue uma unidade USB ou um disco rígido e monte-o nas definições de discos "
+"da imagem."
 
 #, python-format
 msgid "%s RAM"
@@ -560,6 +908,9 @@ msgstr "Apagar o ficheiro de swap e libertar espaço em disco"
 msgid "Create new swap file"
 msgstr "Criar novo ficheiro de swap"
 
+msgid "Growth, history, restart the GUI"
+msgstr "Crescimento, histórico, reiniciar a GUI"
+
 msgid "What this receiver supports"
 msgstr "O que este recetor suporta"
 
@@ -622,17 +973,11 @@ msgstr "Apagar o ficheiro de swap?"
 msgid "%s (%s) will be deactivated and deleted."
 msgstr "%s (%s) será desativado e apagado."
 
-msgid "Restart GUI?"
-msgstr "Reiniciar a GUI?"
-
 msgid ""
 "The plugin is unloaded completely after restarting the GUI. Restart now?"
 msgstr ""
-"O plugin só é descarregado por completo depois de reiniciar a GUI. Reiniciar"
-" agora?"
-
-msgid "Restart now"
-msgstr "Reiniciar agora"
+"O plugin só é descarregado por completo depois de reiniciar a GUI. Reiniciar "
+"agora?"
 
 msgid "Later"
 msgstr "Mais tarde"
@@ -644,8 +989,10 @@ msgid ""
 "No storage device with a Linux file system (ext2/3/4, xfs, ...) was found.\n"
 "Swap files cannot be created on FAT, exFAT, NTFS or network drives."
 msgstr ""
-"Não foi encontrado nenhum armazenamento com sistema de ficheiros Linux (ext2/3/4, xfs, ...).\n"
-"Não é possível criar ficheiros de swap em FAT, exFAT, NTFS ou unidades de rede."
+"Não foi encontrado nenhum armazenamento com sistema de ficheiros Linux "
+"(ext2/3/4, xfs, ...).\n"
+"Não é possível criar ficheiros de swap em FAT, exFAT, NTFS ou unidades de "
+"rede."
 
 msgid "No drive needed  ·  fastest  ·  uses a little CPU"
 msgstr "Sem unidade  ·  o mais rápido  ·  usa um pouco de CPU"
@@ -675,19 +1022,36 @@ msgstr "RECOMENDADO"
 msgid "FULL"
 msgstr "CHEIO"
 
+#, python-format
+msgid "swap file %s"
+msgstr "ficheiro swap %s"
+
+msgid "EXISTS"
+msgstr "EXISTE"
+
 msgid ""
 "Where should the swap file be stored?\n"
 "A hard disk or USB drive is best; internal flash wears out faster."
 msgstr ""
 "Onde deve ser guardado o ficheiro de swap?\n"
-"Um disco rígido ou unidade USB é o ideal; a flash interna desgasta-se mais depressa."
+"Um disco rígido ou unidade USB é o ideal; a flash interna desgasta-se mais "
+"depressa."
 
 msgid ""
 "Where should the swap space be created?\n"
-"zram compresses memory inside the RAM; it can be combined with a swap file on a drive."
+"zram compresses memory inside the RAM; it can be combined with a swap file "
+"on a drive."
 msgstr ""
 "Onde deve ser criado o espaço de swap?\n"
-"O zram comprime a memória dentro da RAM; pode ser combinado com um ficheiro de swap numa unidade."
+"O zram comprime a memória dentro da RAM; pode ser combinado com um ficheiro "
+"de swap numa unidade."
+
+#, python-format
+msgid ""
+"A drive marked %s already has a swap file; choosing it changes the size."
+msgstr ""
+"Uma unidade marcada com %s já tem um ficheiro swap; escolhê-la altera o "
+"tamanho."
 
 msgid "Create swap file  1/2"
 msgstr "Criar ficheiro de swap  1/2"
@@ -716,8 +1080,8 @@ msgid ""
 "The internal flash is soldered in and cannot be replaced like an SD card or "
 "USB drive - if it wears out, the receiver itself is affected."
 msgstr ""
-"A flash interna está soldada e não pode ser trocada como um cartão SD ou uma"
-" unidade USB – se se desgastar, é o próprio recetor que fica afetado."
+"A flash interna está soldada e não pode ser trocada como um cartão SD ou uma "
+"unidade USB – se se desgastar, é o próprio recetor que fica afetado."
 
 msgid "Use internal flash anyway"
 msgstr "Usar a flash interna mesmo assim"
@@ -726,10 +1090,12 @@ msgid "Use SD card?"
 msgstr "Usar o cartão SD?"
 
 msgid ""
-"Swapping writes to the card again and again, so SD cards wear out faster. A USB drive or hard disk is recommended.\n"
+"Swapping writes to the card again and again, so SD cards wear out faster. A "
+"USB drive or hard disk is recommended.\n"
 "If you use the card: a low swappiness (10-20) keeps the writes to a minimum."
 msgstr ""
-"O swap escreve no cartão vezes sem conta, por isso os cartões SD desgastam-se mais depressa. Recomenda-se uma unidade USB ou um disco rígido.\n"
+"O swap escreve no cartão vezes sem conta, por isso os cartões SD desgastam-"
+"se mais depressa. Recomenda-se uma unidade USB ou um disco rígido.\n"
 "Se usar o cartão: um swappiness baixo (10-20) reduz as escritas ao mínimo."
 
 msgid "Use SD card anyway"
@@ -780,8 +1146,8 @@ msgid "%s already exists and is not a swap file. Please remove it first."
 msgstr "%s já existe e não é um ficheiro de swap. Remova-o primeiro."
 
 msgid ""
-"The existing swap file is in use and there is not enough free RAM to replace"
-" it."
+"The existing swap file is in use and there is not enough free RAM to replace "
+"it."
 msgstr ""
 "O ficheiro de swap existente está em uso e não há RAM livre suficiente para "
 "o substituir."
@@ -864,10 +1230,12 @@ msgstr "RAM comprimida (zram)  2/2"
 #, python-format
 msgid ""
 "Select the size of the compressed swap (RAM: %s).\n"
-"The memory is only used when data is actually swapped out; about half the RAM is a good value."
+"The memory is only used when data is actually swapped out; about half the "
+"RAM is a good value."
 msgstr ""
 "Escolha o tamanho do swap comprimido (RAM: %s).\n"
-"A memória só é usada quando os dados são realmente trocados; cerca de metade da RAM é um bom valor."
+"A memória só é usada quando os dados são realmente trocados; cerca de metade "
+"da RAM é um bom valor."
 
 #, python-format
 msgid ""
@@ -912,69 +1280,28 @@ msgstr ""
 "O swap comprimido na RAM será desativado e deixará de ser configurado no "
 "arranque."
 
-msgid "Check for updates"
-msgstr "Procurar atualizações"
-
 #, python-format
-msgid "When the plugin is opened, it asks GitHub at most once a day whether a new version exists, and shows a hint at the top. Only your IP address is transmitted; nothing is installed automatically. Downloads: %s"
-msgstr "Ao abrir o plugin, ele pergunta ao GitHub no máximo uma vez por dia se existe uma nova versão e mostra um aviso no topo. Apenas o endereço IP é transmitido; nada é instalado automaticamente. Transferências: %s"
-
-#, python-format
-msgid "Update available: v%s"
-msgstr "Atualização disponível: v%s"
-
-msgid "Check for updates?"
-msgstr "Procurar atualizações?"
+msgid ""
+"enigma2 uses %(used)s of %(total)s (RAM + swap) and keeps growing. A restart "
+"of the GUI gives the memory back (about 20 seconds)."
+msgstr ""
+"O enigma2 usa %(used)s de %(total)s (RAM + swap) e continua a crescer. Um "
+"reinício da GUI liberta a memória (cerca de 20 segundos)."
 
 msgid ""
-"Simple Swap Manager can ask GitHub whether a new version is available. Only the IP address of this receiver is transmitted; nothing is installed automatically.\n"
-"This can be changed at any time in the settings."
+"Otherwise the GUI is restarted the next time the receiver is in standby."
 msgstr ""
-"O Simple Swap Manager pode perguntar ao GitHub se existe uma nova versão. Apenas o endereço IP deste recetor é transmitido; nada é instalado automaticamente.\n"
-"Pode ser alterado a qualquer momento nas definições."
+"Caso contrário, a GUI é reiniciada da próxima vez que o recetor estiver em "
+"standby."
 
-msgid "Yes, check for updates"
-msgstr "Sim, procurar atualizações"
+msgid "Restart GUI now"
+msgstr "Reiniciar a GUI agora"
 
-msgid "At most once a day, when the plugin is opened"
-msgstr "No máximo uma vez por dia, ao abrir o plugin"
+msgid "Recordings are not interrupted: you are asked first"
+msgstr "As gravações não são interrompidas: antes é pedida confirmação"
 
-msgid "No"
-msgstr "Não"
+msgid "Asks again in six hours"
+msgstr "Volta a perguntar dentro de seis horas"
 
-msgid "Can be switched on later in the settings"
-msgstr "Pode ser ativado mais tarde nas definições"
-
-msgid "EXISTS"
-msgstr "EXISTE"
-
-#, python-format
-msgid "swap file %s"
-msgstr "ficheiro swap %s"
-
-#, python-format
-msgid "A drive marked %s already has a swap file; choosing it changes the size."
-msgstr "Uma unidade marcada com %s já tem um ficheiro swap; escolhê-la altera o tamanho."
-
-msgid "Check for updates now"
-msgstr "Procurar atualizações agora"
-
-msgid "Check now"
-msgstr "Procurar agora"
-
-msgid "Checking..."
-msgstr "A procurar..."
-
-msgid "Asks GitHub right away whether a new version is available, also when the automatic check is off. Only your IP address is transmitted; nothing is installed automatically."
-msgstr "Pergunta de imediato ao GitHub se existe uma nova versão, mesmo com a procura automática desligada. Apenas o endereço IP é transmitido; nada é instalado automaticamente."
-
-msgid "GitHub could not be reached. Please check the internet connection and try again later."
-msgstr "Não é possível aceder ao GitHub. Verifique a ligação à Internet e tente novamente mais tarde."
-
-#, python-format
-msgid "Simple Swap Manager %(new)s is available (installed: %(old)s).\nDownload: %(url)s"
-msgstr "O Simple Swap Manager %(new)s está disponível (instalado: %(old)s).\nTransferência: %(url)s"
-
-#, python-format
-msgid "Simple Swap Manager is up to date (v%s)."
-msgstr "O Simple Swap Manager está atualizado (v%s)."
+msgid "Memory almost full"
+msgstr "Memória quase cheia"

@@ -10,322 +10,31 @@
 from __future__ import absolute_import, division
 
 import os
-import re
 import signal
 import time
 
-from enigma import eConsoleAppContainer, eListbox, eListboxPythonMultiContent, eTimer, eSize, ePoint, \
-	getDesktop, gFont, RT_HALIGN_LEFT, RT_HALIGN_CENTER, RT_HALIGN_RIGHT, RT_VALIGN_CENTER
+from enigma import eConsoleAppContainer, eTimer, RT_HALIGN_RIGHT, RT_VALIGN_CENTER
 
 from Components.ActionMap import ActionMap
 from Components.config import config, configfile
 from Components.Label import Label
-from Components.MenuList import MenuList
-from Components.MultiContent import MultiContentEntryText
 from Screens.Screen import Screen
 
 from . import _
 from . import swaputil
 
 # ---------------------------------------------------------------- look & feel
+# Colors, skin helpers, lists, bars and the selection screen come from pmstyle (shared look of the
+# author's plugins). Never edit pmstyle.py here: the master copy lives in PMStyle/, PMStyle/sync.py copies it.
 
-C_BG = 0x0F141B
-C_CARD = 0x1A2230
-C_SEL = 0x26344A
-C_LINE = 0x2C3A4F
-C_TEXT = 0xE6EDF3
-C_MUTED = 0x8B98A5
-C_ACCENT = 0x3FA9F5
-C_PURPLE = 0xA371F7
-C_GREEN = 0x2EA043
-C_RED = 0xDA3633
-C_YELLOW = 0xD29922
-C_BLUE = 0x1F6FEB
-C_TRACK = 0x303A4A
-C_ORANGE = 0xDB6D28
-C_HELP = 0xB4BFCA        # explanation texts: brighter than muted, calmer than text
-C_RED_TEXT = 0xF85149    # red as text color, readable on the selection bar too
-# darker badge backgrounds so the white label reaches a contrast of 4.5:1
-PILL_COLORS = {C_GREEN: 0x238636, C_ORANGE: 0xBD561D, C_YELLOW: 0x9E6A03}
-
-
-def _hex(c):
-	return "#00%06X" % c
-
-
-_DESKTOP_W = getDesktop(0).size().width() or 1280
-_F = _DESKTOP_W / 1920.0
-
-
-def S(v):
-	return int(round(v * _F))
-
-
-def scaleSkin(xml):
-	"""Scale a 1920x1080 skin to the current desktop size and insert colors."""
-	def pair(m):
-		return '%s="%d,%d"' % (m.group(1), S(int(m.group(2))), S(int(m.group(3))))
-
-	def font(m):
-		return 'font="%s;%d"' % (m.group(1), S(int(m.group(2))))
-
-	xml = re.sub(r'\b(position|size)="(\d+),(\d+)"', pair, xml)
-	xml = re.sub(r'font="(\w+);(\d+)"', font, xml)
-	for name, value in COLORS.items():
-		xml = xml.replace("$%s$" % name, _hex(value))
-	return xml
-
-
-COLORS = {
-	"bg": C_BG, "card": C_CARD, "sel": C_SEL, "line": C_LINE, "text": C_TEXT, "muted": C_MUTED,
-	"accent": C_ACCENT, "purple": C_PURPLE, "green": C_GREEN, "red": C_RED, "yellow": C_YELLOW,
-	"blue": C_BLUE, "track": C_TRACK, "help": C_HELP,
-}
-
-
-def footerSkin(y, width, keys=("red", "green", "yellow", "blue")):
-	"""Colored key hints: a slim colored bar plus the label."""
-	out = []
-	step = width // len(keys)
-	for i, key in enumerate(keys):
-		x = 40 + i * step
-		out.append('<widget name="keybar_%s" position="%d,%d" size="6,36" backgroundColor="$%s$" zPosition="2" />' % (key, x, y + 7, key))
-		out.append('<widget name="key_%s" position="%d,%d" size="%d,50" font="Regular;26" halign="left" valign="center" '
-			'foregroundColor="$text$" backgroundColor="$bg$" transparent="1" zPosition="2" />' % (key, x + 18, y, step - 30))
-	return "".join(out)
-
-
-class KeyLabel(Label):
-	"""Color key label; hides the matching colored bar when the text is empty."""
-
-	def __init__(self, screen, color, text=""):
-		self.bar = Label("")
-		Label.__init__(self, text)
-		screen["keybar_" + color] = self.bar
-		screen["key_" + color] = self
-		screen.onLayoutFinish.append(self._sync)
-
-	def setText(self, text):
-		Label.setText(self, text)
-		self._sync()
-
-	def _sync(self):
-		bar = getattr(self, "bar", None)
-		if bar is not None and bar.instance:
-			if self.getText():
-				bar.show()
-			else:
-				bar.hide()
-
-
-class ModernList(MenuList):
-	"""MenuList with a multi content template, scaled fonts and own colors."""
-
-	def __init__(self, items=None, itemHeight=100):
-		MenuList.__init__(self, items or [], enableWrapAround=True, content=eListboxPythonMultiContent)
-		self.l.setFont(0, gFont("Regular", S(32)))
-		self.l.setFont(1, gFont("Regular", S(24)))
-		self.l.setFont(2, gFont("Regular", S(20)))
-		self.l.setFont(3, gFont("Regular", S(26)))  # description lines under a title
-		self.l.setItemHeight(S(itemHeight))
-
-	def moveUp(self):
-		if self.instance:
-			self.instance.moveSelection(eListbox.moveUp)
-
-	def moveDown(self):
-		if self.instance:
-			self.instance.moveSelection(eListbox.moveDown)
-
-	def pageUpList(self):
-		if self.instance:
-			self.instance.moveSelection(eListbox.pageUp)
-
-	def pageDownList(self):
-		if self.instance:
-			self.instance.moveSelection(eListbox.pageDown)
-
-	def index(self):
-		return self.getSelectionIndex() if self.instance else 0
-
-
-def _text(x, y, w, h, font, text, color=C_TEXT, flags=RT_HALIGN_LEFT | RT_VALIGN_CENTER, back=None, back_sel=None, color_sel=None):
-	return MultiContentEntryText(pos=(S(x), S(y)), size=(S(w), S(h)), font=font, flags=flags, text=text,
-		color=color, color_sel=color if color_sel is None else color_sel, backcolor=back, backcolor_sel=back if back_sel is None else back_sel)
-
-
-def _pill(x, y, w, text, color):
-	return _text(x, y, w, 40, 2, text, color=0xFFFFFF, flags=RT_HALIGN_CENTER | RT_VALIGN_CENTER, back=PILL_COLORS.get(color, color))
-
-
-class Bar(object):
-	"""A flat progress bar built from two labels (works with every image)."""
-
-	def __init__(self, screen, name):
-		self.screen = screen
-		self.name = name
-		screen[name + "_track"] = Label("")
-		screen[name + "_fill"] = Label("")
-		self.value = 0.0
-
-	def set(self, fraction):
-		self.value = max(0.0, min(1.0, fraction))
-		track = self.screen[self.name + "_track"].instance
-		fill = self.screen[self.name + "_fill"].instance
-		if track is None or fill is None:
-			return
-		size = track.size()
-		w = int(size.width() * self.value)
-		if w <= 0:
-			fill.hide()
-		else:
-			fill.move(track.position())  # may have been moved by setSegment()
-			fill.resize(eSize(w, size.height()))
-			fill.show()
-
-	def setSegment(self, start, length):
-		"""Indeterminate mode: show a moving segment."""
-		track = self.screen[self.name + "_track"].instance
-		fill = self.screen[self.name + "_fill"].instance
-		if track is None or fill is None:
-			return
-		size = track.size()
-		pos = track.position()
-		x = int(size.width() * start)
-		w = max(1, min(int(size.width() * length), size.width() - x))
-		fill.move(ePoint(pos.x() + x, pos.y()))
-		fill.resize(eSize(w, size.height()))
-		fill.show()
-
-
-def barSkin(name, x, y, w, h, color):
-	return ('<widget name="%s_track" position="%d,%d" size="%d,%d" backgroundColor="$track$" zPosition="1" />'
-		'<widget name="%s_fill" position="%d,%d" size="%d,%d" backgroundColor="$%s$" zPosition="2" />') % (
-		name, x, y, w, h, name, x, y, w, h, color)
-
-
-class StackBar(object):
-	"""Bar with two coloured parts side by side (e.g. RAM used + swap used)."""
-
-	def __init__(self, screen, name):
-		self.screen = screen
-		self.name = name
-		for part in ("track", "a", "b"):
-			screen["%s_%s" % (name, part)] = Label("")
-
-	def set(self, first, second):
-		track = self.screen[self.name + "_track"].instance
-		a = self.screen[self.name + "_a"].instance
-		b = self.screen[self.name + "_b"].instance
-		if track is None or a is None or b is None:
-			return
-		size = track.size()
-		pos = track.position()
-		first = max(0.0, min(1.0, first))
-		second = max(0.0, min(1.0 - first, second))
-		wa = int(size.width() * first)
-		wb = int(size.width() * second)
-		if wa > 0:
-			a.resize(eSize(wa, size.height()))
-			a.show()
-		else:
-			a.hide()
-		if wb > 0:
-			b.move(ePoint(pos.x() + wa, pos.y()))
-			b.resize(eSize(wb, size.height()))
-			b.show()
-		else:
-			b.hide()
-
-
-def stackBarSkin(name, x, y, w, h, color_a, color_b):
-	return ('<widget name="%s_track" position="%d,%d" size="%d,%d" backgroundColor="$track$" zPosition="1" />'
-		'<widget name="%s_a" position="%d,%d" size="%d,%d" backgroundColor="$%s$" zPosition="2" />'
-		'<widget name="%s_b" position="%d,%d" size="%d,%d" backgroundColor="$%s$" zPosition="2" />') % (
-		name, x, y, w, h, name, x, y, w, h, color_a, name, x, y, w, h, color_b)
+from .pmstyle import C_BG, C_CARD, C_SEL, C_LINE, C_TEXT, C_MUTED, C_HELP, C_ACCENT, C_PURPLE, C_GREEN, C_RED, \
+	C_YELLOW, C_BLUE, C_ORANGE, C_TRACK, C_RED_TEXT, S, scaleSkin, frameSkin, titleSkin, scrollbarSkin, listSkin, \
+	lineSkin, hintSkin, footerSkin, KeyLabel, ModernList, textCell as _text, pill as _pill, setTimer, Bar, barSkin, \
+	StackBar, stackBarSkin, SelectScreen as SwapSelectScreen, openMessage, openConfirm
 
 
 def kindName(kind):
 	return {"hdd": _("Hard disk"), "usb": _("USB storage"), "sd": _("SD card"), "flash": _("Internal flash")}.get(kind, kind)
-
-
-# ---------------------------------------------------------------- selection screen
-
-class SwapSelectScreen(Screen):
-	"""Generic modern selection / confirmation screen.
-
-	items: list of tuples (key, title, detail, badge, badgeColor)
-	Returns the key of the selected item or None.
-	"""
-	skin = scaleSkin("""
-	<screen name="SimpleSwapSelect" position="center,center" size="1100,760" flags="wfNoBorder" backgroundColor="$bg$">
-		<eLabel position="0,0" size="1100,760" backgroundColor="$bg$" zPosition="-1" />
-		<eLabel position="0,0" size="1100,6" backgroundColor="$accent$" zPosition="1" />
-		<widget name="title" position="40,28" size="1020,56" font="Regular;40" foregroundColor="$text$" backgroundColor="$bg$" transparent="1" />
-		<widget name="message" position="40,100" size="1020,236" font="Regular;30" foregroundColor="$help$" backgroundColor="$bg$" transparent="1" valign="top" />
-		<widget name="list" position="40,346" size="1020,336" scrollbarMode="showOnDemand" backgroundColor="$bg$" backgroundColorSelected="$sel$" foregroundColor="$text$" foregroundColorSelected="$text$" transparent="0" />
-		<eLabel position="40,690" size="1020,2" backgroundColor="$line$" />
-		<widget name="hint" position="40,700" size="1020,50" font="Regular;24" foregroundColor="$muted$" backgroundColor="$bg$" transparent="1" valign="center" />
-	</screen>""")
-
-	def __init__(self, session, title, message, items, selected=None):
-		Screen.__init__(self, session)
-		self.skinName = "SimpleSwapSelect"
-		self.entries = items
-		self["title"] = Label(title)
-		self["message"] = Label(message)
-		self["hint"] = Label(_("OK  Select     EXIT  Back"))
-		self["list"] = ModernList(itemHeight=84)
-		self["actions"] = ActionMap(["OkCancelActions", "DirectionActions"], {
-			"ok": self.ok,
-			"cancel": self.cancel,
-			"up": self["list"].moveUp,
-			"down": self["list"].moveDown,
-			"left": self["list"].pageUpList,
-			"right": self["list"].pageDownList,
-		}, -1)
-		self.selected = selected
-		self.onLayoutFinish.append(self.build)
-
-	def build(self):
-		self.setTitle(self["title"].getText())
-		rows = []
-		start = 0
-		for i, item in enumerate(self.entries):
-			key, title, detail = item[0], item[1], item[2]
-			badge = item[3] if len(item) > 3 else None
-			badgeColor = item[4] if len(item) > 4 else C_ACCENT
-			row = [key]
-			if detail:
-				row.append(_text(24, 6, 720, 44, 0, title))
-				row.append(_text(24, 46, 710 if badge else 940, 34, 3, detail, color=C_MUTED))
-			else:
-				row.append(_text(24, 0, 720, 84, 0, title))
-			if badge:
-				row.append(_pill(750, 22, 240, badge, badgeColor))
-			rows.append(row)
-			if key == self.selected:
-				start = i
-		self["list"].setList(rows)
-		if rows:
-			self["list"].moveToIndex(start)
-
-	def ok(self):
-		cur = self["list"].getCurrent()
-		self.close(cur[0] if cur else None)
-
-	def cancel(self):
-		self.close(None)
-
-
-def openMessage(session, title, message, callback=None):
-	cb = (lambda r: callback()) if callback else (lambda r: None)
-	session.openWithCallback(cb, SwapSelectScreen, title, message, [("ok", _("OK"), "")])
-
-
-def openConfirm(session, callback, title, message, yesText, noText=None, default="yes"):
-	items = [("yes", yesText, ""), ("no", noText or _("Cancel"), "")]
-	session.openWithCallback(lambda r: callback(r == "yes"), SwapSelectScreen, title, message, items, default)
 
 
 # ---------------------------------------------------------------- task / progress screen
@@ -342,18 +51,12 @@ class SwapTaskScreen(Screen):
 	                       "cancel": bool, "fallback": str}
 	Closes with (success, message).
 	"""
-	skin = scaleSkin("""
-	<screen name="SimpleSwapTask" position="center,center" size="1100,520" flags="wfNoBorder" backgroundColor="$bg$">
-		<eLabel position="0,0" size="1100,520" backgroundColor="$bg$" zPosition="-1" />
-		<eLabel position="0,0" size="1100,6" backgroundColor="$accent$" zPosition="1" />
-		<widget name="title" position="40,28" size="1020,56" font="Regular;40" foregroundColor="$text$" backgroundColor="$bg$" transparent="1" />
+	skin = scaleSkin(frameSkin("SimpleSwapTask", 1100, 520) + titleSkin(1100, False) + """
 		<widget name="step" position="40,120" size="760,50" font="Regular;30" foregroundColor="$text$" backgroundColor="$bg$" transparent="1" valign="center" />
 		<widget name="percent" position="800,100" size="260,80" font="Regular;64" halign="right" foregroundColor="$accent$" backgroundColor="$bg$" transparent="1" valign="center" />
 		""" + barSkin("bar", 40, 200, 1020, 26, "accent") + """
 		<widget name="detail" position="40,250" size="1020,130" font="Regular;26" foregroundColor="$muted$" backgroundColor="$bg$" transparent="1" valign="top" />
-		<eLabel position="40,430" size="1020,2" backgroundColor="$line$" />
-		""" + footerSkin(450, 1020, ("red",)) + """
-	</screen>""")
+		""" + lineSkin(40, 430, 1020) + footerSkin(450, 1020, ("red",)) + "</screen>")
 
 	def __init__(self, session, title, steps, autoClose=False, doneText=""):
 		Screen.__init__(self, session)
@@ -579,16 +282,9 @@ def zramShortText(supported, reason):
 
 class SwapInfoScreen(Screen):
 	"""What does this receiver support? Box, kernel, zram, zswap, drives."""
-	skin = scaleSkin("""
-	<screen name="SimpleSwapInfo" position="center,center" size="1300,860" flags="wfNoBorder" backgroundColor="$bg$">
-		<eLabel position="0,0" size="1300,860" backgroundColor="$bg$" zPosition="-1" />
-		<eLabel position="0,0" size="1300,6" backgroundColor="$accent$" zPosition="1" />
-		<widget name="title" position="40,28" size="1220,56" font="Regular;40" foregroundColor="$text$" backgroundColor="$bg$" transparent="1" />
-		<widget name="list" position="40,104" size="1220,490" scrollbarMode="showOnDemand" backgroundColor="$bg$" backgroundColorSelected="$sel$" foregroundColor="$text$" foregroundColorSelected="$text$" />
+	skin = scaleSkin(frameSkin("SimpleSwapInfo", 1300, 860) + titleSkin(1300, False) + listSkin("list", 40, 104, 1220, 490) + """
 		<widget name="help" position="40,606" size="1220,180" font="Regular;30" foregroundColor="$help$" backgroundColor="$bg$" transparent="1" valign="top" />
-		<eLabel position="40,790" size="1220,2" backgroundColor="$line$" />
-		<widget name="hint" position="40,800" size="1220,50" font="Regular;24" foregroundColor="$muted$" backgroundColor="$bg$" transparent="1" valign="center" />
-	</screen>""")
+		""" + lineSkin(40, 790, 1220) + hintSkin(40, 800, 1220) + "</screen>")
 
 	def __init__(self, session):
 		Screen.__init__(self, session)
@@ -710,19 +406,174 @@ class SwapInfoScreen(Screen):
 		self.updateHelp()
 
 
+# ---------------------------------------------------------------- memory of enigma2
+
+def guardModeText(mode):
+	return {"off": _("Off"), "warn": _("Warn only"), "auto": _("Warn, restart in standby")}.get(mode, mode)
+
+
+def levelColor(used, limit):
+	"""Green well below the limit, yellow close to it, red above."""
+	if not limit or used < limit * 3 // 4:
+		return C_GREEN
+	return C_YELLOW if used < limit else C_RED
+
+
+def growthText(kbPerDay):
+	if kbPerDay is None:
+		return _("being measured (needs 6 hours)")
+	if kbPerDay < 1024:
+		return _("not growing")
+	return _("+%s per day") % swaputil.human_kb(kbPerDay)
+
+
+def confirmRestart(session):
+	from . import memguard
+
+	def answer(yes):
+		if yes:
+			memguard.restartGui(session, "manual")
+	used, total, limit = memguard.usage()
+	openConfirm(session, answer, _("Restart GUI?"),
+		_("enigma2 uses %s. A restart of the GUI gives this memory back; it takes about 20 seconds. Running recordings are not interrupted: you are asked first.") % swaputil.human_kb(used),
+		_("Restart now"), _("Cancel"))
+
+
+class MemoryScreen(Screen):
+	"""How much memory enigma2 uses, how fast it grows and while doing what."""
+	skin = scaleSkin(frameSkin("SimpleSwapMemory", 1300, 860) + titleSkin(1300, False) + listSkin("list", 40, 104, 1220, 420) + """
+		<widget name="help" position="40,536" size="1220,246" font="Regular;30" foregroundColor="$help$" backgroundColor="$bg$" transparent="1" valign="top" />
+		""" + lineSkin(40, 790, 1220) + footerSkin(800, 1220, ("red",)) + hintSkin(420, 800, 840) + "</screen>")
+
+	def __init__(self, session):
+		Screen.__init__(self, session)
+		self.skinName = "SimpleSwapMemory"
+		self["title"] = Label(_("Memory of enigma2"))
+		self["help"] = Label("")
+		self["hint"] = Label(_("UP/DOWN  Details     EXIT  Back"))
+		KeyLabel(self, "red", _("Restart GUI"))
+		self["list"] = ModernList(itemHeight=70)
+		self.rows = []
+		self["actions"] = ActionMap(["OkCancelActions", "DirectionActions", "ColorActions"], {
+			"ok": self.close,
+			"cancel": self.close,
+			"red": self.restart,
+			"up": self.up,
+			"down": self.down,
+			"left": self.pageUp,
+			"right": self.pageDown,
+		}, -1)
+		self.onLayoutFinish.append(self.build)
+
+	def collect(self):
+		from . import memguard
+		cfg = config.plugins.simpleswapmanager
+		now = time.time()
+		used, total, limit = memguard.usage()
+		samples, events = swaputil.read_memlog()
+		growth = swaputil.growth_per_day(samples, os.getpid(), now)
+		rows = []
+
+		def add(label, value, color=C_TEXT, help=""):
+			rows.append((label, value, color, help))
+
+		add(_("enigma2 now"), _("%(used)s  ·  %(pct)d %% of RAM + swap") % {
+			"used": swaputil.human_kb(used), "pct": used * 100 // total if total else 0}, levelColor(used, limit),
+			_("Memory that enigma2 itself uses, in RAM and swapped out. It includes all plugins, the skin, the EPG and the players. Emptying caches does not make it smaller; only a restart of the GUI does."))
+		add(_("Growth"), growthText(growth), C_RED if growth and growth >= 50 * 1024 else C_TEXT,
+			_("Measured over the last two days since the GUI was started. A few MB per day are normal (EPG, pictures). If enigma2 grows by 50 MB or more every day, a part of it does not give memory back (a memory leak)."))
+		value = u"%s %%  =  %s" % (cfg.memguard_limit.value, swaputil.human_kb(limit))
+		days = swaputil.days_until(used, limit, growth)
+		if days is not None:
+			value += u"  ·  " + _("reached in about %d days") % max(1, int(round(days)))
+		add(_("Limit"), value, help=_("When enigma2 uses more than this share of RAM + swap, the memory watch becomes active. Can be changed in the settings."))
+		add(_("Memory watch"), guardModeText(cfg.memguard.value), C_ACCENT,
+			_("Warn only: a message suggests restarting the GUI.\nWarn, restart in standby: in addition, the GUI is restarted automatically after ten minutes in standby, never during a recording or shortly before a timer. Afterwards the receiver goes back to standby."))
+		ram = swaputil.read_meminfo().get("MemTotal", 0)
+		tmpUsed = swaputil.tmpfs_used_kb()
+		pct = tmpUsed * 100 // ram if ram else 0
+		top = swaputil.largest_files()
+		tmp = os.path.realpath("/tmp") + "/"
+
+		def short(path):  # /var/volatile/tmp/x -> /tmp/x
+			return "/tmp/" + path[len(tmp):] if tmp != "/tmp/" and path.startswith(tmp) else path
+		biggest = u", ".join(u"%s (%s)" % (short(path), swaputil.human_kb(kb)) for path, kb in top) if top else _("no files")
+		add(_("Files in RAM (tmpfs)"), _("%(used)s  ·  %(pct)d %% of RAM") % {"used": swaputil.human_kb(tmpUsed), "pct": pct},
+			C_RED if pct >= swaputil.TMPFS_ALERT_PCT else (C_ORANGE if pct >= swaputil.TMPFS_WARN_PCT else C_TEXT),
+			_("Files in /tmp and other file systems in RAM (tmpfs) use memory like programs do. A restart of the GUI does not free it, only deleting the files or restarting the receiver. Plugins may still need them, so nothing is deleted automatically.")
+			+ "\n" + _("Largest: %s") % biggest)
+		if not cfg.memlog.value:
+			add(_("Memory log"), _("off"), C_ORANGE, _("Without the log, growth and history cannot be shown. It can be switched on in the settings."))
+			return rows
+
+		byState = swaputil.growth_by_state(samples)
+		helpState = _("How much enigma2 grew while the receiver was doing this (last 7 days). If it grows mainly during one activity, the cause is there - for IPTV, for example, the player for streams.")
+		stateLabels = (
+			("i", _("While watching IPTV")),
+			("t", _("While watching TV")),
+			("m", _("During media playback")),
+			("s", _("In standby")),
+			("-", _("Other")),
+		)
+		for state, label in stateLabels:
+			kb, secs = byState.get(state, (0, 0))
+			if secs < 3600:
+				continue
+			hours = int(round(secs / 3600.0))
+			text = _("%(kb)s in %(hours)d h") % {"kb": (u"+" if kb >= 0 else u"\u2013") + swaputil.human_kb(abs(kb)), "hours": hours}
+			add(label, text, C_RED if kb >= 100 * 1024 else C_TEXT, helpState)
+
+		if events:
+			last = events[-1]
+			how = _("automatically") if last["kind"] == "auto" else _("from the plugin")
+			add(_("Last GUI restart"), u"%s  ·  %s" % (time.strftime("%Y-%m-%d %H:%M", time.localtime(last["time"])), how),
+				help=_("Last restart of the GUI by the memory watch or from the plugin. enigma2 used %s before.") % swaputil.human_kb(last["kb"]))
+		for day, lo, hi in swaputil.daily_ranges(samples):
+			add(day, u"%s \u2013 %s" % (swaputil.human_kb(lo), swaputil.human_kb(hi)), C_MUTED,
+				_("Lowest and highest value of enigma2 on that day. After a restart of the GUI it starts low again."))
+		if not samples:
+			add(_("History"), _("first value in 30 minutes"), C_MUTED, _("The memory watch writes one value every 30 minutes and keeps one week."))
+		return rows
+
+	def build(self):
+		self.setTitle(self["title"].getText())
+		self.rows = self.collect()
+		self["list"].setList([[i,
+			_text(24, 0, 520, 70, 1, label, color=C_MUTED),
+			_text(550, 0, 630, 70, 1, value, color=color, flags=RT_HALIGN_RIGHT | RT_VALIGN_CENTER),
+		] for i, (label, value, color, help) in enumerate(self.rows)])
+		self.updateHelp()
+
+	def updateHelp(self):
+		i = self["list"].index()
+		self["help"].setText(self.rows[i][3] if 0 <= i < len(self.rows) else "")
+
+	def up(self):
+		self["list"].moveUp()
+		self.updateHelp()
+
+	def down(self):
+		self["list"].moveDown()
+		self.updateHelp()
+
+	def pageUp(self):
+		self["list"].pageUpList()
+		self.updateHelp()
+
+	def pageDown(self):
+		self["list"].pageDownList()
+		self.updateHelp()
+
+	def restart(self):
+		confirmRestart(self.session)
+
+
 # ---------------------------------------------------------------- settings screen
 
 class SwapSettingsScreen(Screen):
-	skin = scaleSkin("""
-	<screen name="SimpleSwapSettings" position="center,center" size="1300,760" flags="wfNoBorder" backgroundColor="$bg$">
-		<eLabel position="0,0" size="1300,760" backgroundColor="$bg$" zPosition="-1" />
-		<eLabel position="0,0" size="1300,6" backgroundColor="$accent$" zPosition="1" />
-		<widget name="title" position="40,28" size="1220,56" font="Regular;40" foregroundColor="$text$" backgroundColor="$bg$" transparent="1" />
-		<widget name="list" position="40,110" size="1220,340" scrollbarMode="showOnDemand" backgroundColor="$bg$" backgroundColorSelected="$sel$" foregroundColor="$text$" foregroundColorSelected="$text$" />
+	skin = scaleSkin(frameSkin("SimpleSwapSettings", 1300, 760) + titleSkin(1300, False) + listSkin("list", 40, 110, 1220, 340) + """
 		<widget name="help" position="40,464" size="1220,210" font="Regular;30" foregroundColor="$help$" backgroundColor="$bg$" transparent="1" valign="top" />
-		<eLabel position="40,680" size="1220,2" backgroundColor="$line$" />
-		""" + footerSkin(696, 1220, ("red", "green")) + """
-	</screen>""")
+		""" + lineSkin(40, 680, 1220) + footerSkin(696, 1220, ("red", "green")) + "</screen>")
 
 	def __init__(self, session, version=""):
 		Screen.__init__(self, session)
@@ -793,7 +644,38 @@ class SwapSettingsScreen(Screen):
 					"value": cfg.zram_autostart.value,
 					"config": cfg.zram_autostart,
 				})
+		total = swaputil.memory_total_kb()
 		self.options += [
+			{
+				"title": _("Memory watch"),
+				"help": _("Watches the memory of enigma2 itself. If it keeps growing, RAM and swap fill up over days until the kernel ends programs; only a restart of the GUI gives the memory back.")
+					+ "\n" + _("Warn, restart in standby: restarts the GUI after ten minutes in standby, never during a recording or shortly before a timer."),
+				"choices": [(k, guardModeText(k)) for k in ("off", "warn", "auto")],
+				"value": cfg.memguard.value,
+				"config": cfg.memguard,
+			},
+			{
+				"title": _("Limit for enigma2"),
+				"help": _("The memory watch becomes active when enigma2 uses more than this share of RAM + swap (%s). Without a swap file, the limit is reached sooner.") % swaputil.human_kb(total),
+				"choices": [(str(p), u"%d %%  (%s)" % (p, swaputil.human_kb(total * p // 100))) for p in swaputil.GUARD_LIMITS],
+				"value": cfg.memguard_limit.value,
+				"config": cfg.memguard_limit,
+			},
+			{
+				"title": _("Memory log"),
+				"help": _("Writes the memory of enigma2 every 30 minutes into a small file (%s, one week). It shows how fast enigma2 grows and during which activity - this helps to find the cause.") % swaputil.MEMLOG_FILE,
+				"choices": [(True, _("On")), (False, _("Off"))],
+				"value": cfg.memlog.value,
+				"config": cfg.memlog,
+			},
+			{
+				"title": _("Memory of enigma2"),
+				"help": _("Shows how much memory enigma2 uses, how fast it grows and while doing what. A restart of the GUI is possible there. Press OK to open."),
+				"choices": [("open", _("Open"))],
+				"value": "open",
+				"config": None,
+				"action": self.openMemory,
+			},
 			{
 				"title": _("Check for updates"),
 				"help": _("When the plugin is opened, it asks GitHub at most once a day whether a new version exists, and shows a hint at the top. Only your IP address is transmitted; nothing is installed automatically. Downloads: %s") % swaputil.RELEASES_URL.replace("https://", ""),
@@ -874,6 +756,9 @@ class SwapSettingsScreen(Screen):
 
 	def openInfo(self):
 		self.session.open(SwapInfoScreen)
+
+	def openMemory(self):
+		self.session.open(MemoryScreen)
 
 	def setClosed(self):
 		self.closed = True
@@ -974,7 +859,8 @@ class SwapSettingsScreen(Screen):
 				steps.append({"label": _("Deleting swap file..."), "cmd": "rm -f %s" % q})
 			# a clean removal: back to the defaults, enigma2 then drops the entries from its settings
 			for item in (cfg.bootfile, cfg.swappiness, cfg.zram_size, cfg.zram_autostart, cfg.zram_algo, cfg.menu,
-					cfg.update_check, cfg.update_asked, cfg.update_last, cfg.update_latest):
+					cfg.update_check, cfg.update_asked, cfg.update_last, cfg.update_latest,
+					cfg.memguard, cfg.memguard_limit, cfg.memlog, cfg.memguard_last):
 				item.value = item.default
 				item.save()
 			configfile.save()
@@ -1027,15 +913,12 @@ class SwapSettingsScreen(Screen):
 # ---------------------------------------------------------------- main screen
 
 class SwapManagerScreen(Screen):
-	skin = scaleSkin("""
-	<screen name="SimpleSwapManager" position="center,center" size="1300,960" flags="wfNoBorder" backgroundColor="$bg$">
-		<eLabel position="0,0" size="1300,960" backgroundColor="$bg$" zPosition="-1" />
-		<eLabel position="0,0" size="1300,6" backgroundColor="$accent$" zPosition="1" />
-		<widget name="title" position="40,26" size="900,60" font="Regular;44" foregroundColor="$text$" backgroundColor="$bg$" transparent="1" />
+	skin = scaleSkin(frameSkin("SimpleSwapManager", 1300, 960) + """
+		<widget name="title" position="40,26" size="900,60" font="Regular;44" foregroundColor="$text$" backgroundColor="$bg$" transparent="1" noWrap="1" />
 		<widget name="version" position="940,40" size="320,40" font="Regular;24" halign="right" foregroundColor="$muted$" backgroundColor="$bg$" transparent="1" />
 		<widget name="update" position="440,40" size="720,40" font="Regular;24" halign="right" foregroundColor="$accent$" backgroundColor="$bg$" transparent="1" />
 
-		<eLabel position="40,110" size="1220,330" backgroundColor="$card$" zPosition="0" />
+		<eLabel position="40,110" size="1220,390" backgroundColor="$card$" zPosition="0" />
 		<widget name="ram_label" position="70,130" size="155,50" font="Regular;30" foregroundColor="$text$" backgroundColor="$card$" transparent="1" valign="center" zPosition="1" />
 		""" + barSkin("ram", 240, 145, 620, 20, "accent") + """
 		<widget name="ram_value" position="880,130" size="350,50" font="Regular;26" halign="right" foregroundColor="$text$" backgroundColor="$card$" transparent="1" valign="center" zPosition="1" />
@@ -1045,21 +928,22 @@ class SwapManagerScreen(Screen):
 		<widget name="total_label" position="70,250" size="155,50" font="Regular;30" foregroundColor="$text$" backgroundColor="$card$" transparent="1" valign="center" zPosition="1" />
 		""" + stackBarSkin("total", 240, 265, 620, 20, "accent", "purple") + """
 		<widget name="total_value" position="880,250" size="350,50" font="Regular;26" halign="right" foregroundColor="$text$" backgroundColor="$card$" transparent="1" valign="center" zPosition="1" />
-		<widget name="cpu_label" position="70,310" size="155,50" font="Regular;30" foregroundColor="$text$" backgroundColor="$card$" transparent="1" valign="center" zPosition="1" />
-		""" + barSkin("cpu", 240, 325, 620, 20, "green") + """
-		<widget name="cpu_value" position="880,310" size="350,50" font="Regular;26" halign="right" foregroundColor="$text$" backgroundColor="$card$" transparent="1" valign="center" zPosition="1" />
-		<widget name="info" position="70,376" size="1160,44" font="Regular;24" foregroundColor="$muted$" backgroundColor="$card$" transparent="1" valign="center" zPosition="1" />
+		<widget name="e2_label" position="70,310" size="155,50" font="Regular;30" foregroundColor="$text$" backgroundColor="$card$" transparent="1" valign="center" zPosition="1" />
+		""" + barSkin("e2", 240, 325, 620, 20, "green") + """
+		<widget name="e2_mark" position="240,317" size="4,36" backgroundColor="$text$" zPosition="3" />
+		<widget name="e2_value" position="880,310" size="350,50" font="Regular;26" halign="right" foregroundColor="$text$" backgroundColor="$card$" transparent="1" valign="center" zPosition="1" />
+		<widget name="cpu_label" position="70,370" size="155,50" font="Regular;30" foregroundColor="$text$" backgroundColor="$card$" transparent="1" valign="center" zPosition="1" />
+		""" + barSkin("cpu", 240, 385, 620, 20, "green") + """
+		<widget name="cpu_value" position="880,370" size="350,50" font="Regular;26" halign="right" foregroundColor="$text$" backgroundColor="$card$" transparent="1" valign="center" zPosition="1" />
+		<widget name="info" position="70,436" size="1160,44" font="Regular;24" foregroundColor="$muted$" backgroundColor="$card$" transparent="1" valign="center" zPosition="1" />
 
-		<widget name="section" position="40,465" size="320,44" font="Regular;28" foregroundColor="$accent$" backgroundColor="$bg$" transparent="1" valign="center" />
-		<widget name="swapio" position="360,465" size="900,44" font="Regular;24" halign="right" foregroundColor="$muted$" backgroundColor="$bg$" transparent="1" valign="center" />
-		<widget name="status" position="360,465" size="900,44" font="Regular;24" halign="right" foregroundColor="$green$" backgroundColor="$bg$" transparent="1" valign="center" zPosition="1" />
-		<widget name="list" position="40,520" size="1220,320" scrollbarMode="showOnDemand" backgroundColor="$bg$" backgroundColorSelected="$sel$" foregroundColor="$text$" foregroundColorSelected="$text$" />
-		<widget name="empty" position="40,540" size="1220,280" font="Regular;30" halign="center" valign="center" foregroundColor="$muted$" backgroundColor="$bg$" transparent="1" zPosition="3" />
+		<widget name="section" position="40,525" size="320,44" font="Regular;28" foregroundColor="$accent$" backgroundColor="$bg$" transparent="1" valign="center" />
+		<widget name="swapio" position="360,525" size="900,44" font="Regular;24" halign="right" foregroundColor="$muted$" backgroundColor="$bg$" transparent="1" valign="center" />
+		<widget name="status" position="360,525" size="900,44" font="Regular;24" halign="right" foregroundColor="$green$" backgroundColor="$bg$" transparent="1" valign="center" zPosition="1" />
+		""" + listSkin("list", 40, 580, 1220, 260) + """
+		<widget name="empty" position="40,590" size="1220,240" font="Regular;30" halign="center" valign="center" foregroundColor="$muted$" backgroundColor="$bg$" transparent="1" zPosition="3" />
 
-		<eLabel position="40,858" size="1220,2" backgroundColor="$line$" />
-		""" + footerSkin(870, 1220) + """
-		<widget name="hint" position="40,920" size="1220,34" font="Regular;22" foregroundColor="$muted$" backgroundColor="$bg$" transparent="1" valign="center" />
-	</screen>""")
+		""" + lineSkin(40, 858, 1220) + footerSkin(870, 1220) + hintSkin(40, 920, 1220, 34, 22) + "</screen>")
 
 	def __init__(self, session, version="1.0"):
 		Screen.__init__(self, session)
@@ -1078,6 +962,12 @@ class SwapManagerScreen(Screen):
 		self["swap_value"] = Label("")
 		self["total_label"] = Label(_("Total"))
 		self["total_value"] = Label("")
+		self["e2_label"] = Label(_("Enigma2"))
+		self["e2_value"] = Label("")
+		self["e2_mark"] = Label("")
+		self.e2Bar = Bar(self, "e2")
+		self.e2Color = None
+		self.e2Growth = None
 		self["cpu_label"] = Label(_("CPU"))
 		self["cpu_value"] = Label(u"\u2013")
 		self["info"] = Label("")
@@ -1265,6 +1155,7 @@ class SwapManagerScreen(Screen):
 		extra = (bootfile,) if bootfile else ()
 		if scan or self.swapFiles is None:
 			self.swapFiles = swaputil.find_swap_files(extra)
+			self.e2Growth = swaputil.growth_per_day(swaputil.read_memlog()[0], os.getpid(), time.time())
 		self.swaps = swaputil.list_swaps(extra, zsize, files=self.swapFiles)
 		stotal = sum(s["size_kb"] for s in self.swaps if s["active"])
 		sused = sum(s["used_kb"] for s in self.swaps if s["active"])
@@ -1278,6 +1169,7 @@ class SwapManagerScreen(Screen):
 		vtotal = total + stotal
 		self.totalBar.set(float(used) / vtotal if vtotal else 0, float(sused) / vtotal if vtotal else 0)
 		self["total_value"].setText(_("%s of %s used") % (swaputil.human_kb(used + sused), swaputil.human_kb(vtotal)))
+		self.updateEnigma2(vtotal)
 
 		sw = swaputil.get_swappiness()
 		parts = [_("Swappiness: %d") % sw]
@@ -1291,6 +1183,41 @@ class SwapManagerScreen(Screen):
 		self["info"].setText(u"   ·   ".join(parts))
 		self.buildList()
 
+	def updateEnigma2(self, vtotal):
+		"""enigma2 itself (RAM + swapped out) on the scale of the total bar, with a mark at the limit."""
+		rss, swap = swaputil.process_memory()
+		e2 = rss + swap
+		limit = vtotal * int(self.cfg.memguard_limit.value) // 100
+		self.e2Bar.set(float(e2) / vtotal if vtotal else 0)
+		self.setFillColor("e2", levelColor(e2, limit), "e2Color")
+		if self.e2Growth is not None and self.e2Growth >= 1024:
+			text = u"%s  ·  %s" % (swaputil.human_kb(e2), _("+%s per day") % swaputil.human_kb(self.e2Growth))
+		else:
+			text = u"%s  ·  %s" % (swaputil.human_kb(e2), _("limit %s") % swaputil.human_kb(limit))
+		self["e2_value"].setText(text)
+		track = self["e2_track"].instance
+		mark = self["e2_mark"].instance
+		if track and mark and vtotal:
+			from enigma import ePoint
+			pos = track.position()
+			x = pos.x() + int(track.size().width() * limit / float(vtotal)) - mark.size().width() // 2
+			mark.move(ePoint(x, mark.position().y()))
+			if self.cfg.memguard.value == "off":
+				mark.hide()
+			else:
+				mark.show()
+
+	def setFillColor(self, name, color, attr):
+		fill = self[name + "_fill"].instance
+		if fill and color != getattr(self, attr):
+			from enigma import gRGB
+			try:
+				fill.setBackgroundColor(gRGB(color))
+				fill.invalidate()
+			except Exception as e:
+				print("[SimpleSwapManager] bar color: %s" % e)
+			setattr(self, attr, color)
+
 	def updateCpu(self):
 		"""CPU load, clock, temperature and swap activity since the last sample."""
 		cur = swaputil.read_cpu_times()
@@ -1301,16 +1228,7 @@ class SwapManagerScreen(Screen):
 		self.cpuPrev = cur
 		if usage is not None:
 			self.cpuBar.set(usage)
-			color = C_GREEN if usage < 0.7 else (C_YELLOW if usage < 0.9 else C_RED)
-			fill = self["cpu_fill"].instance
-			if fill and color != self.cpuColor:
-				from enigma import gRGB
-				try:
-					fill.setBackgroundColor(gRGB(color))
-					fill.invalidate()
-				except Exception as e:
-					print("[SimpleSwapManager] cpu bar color: %s" % e)
-				self.cpuColor = color
+			self.setFillColor("cpu", C_GREEN if usage < 0.7 else (C_YELLOW if usage < 0.9 else C_RED), "cpuColor")
 			parts = [u"%d %%" % int(round(usage * 100))]
 			freq = swaputil.cpu_freq_mhz() or self.cpuFreq
 			if freq >= 1000:
@@ -1457,6 +1375,7 @@ class SwapManagerScreen(Screen):
 			items.append(("resize", _("Change size"), _("Create the swap file again with a different size")))
 			items.append(("delete", _("Delete"), _("Remove the swap file and free the disk space")))
 		items.append(("create", _("Create new swap file"), ""))
+		items.append(("memory", _("Memory of enigma2"), _("Growth, history, restart the GUI")))
 		items.append(("info", _("System information"), _("What this receiver supports")))
 		title = _("Compressed RAM (zram)") if s["type"] == "zram" else s["path"]
 		self.session.openWithCallback(self.optionChosen, SwapSelectScreen, title,
@@ -1495,6 +1414,8 @@ class SwapManagerScreen(Screen):
 			self.resizeSwap()
 		elif key == "info":
 			self.openInfo()
+		elif key == "memory":
+			self.session.open(MemoryScreen)
 
 	def toggleBoot(self):
 		s = self.current()

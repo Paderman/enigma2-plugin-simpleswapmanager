@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimpleSwapManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-04 01:43+0100\n"
+"POT-Creation-Date: 2026-12-19 05:01+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0000\n"
 "Last-Translator: Claude (AI translation, corrections welcome)\n"
 "Language-Team: lv\n"
@@ -22,11 +22,62 @@ msgstr "Spraudņi un krātuvju izvēlne"
 msgid "Plugin browser only"
 msgstr "Tikai spraudņu pārlūks"
 
+msgid "Off"
+msgstr "Izslēgts"
+
+msgid "Warn only"
+msgstr "Tikai brīdināt"
+
+msgid "Warn, restart in standby"
+msgstr "Brīdināt, restartēt gaidstāvē"
+
 msgid "Simple Swap Manager"
 msgstr "Simple Swap Manager"
 
 msgid "Create and manage swap files"
 msgstr "Mijmaiņas failu izveide un pārvaldība"
+
+msgid "OK  Select     EXIT  Back"
+msgstr "OK  Izvēlēties     EXIT  Atpakaļ"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Cancel"
+msgstr "Atcelt"
+
+msgid "OK  Refresh     ▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "‹ ›  Change     OK  Change / open     EXIT  Back"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Save"
+msgstr "Saglabāt"
+
+msgid "Settings"
+msgstr "Iestatījumi"
+
+msgid "On"
+msgstr "Ieslēgts"
+
+msgid "Discard changes"
+msgstr ""
+
+msgid "Back to the settings"
+msgstr ""
+
+msgid "Save changes?"
+msgstr ""
+
+msgid "Some settings were changed."
+msgstr ""
 
 msgid "Hard disk"
 msgstr "Cietais disks"
@@ -39,15 +90,6 @@ msgstr "SD karte"
 
 msgid "Internal flash"
 msgstr "Iekšējā zibatmiņa"
-
-msgid "OK  Select     EXIT  Back"
-msgstr "OK  Izvēlēties     EXIT  Atpakaļ"
-
-msgid "OK"
-msgstr "OK"
-
-msgid "Cancel"
-msgstr "Atcelt"
 
 msgid ""
 "The zram device could not be created. This kernel probably does not support "
@@ -102,8 +144,7 @@ msgstr ""
 msgid ""
 "The kernel supports zram as a module, but the module is not installed "
 "(kernel %s)."
-msgstr ""
-"Kodols atbalsta zram kā moduli, bet modulis nav instalēts (kodols %s)."
+msgstr "Kodols atbalsta zram kā moduli, bet modulis nav instalēts (kodols %s)."
 
 #, python-format
 msgid "No zram support was found in the kernel (%s)."
@@ -257,14 +298,190 @@ msgstr "Lapas izmērs"
 msgid "%d bytes"
 msgstr "%d baiti"
 
+msgid "being measured (needs 6 hours)"
+msgstr "tiek mērīts (vajag 6 stundas)"
+
+msgid "not growing"
+msgstr "neaug"
+
+#, python-format
+msgid "+%s per day"
+msgstr "+%s dienā"
+
+msgid "Restart GUI?"
+msgstr "Restartēt saskarni?"
+
+#, python-format
+msgid ""
+"enigma2 uses %s. A restart of the GUI gives this memory back; it takes about "
+"20 seconds. Running recordings are not interrupted: you are asked first."
+msgstr ""
+"enigma2 izmanto %s. Saskarnes restartēšana atbrīvo šo atmiņu un ilgst "
+"apmēram 20 sekundes. Notiekošie ieraksti netiek pārtraukti: vispirms tiek "
+"uzdots jautājums."
+
+msgid "Restart now"
+msgstr "Restartēt tagad"
+
+msgid "Memory of enigma2"
+msgstr "enigma2 atmiņa"
+
+msgid "Restart GUI"
+msgstr "Restartēt saskarni"
+
+msgid "enigma2 now"
+msgstr "enigma2 tagad"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM + swap"
+msgstr "%(used)s  ·  %(pct)d %% no RAM + mijmaiņas"
+
+msgid ""
+"Memory that enigma2 itself uses, in RAM and swapped out. It includes all "
+"plugins, the skin, the EPG and the players. Emptying caches does not make it "
+"smaller; only a restart of the GUI does."
+msgstr ""
+"Atmiņa, ko izmanto pats enigma2, RAM un pārvietota uz mijmaiņu. Tajā "
+"ietilpst visi spraudņi, apvalks, EPG un atskaņotāji. Kešatmiņu iztukšošana "
+"to nesamazina; to dara tikai saskarnes restartēšana."
+
+msgid "Growth"
+msgstr "Pieaugums"
+
+msgid ""
+"Measured over the last two days since the GUI was started. A few MB per day "
+"are normal (EPG, pictures). If enigma2 grows by 50 MB or more every day, a "
+"part of it does not give memory back (a memory leak)."
+msgstr ""
+"Mērīts pēdējās divās dienās kopš saskarnes palaišanas. Daži MB dienā ir "
+"normāli (EPG, attēli). Ja enigma2 katru dienu pieaug par 50 MB vai vairāk, "
+"kāda tā daļa neatdod atmiņu (atmiņas noplūde)."
+
+#, python-format
+msgid "reached in about %d days"
+msgstr "tiks sasniegta pēc aptuveni %d dienām"
+
+msgid "Limit"
+msgstr "Robeža"
+
+msgid ""
+"When enigma2 uses more than this share of RAM + swap, the memory watch "
+"becomes active. Can be changed in the settings."
+msgstr ""
+"Kad enigma2 izmanto vairāk par šo RAM + mijmaiņas daļu, atmiņas sargs sāk "
+"darboties. Var mainīt iestatījumos."
+
+msgid "Memory watch"
+msgstr "Atmiņas sargs"
+
+msgid ""
+"Warn only: a message suggests restarting the GUI.\n"
+"Warn, restart in standby: in addition, the GUI is restarted automatically "
+"after ten minutes in standby, never during a recording or shortly before a "
+"timer. Afterwards the receiver goes back to standby."
+msgstr ""
+"Tikai brīdināt: ziņojums iesaka restartēt saskarni.\n"
+"Brīdināt, restartēt gaidstāvē: turklāt saskarne tiek automātiski restartēta "
+"pēc desmit minūtēm gaidstāvē, nekad ieraksta laikā vai īsi pirms taimera. "
+"Pēc tam uztvērējs atgriežas gaidstāvē."
+
+msgid "no files"
+msgstr "nav failu"
+
+msgid "Files in RAM (tmpfs)"
+msgstr "Faili RAM (tmpfs)"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM"
+msgstr "%(used)s  ·  %(pct)d %% no RAM"
+
+msgid ""
+"Files in /tmp and other file systems in RAM (tmpfs) use memory like programs "
+"do. A restart of the GUI does not free it, only deleting the files or "
+"restarting the receiver. Plugins may still need them, so nothing is deleted "
+"automatically."
+msgstr "Faili mapē /tmp un citās RAM failu sistēmās (tmpfs) aizņem atmiņu tāpat kā programmas. Saskarnes restartēšana to neatbrīvo, to dara tikai failu dzēšana vai uztvērēja restartēšana. Spraudņiem tie vēl var būt vajadzīgi, tāpēc nekas netiek dzēsts automātiski."
+
+#, python-format
+msgid "Largest: %s"
+msgstr "Lielākie: %s"
+
+msgid "Memory log"
+msgstr "Atmiņas žurnāls"
+
+msgid "off"
+msgstr "izslēgts"
+
+msgid ""
+"Without the log, growth and history cannot be shown. It can be switched on "
+"in the settings."
+msgstr ""
+"Bez žurnāla pieaugumu un vēsturi nevar parādīt. To var ieslēgt iestatījumos."
+
+msgid ""
+"How much enigma2 grew while the receiver was doing this (last 7 days). If it "
+"grows mainly during one activity, the cause is there - for IPTV, for "
+"example, the player for streams."
+msgstr ""
+"Cik daudz enigma2 pieauga, kamēr uztvērējs darīja šo (pēdējās 7 dienas). Ja "
+"tas aug galvenokārt vienas darbības laikā, cēlonis ir tur – IPTV gadījumā, "
+"piemēram, straumju atskaņotājs."
+
+msgid "While watching IPTV"
+msgstr "Skatoties IPTV"
+
+msgid "While watching TV"
+msgstr "Skatoties TV"
+
+msgid "During media playback"
+msgstr "Atskaņojot multividi"
+
+msgid "In standby"
+msgstr "Gaidstāvē"
+
+msgid "Other"
+msgstr "Cits"
+
+#, python-format
+msgid "%(kb)s in %(hours)d h"
+msgstr "%(kb)s %(hours)d h laikā"
+
+msgid "automatically"
+msgstr "automātiski"
+
+msgid "from the plugin"
+msgstr "no spraudņa"
+
+msgid "Last GUI restart"
+msgstr "Pēdējā saskarnes restartēšana"
+
+#, python-format
+msgid ""
+"Last restart of the GUI by the memory watch or from the plugin. enigma2 used "
+"%s before."
+msgstr ""
+"Pēdējā saskarnes restartēšana, ko veica atmiņas sargs vai spraudnis. Pirms "
+"tam enigma2 izmantoja %s."
+
+msgid ""
+"Lowest and highest value of enigma2 on that day. After a restart of the GUI "
+"it starts low again."
+msgstr ""
+"Zemākā un augstākā enigma2 vērtība tajā dienā. Pēc saskarnes restartēšanas "
+"tā atkal sākas zemu."
+
+msgid "History"
+msgstr "Vēsture"
+
+msgid "first value in 30 minutes"
+msgstr "pirmā vērtība pēc 30 minūtēm"
+
+msgid "The memory watch writes one value every 30 minutes and keeps one week."
+msgstr ""
+"Atmiņas sargs ik pēc 30 minūtēm ieraksta vērtību un glabā vienu nedēļu."
+
 msgid "Simple Swap Manager settings"
 msgstr "Simple Swap Manager iestatījumi"
-
-msgid "Save"
-msgstr "Saglabāt"
-
-msgid "Off"
-msgstr "Izslēgts"
 
 msgid "Swap file at startup"
 msgstr "Mijmaiņas fails startējot"
@@ -282,8 +499,7 @@ msgid ""
 "in RAM longer; 10-30 is a good choice for receivers. Current value: %d"
 msgstr ""
 "Cik labprāt kodols pārvieto atmiņu uz mijmaiņu (0-100). Zemākas vērtības "
-"ilgāk tur datus RAM; uztvērējiem laba izvēle ir 10-30. Pašreizējā vērtība: "
-"%d"
+"ilgāk tur datus RAM; uztvērējiem laba izvēle ir 10-30. Pašreizējā vērtība: %d"
 
 msgid ""
 "Lower values also mean fewer writes, which spares SD cards and USB sticks."
@@ -300,8 +516,8 @@ msgstr "zram saspiešana"
 
 msgid ""
 "Compression algorithm for the compressed RAM swap. lz4 is fastest, zstd "
-"compresses best but needs more CPU. A change takes effect the next time zram"
-" is set up."
+"compresses best but needs more CPU. A change takes effect the next time zram "
+"is set up."
 msgstr ""
 "Saspiešanas algoritms saspiestajai RAM mijmaiņai. lz4 ir ātrākais, zstd "
 "saspiež vislabāk, bet prasa vairāk CPU. Izmaiņas stājas spēkā nākamajā zram "
@@ -315,8 +531,83 @@ msgid "Set up the compressed RAM swap (%s) every time the receiver starts."
 msgstr ""
 "Iestatīt saspiesto RAM mijmaiņu (%s) katru reizi, kad uztvērējs startē."
 
-msgid "On"
-msgstr "Ieslēgts"
+msgid ""
+"Watches the memory of enigma2 itself. If it keeps growing, RAM and swap fill "
+"up over days until the kernel ends programs; only a restart of the GUI gives "
+"the memory back."
+msgstr ""
+"Uzrauga paša enigma2 atmiņu. Ja tā pastāvīgi aug, RAM un mijmaiņa dažu dienu "
+"laikā piepildās, līdz kodols sāk beigt programmas; atmiņu atdod tikai "
+"saskarnes restartēšana."
+
+msgid ""
+"Warn, restart in standby: restarts the GUI after ten minutes in standby, "
+"never during a recording or shortly before a timer."
+msgstr ""
+"Brīdināt, restartēt gaidstāvē: restartē saskarni pēc desmit minūtēm "
+"gaidstāvē, nekad ieraksta laikā vai īsi pirms taimera."
+
+msgid "Limit for enigma2"
+msgstr "enigma2 robeža"
+
+#, python-format
+msgid ""
+"The memory watch becomes active when enigma2 uses more than this share of "
+"RAM + swap (%s). Without a swap file, the limit is reached sooner."
+msgstr ""
+"Atmiņas sargs sāk darboties, kad enigma2 izmanto vairāk par šo RAM + "
+"mijmaiņas daļu (%s). Bez mijmaiņas faila robeža tiek sasniegta ātrāk."
+
+#, python-format
+msgid ""
+"Writes the memory of enigma2 every 30 minutes into a small file (%s, one "
+"week). It shows how fast enigma2 grows and during which activity - this "
+"helps to find the cause."
+msgstr ""
+"Ik pēc 30 minūtēm ieraksta enigma2 atmiņu nelielā failā (%s, viena nedēļa). "
+"No tā redzams, cik ātri enigma2 aug un kādas darbības laikā – tas palīdz "
+"atrast cēloni."
+
+msgid ""
+"Shows how much memory enigma2 uses, how fast it grows and while doing what. "
+"A restart of the GUI is possible there. Press OK to open."
+msgstr ""
+"Parāda, cik daudz atmiņas izmanto enigma2, cik ātri tā aug un kā laikā. Tur "
+"iespējama arī saskarnes restartēšana. Atvērt ar OK."
+
+msgid "Open"
+msgstr "Atvērt"
+
+msgid "Check for updates"
+msgstr "Meklēt atjauninājumus"
+
+#, python-format
+msgid ""
+"When the plugin is opened, it asks GitHub at most once a day whether a new "
+"version exists, and shows a hint at the top. Only your IP address is "
+"transmitted; nothing is installed automatically. Downloads: %s"
+msgstr ""
+"Atverot spraudni, tas ne biežāk kā reizi dienā jautā GitHub, vai ir jauna "
+"versija, un augšpusē parāda paziņojumu. Tiek pārsūtīta tikai IP adrese; "
+"nekas netiek instalēts automātiski. Lejupielādes: %s"
+
+msgid "Check for updates now"
+msgstr "Meklēt atjauninājumus tagad"
+
+msgid ""
+"Asks GitHub right away whether a new version is available, also when the "
+"automatic check is off. Only your IP address is transmitted; nothing is "
+"installed automatically."
+msgstr ""
+"Uzreiz jautā GitHub, vai ir pieejama jauna versija, arī tad, ja automātiskā "
+"meklēšana ir izslēgta. Tiek pārsūtīta tikai IP adrese; nekas netiek "
+"instalēts automātiski."
+
+msgid "Check now"
+msgstr "Meklēt tagad"
+
+msgid "Checking..."
+msgstr "Meklē..."
 
 msgid "Show plugin in"
 msgstr "Rādīt spraudni"
@@ -332,11 +623,8 @@ msgid ""
 "Shows what this receiver supports: kernel, zram, zswap and drives. Press OK "
 "to open."
 msgstr ""
-"Parāda, ko šis uztvērējs atbalsta: kodolu, zram, zswap un diskus. Nospiediet"
-" OK, lai atvērtu."
-
-msgid "Open"
-msgstr "Atvērt"
+"Parāda, ko šis uztvērējs atbalsta: kodolu, zram, zswap un diskus. Nospiediet "
+"OK, lai atvērtu."
 
 msgid "Uninstall plugin..."
 msgstr "Atinstalēt spraudni..."
@@ -350,6 +638,29 @@ msgstr ""
 
 msgid "Uninstall"
 msgstr "Atinstalēt"
+
+msgid ""
+"GitHub could not be reached. Please check the internet connection and try "
+"again later."
+msgstr ""
+"GitHub nav sasniedzams. Pārbaudiet interneta savienojumu un mēģiniet vēlāk "
+"vēlreiz."
+
+#, python-format
+msgid "Update available: v%s"
+msgstr "Pieejams atjauninājums: v%s"
+
+#, python-format
+msgid ""
+"Simple Swap Manager %(new)s is available (installed: %(old)s).\n"
+"Download: %(url)s"
+msgstr ""
+"Pieejams Simple Swap Manager %(new)s (instalēts: %(old)s).\n"
+"Lejupielāde: %(url)s"
+
+#, python-format
+msgid "Simple Swap Manager is up to date (v%s)."
+msgstr "Simple Swap Manager ir aktuāls (v%s)."
 
 msgid "Uninstall Simple Swap Manager"
 msgstr "Atinstalēt Simple Swap Manager"
@@ -381,8 +692,8 @@ msgstr "Nepietiek brīvas atmiņas"
 
 #, python-format
 msgid ""
-"%s are currently stored in this swap space, but there is not enough free RAM"
-" to take it back. Close some plugins or restart the GUI first."
+"%s are currently stored in this swap space, but there is not enough free RAM "
+"to take it back. Close some plugins or restart the GUI first."
 msgstr ""
 "Šajā mijmaiņas vietā pašlaik glabājas %s, bet nepietiek brīvas RAM, lai to "
 "paņemtu atpakaļ. Vispirms aizveriet dažus spraudņus vai restartējiet "
@@ -406,6 +717,9 @@ msgstr "Mijmaiņa"
 msgid "Total"
 msgstr "Kopā"
 
+msgid "Enigma2"
+msgstr "Enigma2"
+
 msgid "CPU"
 msgstr "CPU"
 
@@ -426,12 +740,34 @@ msgstr ""
 msgid "Create"
 msgstr "Izveidot"
 
-msgid "Settings"
-msgstr "Iestatījumi"
-
 #, python-format
 msgid "Out of memory %d times since start - INFO for details"
 msgstr "Atmiņas trūkums %d reizes kopš starta – sīkāk ar INFO"
+
+msgid "Yes, check for updates"
+msgstr "Jā, meklēt atjauninājumus"
+
+msgid "At most once a day, when the plugin is opened"
+msgstr "Ne biežāk kā reizi dienā, atverot spraudni"
+
+msgid "No"
+msgstr "Nē"
+
+msgid "Can be switched on later in the settings"
+msgstr "Var ieslēgt vēlāk iestatījumos"
+
+msgid "Check for updates?"
+msgstr "Meklēt atjauninājumus?"
+
+msgid ""
+"Simple Swap Manager can ask GitHub whether a new version is available. Only "
+"the IP address of this receiver is transmitted; nothing is installed "
+"automatically.\n"
+"This can be changed at any time in the settings."
+msgstr ""
+"Simple Swap Manager var jautāt GitHub, vai ir pieejama jauna versija. Tiek "
+"pārsūtīta tikai šī uztvērēja IP adrese; nekas netiek instalēts automātiski.\n"
+"To jebkurā laikā var mainīt iestatījumos."
 
 #, python-format
 msgid "%s of %s used"
@@ -454,6 +790,10 @@ msgstr "Startēšana: izslēgta"
 #, python-format
 msgid "zram: %s"
 msgstr "zram: %s"
+
+#, python-format
+msgid "limit %s"
+msgstr "robeža %s"
 
 #, python-format
 msgid "Swap in: %s/s, out: %s/s"
@@ -484,17 +824,21 @@ msgstr "STARTĒJOT"
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted - press YELLOW for compressed RAM (zram)."
+"No external drive with a Linux file system (ext4, ...) is mounted - press "
+"YELLOW for compressed RAM (zram)."
 msgstr ""
 "Mijmaiņas vieta netika atrasta.\n"
-"Nav pievienots ārējs disks ar Linux failu sistēmu (ext4, ...) – DZELTENĀ: saspiesta RAM (zram)."
+"Nav pievienots ārējs disks ar Linux failu sistēmu (ext4, ...) – DZELTENĀ: "
+"saspiesta RAM (zram)."
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted. Connect a USB drive or hard disk and mount it in the image's drive settings."
+"No external drive with a Linux file system (ext4, ...) is mounted. Connect a "
+"USB drive or hard disk and mount it in the image's drive settings."
 msgstr ""
 "Mijmaiņas vieta netika atrasta.\n"
-"Nav pievienots ārējs disks ar Linux failu sistēmu (ext4, ...). Pievienojiet USB disku vai cieto disku un piemontējiet to attēla disku iestatījumos."
+"Nav pievienots ārējs disks ar Linux failu sistēmu (ext4, ...). Pievienojiet "
+"USB disku vai cieto disku un piemontējiet to attēla disku iestatījumos."
 
 #, python-format
 msgid "%s RAM"
@@ -558,6 +902,9 @@ msgstr "Noņemt mijmaiņas failu un atbrīvot vietu diskā"
 msgid "Create new swap file"
 msgstr "Izveidot jaunu mijmaiņas failu"
 
+msgid "Growth, history, restart the GUI"
+msgstr "Pieaugums, vēsture, saskarnes restartēšana"
+
 msgid "What this receiver supports"
 msgstr "Ko atbalsta šis uztvērējs"
 
@@ -620,17 +967,11 @@ msgstr "Dzēst mijmaiņas failu?"
 msgid "%s (%s) will be deactivated and deleted."
 msgstr "%s (%s) tiks deaktivizēts un dzēsts."
 
-msgid "Restart GUI?"
-msgstr "Restartēt saskarni?"
-
 msgid ""
 "The plugin is unloaded completely after restarting the GUI. Restart now?"
 msgstr ""
-"Spraudnis pilnībā tiek izlādēts tikai pēc saskarnes restartēšanas. Restartēt"
-" tagad?"
-
-msgid "Restart now"
-msgstr "Restartēt tagad"
+"Spraudnis pilnībā tiek izlādēts tikai pēc saskarnes restartēšanas. Restartēt "
+"tagad?"
 
 msgid "Later"
 msgstr "Vēlāk"
@@ -673,6 +1014,13 @@ msgstr "IETEICAMS"
 msgid "FULL"
 msgstr "PILNS"
 
+#, python-format
+msgid "swap file %s"
+msgstr "swap fails %s"
+
+msgid "EXISTS"
+msgstr "IR"
+
 msgid ""
 "Where should the swap file be stored?\n"
 "A hard disk or USB drive is best; internal flash wears out faster."
@@ -682,10 +1030,17 @@ msgstr ""
 
 msgid ""
 "Where should the swap space be created?\n"
-"zram compresses memory inside the RAM; it can be combined with a swap file on a drive."
+"zram compresses memory inside the RAM; it can be combined with a swap file "
+"on a drive."
 msgstr ""
 "Kur izveidot mijmaiņas vietu?\n"
 "zram saspiež atmiņu RAM iekšienē; to var apvienot ar mijmaiņas failu diskā."
+
+#, python-format
+msgid ""
+"A drive marked %s already has a swap file; choosing it changes the size."
+msgstr ""
+"Diskā ar atzīmi %s jau ir swap fails; to izvēloties, tiek mainīts izmērs."
 
 msgid "Create swap file  1/2"
 msgstr "Mijmaiņas faila izveide  1/2"
@@ -724,11 +1079,14 @@ msgid "Use SD card?"
 msgstr "Izmantot SD karti?"
 
 msgid ""
-"Swapping writes to the card again and again, so SD cards wear out faster. A USB drive or hard disk is recommended.\n"
+"Swapping writes to the card again and again, so SD cards wear out faster. A "
+"USB drive or hard disk is recommended.\n"
 "If you use the card: a low swappiness (10-20) keeps the writes to a minimum."
 msgstr ""
-"Mijmaiņa atkal un atkal raksta uz karti, tāpēc SD kartes nolietojas ātrāk. Ieteicams USB disks vai cietais disks.\n"
-"Ja izmantojat karti: zema swappiness vērtība (10-20) samazina rakstīšanu līdz minimumam."
+"Mijmaiņa atkal un atkal raksta uz karti, tāpēc SD kartes nolietojas ātrāk. "
+"Ieteicams USB disks vai cietais disks.\n"
+"Ja izmantojat karti: zema swappiness vērtība (10-20) samazina rakstīšanu "
+"līdz minimumam."
 
 msgid "Use SD card anyway"
 msgstr "Tomēr izmantot SD karti"
@@ -778,8 +1136,8 @@ msgid "%s already exists and is not a swap file. Please remove it first."
 msgstr "%s jau pastāv un nav mijmaiņas fails. Lūdzu, vispirms to noņemiet."
 
 msgid ""
-"The existing swap file is in use and there is not enough free RAM to replace"
-" it."
+"The existing swap file is in use and there is not enough free RAM to replace "
+"it."
 msgstr ""
 "Esošais mijmaiņas fails tiek izmantots, un nepietiek brīvas RAM, lai to "
 "aizstātu."
@@ -862,10 +1220,12 @@ msgstr "Saspiesta RAM (zram)  2/2"
 #, python-format
 msgid ""
 "Select the size of the compressed swap (RAM: %s).\n"
-"The memory is only used when data is actually swapped out; about half the RAM is a good value."
+"The memory is only used when data is actually swapped out; about half the "
+"RAM is a good value."
 msgstr ""
 "Izvēlieties saspiestās mijmaiņas izmēru (RAM: %s).\n"
-"Atmiņa tiek izmantota tikai tad, kad dati patiešām tiek izmainīti; aptuveni puse no RAM ir laba vērtība."
+"Atmiņa tiek izmantota tikai tad, kad dati patiešām tiek izmainīti; aptuveni "
+"puse no RAM ir laba vērtība."
 
 #, python-format
 msgid ""
@@ -907,72 +1267,29 @@ msgid ""
 "The compressed RAM swap will be deactivated and will no longer be set up at "
 "startup."
 msgstr ""
-"Saspiestā RAM mijmaiņa tiks deaktivizēta un startējot vairs netiks "
-"iestatīta."
-
-msgid "Check for updates"
-msgstr "Meklēt atjauninājumus"
+"Saspiestā RAM mijmaiņa tiks deaktivizēta un startējot vairs netiks iestatīta."
 
 #, python-format
-msgid "When the plugin is opened, it asks GitHub at most once a day whether a new version exists, and shows a hint at the top. Only your IP address is transmitted; nothing is installed automatically. Downloads: %s"
-msgstr "Atverot spraudni, tas ne biežāk kā reizi dienā jautā GitHub, vai ir jauna versija, un augšpusē parāda paziņojumu. Tiek pārsūtīta tikai IP adrese; nekas netiek instalēts automātiski. Lejupielādes: %s"
-
-#, python-format
-msgid "Update available: v%s"
-msgstr "Pieejams atjauninājums: v%s"
-
-msgid "Check for updates?"
-msgstr "Meklēt atjauninājumus?"
+msgid ""
+"enigma2 uses %(used)s of %(total)s (RAM + swap) and keeps growing. A restart "
+"of the GUI gives the memory back (about 20 seconds)."
+msgstr ""
+"enigma2 izmanto %(used)s no %(total)s (RAM + mijmaiņa) un turpina augt. "
+"Saskarnes restartēšana atbrīvo atmiņu (apmēram 20 sekundes)."
 
 msgid ""
-"Simple Swap Manager can ask GitHub whether a new version is available. Only the IP address of this receiver is transmitted; nothing is installed automatically.\n"
-"This can be changed at any time in the settings."
+"Otherwise the GUI is restarted the next time the receiver is in standby."
 msgstr ""
-"Simple Swap Manager var jautāt GitHub, vai ir pieejama jauna versija. Tiek pārsūtīta tikai šī uztvērēja IP adrese; nekas netiek instalēts automātiski.\n"
-"To jebkurā laikā var mainīt iestatījumos."
+"Citādi saskarne tiks restartēta, kad uztvērējs nākamreiz būs gaidstāvē."
 
-msgid "Yes, check for updates"
-msgstr "Jā, meklēt atjauninājumus"
+msgid "Restart GUI now"
+msgstr "Restartēt saskarni tagad"
 
-msgid "At most once a day, when the plugin is opened"
-msgstr "Ne biežāk kā reizi dienā, atverot spraudni"
+msgid "Recordings are not interrupted: you are asked first"
+msgstr "Ieraksti netiek pārtraukti: vispirms tiek uzdots jautājums"
 
-msgid "No"
-msgstr "Nē"
+msgid "Asks again in six hours"
+msgstr "Jautās vēlreiz pēc sešām stundām"
 
-msgid "Can be switched on later in the settings"
-msgstr "Var ieslēgt vēlāk iestatījumos"
-
-msgid "EXISTS"
-msgstr "IR"
-
-#, python-format
-msgid "swap file %s"
-msgstr "swap fails %s"
-
-#, python-format
-msgid "A drive marked %s already has a swap file; choosing it changes the size."
-msgstr "Diskā ar atzīmi %s jau ir swap fails; to izvēloties, tiek mainīts izmērs."
-
-msgid "Check for updates now"
-msgstr "Meklēt atjauninājumus tagad"
-
-msgid "Check now"
-msgstr "Meklēt tagad"
-
-msgid "Checking..."
-msgstr "Meklē..."
-
-msgid "Asks GitHub right away whether a new version is available, also when the automatic check is off. Only your IP address is transmitted; nothing is installed automatically."
-msgstr "Uzreiz jautā GitHub, vai ir pieejama jauna versija, arī tad, ja automātiskā meklēšana ir izslēgta. Tiek pārsūtīta tikai IP adrese; nekas netiek instalēts automātiski."
-
-msgid "GitHub could not be reached. Please check the internet connection and try again later."
-msgstr "GitHub nav sasniedzams. Pārbaudiet interneta savienojumu un mēģiniet vēlāk vēlreiz."
-
-#, python-format
-msgid "Simple Swap Manager %(new)s is available (installed: %(old)s).\nDownload: %(url)s"
-msgstr "Pieejams Simple Swap Manager %(new)s (instalēts: %(old)s).\nLejupielāde: %(url)s"
-
-#, python-format
-msgid "Simple Swap Manager is up to date (v%s)."
-msgstr "Simple Swap Manager ir aktuāls (v%s)."
+msgid "Memory almost full"
+msgstr "Atmiņa gandrīz pilna"

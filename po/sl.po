@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimpleSwapManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-04 01:43+0100\n"
+"POT-Creation-Date: 2026-12-19 05:01+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0000\n"
 "Last-Translator: Claude (AI translation, corrections welcome)\n"
 "Language-Team: sl\n"
@@ -22,11 +22,62 @@ msgstr "Vtičniki in meni naprav za shranjevanje"
 msgid "Plugin browser only"
 msgstr "Samo brskalnik vtičnikov"
 
+msgid "Off"
+msgstr "Izklopljeno"
+
+msgid "Warn only"
+msgstr "Samo opozori"
+
+msgid "Warn, restart in standby"
+msgstr "Opozori, znova zaženi v stanju pripravljenosti"
+
 msgid "Simple Swap Manager"
 msgstr "Simple Swap Manager"
 
 msgid "Create and manage swap files"
 msgstr "Ustvarjanje in upravljanje izmenjalnih datotek"
+
+msgid "OK  Select     EXIT  Back"
+msgstr "OK  Izberi     EXIT  Nazaj"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Cancel"
+msgstr "Prekliči"
+
+msgid "OK  Refresh     ▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "‹ ›  Change     OK  Change / open     EXIT  Back"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Save"
+msgstr "Shrani"
+
+msgid "Settings"
+msgstr "Nastavitve"
+
+msgid "On"
+msgstr "Vklopljeno"
+
+msgid "Discard changes"
+msgstr ""
+
+msgid "Back to the settings"
+msgstr ""
+
+msgid "Save changes?"
+msgstr ""
+
+msgid "Some settings were changed."
+msgstr ""
 
 msgid "Hard disk"
 msgstr "Trdi disk"
@@ -39,15 +90,6 @@ msgstr "Kartica SD"
 
 msgid "Internal flash"
 msgstr "Notranji flash"
-
-msgid "OK  Select     EXIT  Back"
-msgstr "OK  Izberi     EXIT  Nazaj"
-
-msgid "OK"
-msgstr "OK"
-
-msgid "Cancel"
-msgstr "Prekliči"
 
 msgid ""
 "The zram device could not be created. This kernel probably does not support "
@@ -243,8 +285,8 @@ msgid ""
 "/proc/config.gz lets the plugin see exactly which features the kernel was "
 "built with."
 msgstr ""
-"/proc/config.gz omogoča vtičniku, da natančno vidi, s katerimi funkcijami je"
-" bilo jedro zgrajeno."
+"/proc/config.gz omogoča vtičniku, da natančno vidi, s katerimi funkcijami je "
+"bilo jedro zgrajeno."
 
 msgid "Swappiness"
 msgstr "Swappiness"
@@ -256,14 +298,191 @@ msgstr "Velikost strani"
 msgid "%d bytes"
 msgstr "%d bajtov"
 
+msgid "being measured (needs 6 hours)"
+msgstr "se meri (potrebnih je 6 ur)"
+
+msgid "not growing"
+msgstr "ne raste"
+
+#, python-format
+msgid "+%s per day"
+msgstr "+%s na dan"
+
+msgid "Restart GUI?"
+msgstr "Znova zaženem vmesnik?"
+
+#, python-format
+msgid ""
+"enigma2 uses %s. A restart of the GUI gives this memory back; it takes about "
+"20 seconds. Running recordings are not interrupted: you are asked first."
+msgstr ""
+"enigma2 uporablja %s. Ponovni zagon vmesnika sprosti ta pomnilnik in traja "
+"približno 20 sekund. Snemanja, ki potekajo, se ne prekinejo: najprej sledi "
+"vprašanje."
+
+msgid "Restart now"
+msgstr "Znova zaženi zdaj"
+
+msgid "Memory of enigma2"
+msgstr "Pomnilnik programa enigma2"
+
+msgid "Restart GUI"
+msgstr "Znova zaženi vmesnik"
+
+msgid "enigma2 now"
+msgstr "enigma2 zdaj"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM + swap"
+msgstr "%(used)s  ·  %(pct)d %% od RAM + izmenjave"
+
+msgid ""
+"Memory that enigma2 itself uses, in RAM and swapped out. It includes all "
+"plugins, the skin, the EPG and the players. Emptying caches does not make it "
+"smaller; only a restart of the GUI does."
+msgstr ""
+"Pomnilnik, ki ga uporablja sam enigma2, v RAM-u in v izmenjavi. Sem spadajo "
+"vsi vtičniki, preobleka, EPG in predvajalniki. Praznjenje predpomnilnikov ga "
+"ne zmanjša; to stori le ponovni zagon vmesnika."
+
+msgid "Growth"
+msgstr "Rast"
+
+msgid ""
+"Measured over the last two days since the GUI was started. A few MB per day "
+"are normal (EPG, pictures). If enigma2 grows by 50 MB or more every day, a "
+"part of it does not give memory back (a memory leak)."
+msgstr ""
+"Merjeno v zadnjih dveh dneh od zagona vmesnika. Nekaj MB na dan je normalno "
+"(EPG, slike). Če enigma2 vsak dan zraste za 50 MB ali več, nek njegov del ne "
+"vrača pomnilnika (puščanje pomnilnika)."
+
+#, python-format
+msgid "reached in about %d days"
+msgstr "dosežena v približno %d dneh"
+
+msgid "Limit"
+msgstr "Meja"
+
+msgid ""
+"When enigma2 uses more than this share of RAM + swap, the memory watch "
+"becomes active. Can be changed in the settings."
+msgstr ""
+"Ko enigma2 uporablja več kot ta delež RAM + izmenjave, postane varuh "
+"pomnilnika dejaven. Spremeniti ga je mogoče v nastavitvah."
+
+msgid "Memory watch"
+msgstr "Varuh pomnilnika"
+
+msgid ""
+"Warn only: a message suggests restarting the GUI.\n"
+"Warn, restart in standby: in addition, the GUI is restarted automatically "
+"after ten minutes in standby, never during a recording or shortly before a "
+"timer. Afterwards the receiver goes back to standby."
+msgstr ""
+"Samo opozori: sporočilo predlaga ponovni zagon vmesnika.\n"
+"Opozori, znova zaženi v stanju pripravljenosti: poleg tega se vmesnik "
+"samodejno znova zažene po desetih minutah v stanju pripravljenosti, nikoli "
+"med snemanjem ali tik pred časovnikom. Nato se sprejemnik vrne v stanje "
+"pripravljenosti."
+
+msgid "no files"
+msgstr "ni datotek"
+
+msgid "Files in RAM (tmpfs)"
+msgstr "Datoteke v RAM-u (tmpfs)"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM"
+msgstr "%(used)s  ·  %(pct)d %% RAM-a"
+
+msgid ""
+"Files in /tmp and other file systems in RAM (tmpfs) use memory like programs "
+"do. A restart of the GUI does not free it, only deleting the files or "
+"restarting the receiver. Plugins may still need them, so nothing is deleted "
+"automatically."
+msgstr "Datoteke v /tmp in drugih datotečnih sistemih v RAM-u (tmpfs) zasedajo pomnilnik kot programi. Ponovni zagon vmesnika ga ne sprosti, le brisanje datotek ali ponovni zagon sprejemnika. Vtičniki jih morda še potrebujejo, zato se nič ne izbriše samodejno."
+
+#, python-format
+msgid "Largest: %s"
+msgstr "Največje: %s"
+
+msgid "Memory log"
+msgstr "Dnevnik pomnilnika"
+
+msgid "off"
+msgstr "izklopljeno"
+
+msgid ""
+"Without the log, growth and history cannot be shown. It can be switched on "
+"in the settings."
+msgstr ""
+"Brez dnevnika rasti in zgodovine ni mogoče prikazati. Vklopiti ga je mogoče "
+"v nastavitvah."
+
+msgid ""
+"How much enigma2 grew while the receiver was doing this (last 7 days). If it "
+"grows mainly during one activity, the cause is there - for IPTV, for "
+"example, the player for streams."
+msgstr ""
+"Koliko je enigma2 zrasel, medtem ko je sprejemnik počel to (zadnjih 7 dni). "
+"Če raste predvsem pri eni dejavnosti, je vzrok tam – pri IPTV na primer "
+"predvajalnik za pretoke."
+
+msgid "While watching IPTV"
+msgstr "Pri gledanju IPTV"
+
+msgid "While watching TV"
+msgstr "Pri gledanju televizije"
+
+msgid "During media playback"
+msgstr "Pri predvajanju medijev"
+
+msgid "In standby"
+msgstr "V stanju pripravljenosti"
+
+msgid "Other"
+msgstr "Drugo"
+
+#, python-format
+msgid "%(kb)s in %(hours)d h"
+msgstr "%(kb)s v %(hours)d h"
+
+msgid "automatically"
+msgstr "samodejno"
+
+msgid "from the plugin"
+msgstr "iz vtičnika"
+
+msgid "Last GUI restart"
+msgstr "Zadnji ponovni zagon vmesnika"
+
+#, python-format
+msgid ""
+"Last restart of the GUI by the memory watch or from the plugin. enigma2 used "
+"%s before."
+msgstr ""
+"Zadnji ponovni zagon vmesnika s strani varuha pomnilnika ali iz vtičnika. "
+"enigma2 je pred tem uporabljal %s."
+
+msgid ""
+"Lowest and highest value of enigma2 on that day. After a restart of the GUI "
+"it starts low again."
+msgstr ""
+"Najnižja in najvišja vrednost programa enigma2 tisti dan. Po ponovnem zagonu "
+"vmesnika spet začne nizko."
+
+msgid "History"
+msgstr "Zgodovina"
+
+msgid "first value in 30 minutes"
+msgstr "prva vrednost čez 30 minut"
+
+msgid "The memory watch writes one value every 30 minutes and keeps one week."
+msgstr "Varuh pomnilnika zapiše vrednost vsakih 30 minut in hrani en teden."
+
 msgid "Simple Swap Manager settings"
 msgstr "Nastavitve Simple Swap Manager"
-
-msgid "Save"
-msgstr "Shrani"
-
-msgid "Off"
-msgstr "Izklopljeno"
 
 msgid "Swap file at startup"
 msgstr "Izmenjalna datoteka ob zagonu"
@@ -299,23 +518,98 @@ msgstr "Stiskanje zram"
 
 msgid ""
 "Compression algorithm for the compressed RAM swap. lz4 is fastest, zstd "
-"compresses best but needs more CPU. A change takes effect the next time zram"
-" is set up."
+"compresses best but needs more CPU. A change takes effect the next time zram "
+"is set up."
 msgstr ""
-"Algoritem stiskanja za stisnjeno izmenjavo v RAM-u. lz4 je najhitrejši, zstd"
-" najbolje stisne, vendar porabi več procesorja. Sprememba velja ob naslednji"
-" nastavitvi zram."
+"Algoritem stiskanja za stisnjeno izmenjavo v RAM-u. lz4 je najhitrejši, zstd "
+"najbolje stisne, vendar porabi več procesorja. Sprememba velja ob naslednji "
+"nastavitvi zram."
 
 msgid "zram at startup"
 msgstr "zram ob zagonu"
 
 #, python-format
 msgid "Set up the compressed RAM swap (%s) every time the receiver starts."
-msgstr ""
-"Nastavi stisnjeno izmenjavo v RAM-u (%s) ob vsakem zagonu sprejemnika."
+msgstr "Nastavi stisnjeno izmenjavo v RAM-u (%s) ob vsakem zagonu sprejemnika."
 
-msgid "On"
-msgstr "Vklopljeno"
+msgid ""
+"Watches the memory of enigma2 itself. If it keeps growing, RAM and swap fill "
+"up over days until the kernel ends programs; only a restart of the GUI gives "
+"the memory back."
+msgstr ""
+"Nadzoruje pomnilnik samega programa enigma2. Če nenehno raste, se RAM in "
+"izmenjava v nekaj dneh napolnita, dokler jedro ne začne končevati programov; "
+"pomnilnik vrne le ponovni zagon vmesnika."
+
+msgid ""
+"Warn, restart in standby: restarts the GUI after ten minutes in standby, "
+"never during a recording or shortly before a timer."
+msgstr ""
+"Opozori, znova zaženi v stanju pripravljenosti: znova zažene vmesnik po "
+"desetih minutah v stanju pripravljenosti, nikoli med snemanjem ali tik pred "
+"časovnikom."
+
+msgid "Limit for enigma2"
+msgstr "Meja za enigma2"
+
+#, python-format
+msgid ""
+"The memory watch becomes active when enigma2 uses more than this share of "
+"RAM + swap (%s). Without a swap file, the limit is reached sooner."
+msgstr ""
+"Varuh pomnilnika postane dejaven, ko enigma2 uporablja več kot ta delež RAM "
+"+ izmenjave (%s). Brez izmenjalne datoteke je meja dosežena prej."
+
+#, python-format
+msgid ""
+"Writes the memory of enigma2 every 30 minutes into a small file (%s, one "
+"week). It shows how fast enigma2 grows and during which activity - this "
+"helps to find the cause."
+msgstr ""
+"Vsakih 30 minut zapiše pomnilnik programa enigma2 v majhno datoteko (%s, en "
+"teden). Iz nje je razvidno, kako hitro enigma2 raste in pri kateri "
+"dejavnosti – to pomaga najti vzrok."
+
+msgid ""
+"Shows how much memory enigma2 uses, how fast it grows and while doing what. "
+"A restart of the GUI is possible there. Press OK to open."
+msgstr ""
+"Prikaže, koliko pomnilnika uporablja enigma2, kako hitro raste in pri čem. "
+"Tam je mogoč tudi ponovni zagon vmesnika. OK za odpiranje."
+
+msgid "Open"
+msgstr "Odpri"
+
+msgid "Check for updates"
+msgstr "Preveri posodobitve"
+
+#, python-format
+msgid ""
+"When the plugin is opened, it asks GitHub at most once a day whether a new "
+"version exists, and shows a hint at the top. Only your IP address is "
+"transmitted; nothing is installed automatically. Downloads: %s"
+msgstr ""
+"Ob odprtju vtičnika ta največ enkrat na dan vpraša GitHub, ali obstaja nova "
+"različica, in na vrhu prikaže obvestilo. Prenese se samo naslov IP; nič se "
+"ne namesti samodejno. Prenosi: %s"
+
+msgid "Check for updates now"
+msgstr "Preveri posodobitve zdaj"
+
+msgid ""
+"Asks GitHub right away whether a new version is available, also when the "
+"automatic check is off. Only your IP address is transmitted; nothing is "
+"installed automatically."
+msgstr ""
+"Takoj vpraša GitHub, ali je na voljo nova različica, tudi ko je samodejno "
+"preverjanje izklopljeno. Prenese se samo naslov IP; nič se ne namesti "
+"samodejno."
+
+msgid "Check now"
+msgstr "Preveri zdaj"
+
+msgid "Checking..."
+msgstr "Preverjanje..."
 
 msgid "Show plugin in"
 msgstr "Prikaži vtičnik v"
@@ -334,9 +628,6 @@ msgstr ""
 "Prikaže, kaj podpira ta sprejemnik: jedro, zram, zswap in pogone. Za "
 "odpiranje pritisnite OK."
 
-msgid "Open"
-msgstr "Odpri"
-
 msgid "Uninstall plugin..."
 msgstr "Odstrani vtičnik ..."
 
@@ -349,6 +640,29 @@ msgstr ""
 
 msgid "Uninstall"
 msgstr "Odstrani"
+
+msgid ""
+"GitHub could not be reached. Please check the internet connection and try "
+"again later."
+msgstr ""
+"GitHub ni dosegljiv. Preverite internetno povezavo in poskusite znova "
+"pozneje."
+
+#, python-format
+msgid "Update available: v%s"
+msgstr "Na voljo je posodobitev: v%s"
+
+#, python-format
+msgid ""
+"Simple Swap Manager %(new)s is available (installed: %(old)s).\n"
+"Download: %(url)s"
+msgstr ""
+"Na voljo je Simple Swap Manager %(new)s (nameščeno: %(old)s).\n"
+"Prenos: %(url)s"
+
+#, python-format
+msgid "Simple Swap Manager is up to date (v%s)."
+msgstr "Simple Swap Manager je posodobljen (v%s)."
 
 msgid "Uninstall Simple Swap Manager"
 msgstr "Odstrani Simple Swap Manager"
@@ -380,8 +694,8 @@ msgstr "Ni dovolj prostega pomnilnika"
 
 #, python-format
 msgid ""
-"%s are currently stored in this swap space, but there is not enough free RAM"
-" to take it back. Close some plugins or restart the GUI first."
+"%s are currently stored in this swap space, but there is not enough free RAM "
+"to take it back. Close some plugins or restart the GUI first."
 msgstr ""
 "V tem izmenjalnem prostoru je trenutno shranjenih %s, vendar ni dovolj "
 "prostega RAM-a, da bi jih vrnili. Najprej zaprite nekaj vtičnikov ali znova "
@@ -405,6 +719,9 @@ msgstr "Izmenjava"
 msgid "Total"
 msgstr "Skupaj"
 
+msgid "Enigma2"
+msgstr "Enigma2"
+
 msgid "CPU"
 msgstr "CPU"
 
@@ -424,12 +741,34 @@ msgstr "OK  Možnosti     MENU  Nastavitve     INFO  O sistemu     EXIT  Zapri"
 msgid "Create"
 msgstr "Ustvari"
 
-msgid "Settings"
-msgstr "Nastavitve"
-
 #, python-format
 msgid "Out of memory %d times since start - INFO for details"
 msgstr "Pomanjkanje pomnilnika %d-krat od zagona – podrobnosti z INFO"
+
+msgid "Yes, check for updates"
+msgstr "Da, preverjaj posodobitve"
+
+msgid "At most once a day, when the plugin is opened"
+msgstr "Največ enkrat na dan, ob odprtju vtičnika"
+
+msgid "No"
+msgstr "Ne"
+
+msgid "Can be switched on later in the settings"
+msgstr "Lahko se vklopi pozneje v nastavitvah"
+
+msgid "Check for updates?"
+msgstr "Preverjati posodobitve?"
+
+msgid ""
+"Simple Swap Manager can ask GitHub whether a new version is available. Only "
+"the IP address of this receiver is transmitted; nothing is installed "
+"automatically.\n"
+"This can be changed at any time in the settings."
+msgstr ""
+"Simple Swap Manager lahko vpraša GitHub, ali je na voljo nova različica. "
+"Prenese se samo naslov IP tega sprejemnika; nič se ne namesti samodejno.\n"
+"To lahko kadar koli spremenite v nastavitvah."
 
 #, python-format
 msgid "%s of %s used"
@@ -452,6 +791,10 @@ msgstr "Zagon: izklopljeno"
 #, python-format
 msgid "zram: %s"
 msgstr "zram: %s"
+
+#, python-format
+msgid "limit %s"
+msgstr "meja %s"
 
 #, python-format
 msgid "Swap in: %s/s, out: %s/s"
@@ -482,17 +825,22 @@ msgstr "ZAGON"
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted - press YELLOW for compressed RAM (zram)."
+"No external drive with a Linux file system (ext4, ...) is mounted - press "
+"YELLOW for compressed RAM (zram)."
 msgstr ""
 "Ni najdenega izmenjalnega prostora.\n"
-"Ni priklopljenega zunanjega pogona z datotečnim sistemom Linux (ext4, ...) – RUMENA za stisnjen RAM (zram)."
+"Ni priklopljenega zunanjega pogona z datotečnim sistemom Linux (ext4, ...) – "
+"RUMENA za stisnjen RAM (zram)."
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted. Connect a USB drive or hard disk and mount it in the image's drive settings."
+"No external drive with a Linux file system (ext4, ...) is mounted. Connect a "
+"USB drive or hard disk and mount it in the image's drive settings."
 msgstr ""
 "Ni najdenega izmenjalnega prostora.\n"
-"Ni priklopljenega zunanjega pogona z datotečnim sistemom Linux (ext4, ...). Priključite USB-pogon ali trdi disk in ga priklopite v nastavitvah diskov slike."
+"Ni priklopljenega zunanjega pogona z datotečnim sistemom Linux (ext4, ...). "
+"Priključite USB-pogon ali trdi disk in ga priklopite v nastavitvah diskov "
+"slike."
 
 #, python-format
 msgid "%s RAM"
@@ -556,6 +904,9 @@ msgstr "Odstrani izmenjalno datoteko in sprosti prostor na disku"
 msgid "Create new swap file"
 msgstr "Ustvari novo izmenjalno datoteko"
 
+msgid "Growth, history, restart the GUI"
+msgstr "Rast, zgodovina, ponovni zagon vmesnika"
+
 msgid "What this receiver supports"
 msgstr "Kaj podpira ta sprejemnik"
 
@@ -618,17 +969,11 @@ msgstr "Izbrišem izmenjalno datoteko?"
 msgid "%s (%s) will be deactivated and deleted."
 msgstr "%s (%s) bo izklopljena in izbrisana."
 
-msgid "Restart GUI?"
-msgstr "Znova zaženem vmesnik?"
-
 msgid ""
 "The plugin is unloaded completely after restarting the GUI. Restart now?"
 msgstr ""
-"Vtičnik se v celoti odstrani iz pomnilnika šele po ponovnem zagonu vmesnika."
-" Znova zaženem zdaj?"
-
-msgid "Restart now"
-msgstr "Znova zaženi zdaj"
+"Vtičnik se v celoti odstrani iz pomnilnika šele po ponovnem zagonu vmesnika. "
+"Znova zaženem zdaj?"
 
 msgid "Later"
 msgstr "Pozneje"
@@ -641,7 +986,8 @@ msgid ""
 "Swap files cannot be created on FAT, exFAT, NTFS or network drives."
 msgstr ""
 "Ni bilo najdene naprave z datotečnim sistemom Linux (ext2/3/4, xfs, ...).\n"
-"Izmenjalnih datotek ni mogoče ustvariti na FAT, exFAT, NTFS ali omrežnih pogonih."
+"Izmenjalnih datotek ni mogoče ustvariti na FAT, exFAT, NTFS ali omrežnih "
+"pogonih."
 
 msgid "No drive needed  ·  fastest  ·  uses a little CPU"
 msgstr "Brez pogona  ·  najhitrejše  ·  malo obremeni procesor"
@@ -671,6 +1017,13 @@ msgstr "PRIPOROČENO"
 msgid "FULL"
 msgstr "POLNO"
 
+#, python-format
+msgid "swap file %s"
+msgstr "datoteka swap %s"
+
+msgid "EXISTS"
+msgstr "OBSTAJA"
+
 msgid ""
 "Where should the swap file be stored?\n"
 "A hard disk or USB drive is best; internal flash wears out faster."
@@ -680,10 +1033,17 @@ msgstr ""
 
 msgid ""
 "Where should the swap space be created?\n"
-"zram compresses memory inside the RAM; it can be combined with a swap file on a drive."
+"zram compresses memory inside the RAM; it can be combined with a swap file "
+"on a drive."
 msgstr ""
 "Kje ustvariti izmenjalni prostor?\n"
-"zram stisne pomnilnik znotraj RAM-a; lahko ga kombinirate z izmenjalno datoteko na pogonu."
+"zram stisne pomnilnik znotraj RAM-a; lahko ga kombinirate z izmenjalno "
+"datoteko na pogonu."
+
+#, python-format
+msgid ""
+"A drive marked %s already has a swap file; choosing it changes the size."
+msgstr "Pogon z oznako %s že ima datoteko swap; izbira spremeni velikost."
 
 msgid "Create swap file  1/2"
 msgstr "Ustvarjanje izmenjalne datoteke  1/2"
@@ -705,8 +1065,8 @@ msgid ""
 "Swapping to the internal flash memory causes many write cycles and may "
 "shorten its life. A USB drive or hard disk is recommended."
 msgstr ""
-"Izmenjava na notranjem pomnilniku flash povzroči veliko ciklov pisanja in mu"
-" lahko skrajša življenjsko dobo. Priporočen je USB-pogon ali trdi disk."
+"Izmenjava na notranjem pomnilniku flash povzroči veliko ciklov pisanja in mu "
+"lahko skrajša življenjsko dobo. Priporočen je USB-pogon ali trdi disk."
 
 msgid ""
 "The internal flash is soldered in and cannot be replaced like an SD card or "
@@ -722,10 +1082,12 @@ msgid "Use SD card?"
 msgstr "Uporabim kartico SD?"
 
 msgid ""
-"Swapping writes to the card again and again, so SD cards wear out faster. A USB drive or hard disk is recommended.\n"
+"Swapping writes to the card again and again, so SD cards wear out faster. A "
+"USB drive or hard disk is recommended.\n"
 "If you use the card: a low swappiness (10-20) keeps the writes to a minimum."
 msgstr ""
-"Izmenjava znova in znova piše na kartico, zato se kartice SD hitreje obrabijo. Priporočen je USB-pogon ali trdi disk.\n"
+"Izmenjava znova in znova piše na kartico, zato se kartice SD hitreje "
+"obrabijo. Priporočen je USB-pogon ali trdi disk.\n"
 "Če uporabite kartico: nizka swappiness (10-20) zmanjša pisanje na minimum."
 
 msgid "Use SD card anyway"
@@ -776,8 +1138,8 @@ msgid "%s already exists and is not a swap file. Please remove it first."
 msgstr "%s že obstaja in ni izmenjalna datoteka. Najprej jo odstranite."
 
 msgid ""
-"The existing swap file is in use and there is not enough free RAM to replace"
-" it."
+"The existing swap file is in use and there is not enough free RAM to replace "
+"it."
 msgstr ""
 "Obstoječa izmenjalna datoteka je v uporabi in ni dovolj prostega RAM-a, da "
 "bi jo zamenjali."
@@ -860,10 +1222,12 @@ msgstr "Stisnjen RAM (zram)  2/2"
 #, python-format
 msgid ""
 "Select the size of the compressed swap (RAM: %s).\n"
-"The memory is only used when data is actually swapped out; about half the RAM is a good value."
+"The memory is only used when data is actually swapped out; about half the "
+"RAM is a good value."
 msgstr ""
 "Izberite velikost stisnjene izmenjave (RAM: %s).\n"
-"Pomnilnik se porabi le, ko se podatki res izmenjajo; približno polovica RAM-a je dobra vrednost."
+"Pomnilnik se porabi le, ko se podatki res izmenjajo; približno polovica RAM-"
+"a je dobra vrednost."
 
 #, python-format
 msgid ""
@@ -908,69 +1272,28 @@ msgstr ""
 "Stisnjena izmenjava v RAM-u bo izklopljena in se ob zagonu ne bo več "
 "nastavljala."
 
-msgid "Check for updates"
-msgstr "Preveri posodobitve"
-
 #, python-format
-msgid "When the plugin is opened, it asks GitHub at most once a day whether a new version exists, and shows a hint at the top. Only your IP address is transmitted; nothing is installed automatically. Downloads: %s"
-msgstr "Ob odprtju vtičnika ta največ enkrat na dan vpraša GitHub, ali obstaja nova različica, in na vrhu prikaže obvestilo. Prenese se samo naslov IP; nič se ne namesti samodejno. Prenosi: %s"
-
-#, python-format
-msgid "Update available: v%s"
-msgstr "Na voljo je posodobitev: v%s"
-
-msgid "Check for updates?"
-msgstr "Preverjati posodobitve?"
+msgid ""
+"enigma2 uses %(used)s of %(total)s (RAM + swap) and keeps growing. A restart "
+"of the GUI gives the memory back (about 20 seconds)."
+msgstr ""
+"enigma2 uporablja %(used)s od %(total)s (RAM + izmenjava) in še naprej "
+"raste. Ponovni zagon vmesnika sprosti pomnilnik (približno 20 sekund)."
 
 msgid ""
-"Simple Swap Manager can ask GitHub whether a new version is available. Only the IP address of this receiver is transmitted; nothing is installed automatically.\n"
-"This can be changed at any time in the settings."
+"Otherwise the GUI is restarted the next time the receiver is in standby."
 msgstr ""
-"Simple Swap Manager lahko vpraša GitHub, ali je na voljo nova različica. Prenese se samo naslov IP tega sprejemnika; nič se ne namesti samodejno.\n"
-"To lahko kadar koli spremenite v nastavitvah."
+"Sicer se vmesnik znova zažene, ko bo sprejemnik naslednjič v stanju "
+"pripravljenosti."
 
-msgid "Yes, check for updates"
-msgstr "Da, preverjaj posodobitve"
+msgid "Restart GUI now"
+msgstr "Znova zaženi vmesnik zdaj"
 
-msgid "At most once a day, when the plugin is opened"
-msgstr "Največ enkrat na dan, ob odprtju vtičnika"
+msgid "Recordings are not interrupted: you are asked first"
+msgstr "Snemanja se ne prekinejo: najprej sledi vprašanje"
 
-msgid "No"
-msgstr "Ne"
+msgid "Asks again in six hours"
+msgstr "Znova vpraša čez šest ur"
 
-msgid "Can be switched on later in the settings"
-msgstr "Lahko se vklopi pozneje v nastavitvah"
-
-msgid "EXISTS"
-msgstr "OBSTAJA"
-
-#, python-format
-msgid "swap file %s"
-msgstr "datoteka swap %s"
-
-#, python-format
-msgid "A drive marked %s already has a swap file; choosing it changes the size."
-msgstr "Pogon z oznako %s že ima datoteko swap; izbira spremeni velikost."
-
-msgid "Check for updates now"
-msgstr "Preveri posodobitve zdaj"
-
-msgid "Check now"
-msgstr "Preveri zdaj"
-
-msgid "Checking..."
-msgstr "Preverjanje..."
-
-msgid "Asks GitHub right away whether a new version is available, also when the automatic check is off. Only your IP address is transmitted; nothing is installed automatically."
-msgstr "Takoj vpraša GitHub, ali je na voljo nova različica, tudi ko je samodejno preverjanje izklopljeno. Prenese se samo naslov IP; nič se ne namesti samodejno."
-
-msgid "GitHub could not be reached. Please check the internet connection and try again later."
-msgstr "GitHub ni dosegljiv. Preverite internetno povezavo in poskusite znova pozneje."
-
-#, python-format
-msgid "Simple Swap Manager %(new)s is available (installed: %(old)s).\nDownload: %(url)s"
-msgstr "Na voljo je Simple Swap Manager %(new)s (nameščeno: %(old)s).\nPrenos: %(url)s"
-
-#, python-format
-msgid "Simple Swap Manager is up to date (v%s)."
-msgstr "Simple Swap Manager je posodobljen (v%s)."
+msgid "Memory almost full"
+msgstr "Pomnilnik skoraj poln"

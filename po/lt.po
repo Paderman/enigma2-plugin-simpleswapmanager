@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimpleSwapManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-04 01:43+0100\n"
+"POT-Creation-Date: 2026-12-19 05:01+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0000\n"
 "Last-Translator: Claude (AI translation, corrections welcome)\n"
 "Language-Team: lt\n"
@@ -22,11 +22,62 @@ msgstr "Įskiepiai ir saugojimo įrenginių meniu"
 msgid "Plugin browser only"
 msgstr "Tik įskiepių naršyklė"
 
+msgid "Off"
+msgstr "Išjungta"
+
+msgid "Warn only"
+msgstr "Tik įspėti"
+
+msgid "Warn, restart in standby"
+msgstr "Įspėti, paleisti iš naujo budėjimo režimu"
+
 msgid "Simple Swap Manager"
 msgstr "Simple Swap Manager"
 
 msgid "Create and manage swap files"
 msgstr "Mainų failų kūrimas ir valdymas"
+
+msgid "OK  Select     EXIT  Back"
+msgstr "OK  Pasirinkti     EXIT  Atgal"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Cancel"
+msgstr "Atšaukti"
+
+msgid "OK  Refresh     ▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "‹ ›  Change     OK  Change / open     EXIT  Back"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Save"
+msgstr "Išsaugoti"
+
+msgid "Settings"
+msgstr "Nustatymai"
+
+msgid "On"
+msgstr "Įjungta"
+
+msgid "Discard changes"
+msgstr ""
+
+msgid "Back to the settings"
+msgstr ""
+
+msgid "Save changes?"
+msgstr ""
+
+msgid "Some settings were changed."
+msgstr ""
 
 msgid "Hard disk"
 msgstr "Kietasis diskas"
@@ -39,15 +90,6 @@ msgstr "SD kortelė"
 
 msgid "Internal flash"
 msgstr "Vidinė atmintis"
-
-msgid "OK  Select     EXIT  Back"
-msgstr "OK  Pasirinkti     EXIT  Atgal"
-
-msgid "OK"
-msgstr "OK"
-
-msgid "Cancel"
-msgstr "Atšaukti"
 
 msgid ""
 "The zram device could not be created. This kernel probably does not support "
@@ -95,8 +137,8 @@ msgid ""
 "The kernel of this receiver (%s) was built without zram. A swap file on a "
 "drive is the best solution here."
 msgstr ""
-"Šio imtuvo branduolys (%s) sukompiliuotas be zram. Čia geriausia išeitis yra"
-" mainų failas diske."
+"Šio imtuvo branduolys (%s) sukompiliuotas be zram. Čia geriausia išeitis yra "
+"mainų failas diske."
 
 #, python-format
 msgid ""
@@ -165,8 +207,8 @@ msgid ""
 "(counted since the plugin was installed). If it happens, a swap file - or a "
 "bigger one - helps."
 msgstr ""
-"Kiek kartų RAM ir mainai buvo pilni ir branduolys turėjo sustabdyti programą"
-" (nuo papildinio įdiegimo). Jei taip nutinka, padeda mainų failas – arba "
+"Kiek kartų RAM ir mainai buvo pilni ir branduolys turėjo sustabdyti programą "
+"(nuo papildinio įdiegimo). Jei taip nutinka, padeda mainų failas – arba "
 "didesnis."
 
 msgid "Swap support"
@@ -256,14 +298,190 @@ msgstr "Puslapio dydis"
 msgid "%d bytes"
 msgstr "%d baitai"
 
+msgid "being measured (needs 6 hours)"
+msgstr "matuojama (reikia 6 valandų)"
+
+msgid "not growing"
+msgstr "neauga"
+
+#, python-format
+msgid "+%s per day"
+msgstr "+%s per dieną"
+
+msgid "Restart GUI?"
+msgstr "Paleisti sąsają iš naujo?"
+
+#, python-format
+msgid ""
+"enigma2 uses %s. A restart of the GUI gives this memory back; it takes about "
+"20 seconds. Running recordings are not interrupted: you are asked first."
+msgstr ""
+"enigma2 naudoja %s. Sąsajos paleidimas iš naujo atlaisvina šią atmintį ir "
+"trunka apie 20 sekundžių. Vykstantys įrašymai nenutraukiami: pirmiausia "
+"pateikiamas klausimas."
+
+msgid "Restart now"
+msgstr "Paleisti iš naujo dabar"
+
+msgid "Memory of enigma2"
+msgstr "enigma2 atmintis"
+
+msgid "Restart GUI"
+msgstr "Paleisti sąsają iš naujo"
+
+msgid "enigma2 now"
+msgstr "enigma2 dabar"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM + swap"
+msgstr "%(used)s  ·  %(pct)d %% RAM + mainų"
+
+msgid ""
+"Memory that enigma2 itself uses, in RAM and swapped out. It includes all "
+"plugins, the skin, the EPG and the players. Emptying caches does not make it "
+"smaller; only a restart of the GUI does."
+msgstr ""
+"Atmintis, kurią naudoja pats enigma2, RAM ir perkelta į mainus. Į ją įeina "
+"visi papildiniai, apvalkalas, EPG ir grotuvai. Podėlio išvalymas jos "
+"nesumažina; tai padaro tik sąsajos paleidimas iš naujo."
+
+msgid "Growth"
+msgstr "Augimas"
+
+msgid ""
+"Measured over the last two days since the GUI was started. A few MB per day "
+"are normal (EPG, pictures). If enigma2 grows by 50 MB or more every day, a "
+"part of it does not give memory back (a memory leak)."
+msgstr ""
+"Matuota per paskutines dvi dienas nuo sąsajos paleidimo. Keli MB per dieną "
+"yra normalu (EPG, paveikslėliai). Jei enigma2 kasdien išauga 50 MB ar "
+"daugiau, kuri nors jo dalis negrąžina atminties (atminties nuotėkis)."
+
+#, python-format
+msgid "reached in about %d days"
+msgstr "bus pasiekta maždaug po %d d."
+
+msgid "Limit"
+msgstr "Riba"
+
+msgid ""
+"When enigma2 uses more than this share of RAM + swap, the memory watch "
+"becomes active. Can be changed in the settings."
+msgstr ""
+"Kai enigma2 naudoja daugiau nei šią RAM + mainų dalį, įsijungia atminties "
+"sargas. Galima pakeisti nustatymuose."
+
+msgid "Memory watch"
+msgstr "Atminties sargas"
+
+msgid ""
+"Warn only: a message suggests restarting the GUI.\n"
+"Warn, restart in standby: in addition, the GUI is restarted automatically "
+"after ten minutes in standby, never during a recording or shortly before a "
+"timer. Afterwards the receiver goes back to standby."
+msgstr ""
+"Tik įspėti: pranešimas pasiūlo paleisti sąsają iš naujo.\n"
+"Įspėti, paleisti iš naujo budėjimo režimu: be to, sąsaja automatiškai "
+"paleidžiama iš naujo po dešimties minučių budėjimo režimu, niekada įrašymo "
+"metu ar prieš pat laikmatį. Po to imtuvas grįžta į budėjimo režimą."
+
+msgid "no files"
+msgstr "failų nėra"
+
+msgid "Files in RAM (tmpfs)"
+msgstr "Failai RAM (tmpfs)"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM"
+msgstr "%(used)s  ·  %(pct)d %% RAM"
+
+msgid ""
+"Files in /tmp and other file systems in RAM (tmpfs) use memory like programs "
+"do. A restart of the GUI does not free it, only deleting the files or "
+"restarting the receiver. Plugins may still need them, so nothing is deleted "
+"automatically."
+msgstr "Failai kataloge /tmp ir kitose RAM failų sistemose (tmpfs) užima atmintį kaip programos. Sąsajos paleidimas iš naujo jos neatlaisvina, tai padaro tik failų ištrynimas arba imtuvo paleidimas iš naujo. Papildiniams jų gali dar prireikti, todėl niekas netrinama automatiškai."
+
+#, python-format
+msgid "Largest: %s"
+msgstr "Didžiausi: %s"
+
+msgid "Memory log"
+msgstr "Atminties žurnalas"
+
+msgid "off"
+msgstr "išjungta"
+
+msgid ""
+"Without the log, growth and history cannot be shown. It can be switched on "
+"in the settings."
+msgstr ""
+"Be žurnalo augimo ir istorijos parodyti neįmanoma. Jį galima įjungti "
+"nustatymuose."
+
+msgid ""
+"How much enigma2 grew while the receiver was doing this (last 7 days). If it "
+"grows mainly during one activity, the cause is there - for IPTV, for "
+"example, the player for streams."
+msgstr ""
+"Kiek išaugo enigma2, kol imtuvas darė tai (paskutinės 7 dienos). Jei "
+"daugiausia auga vienos veiklos metu, priežastis yra ten – IPTV atveju, "
+"pavyzdžiui, srautų grotuvas."
+
+msgid "While watching IPTV"
+msgstr "Žiūrint IPTV"
+
+msgid "While watching TV"
+msgstr "Žiūrint televiziją"
+
+msgid "During media playback"
+msgstr "Atkuriant mediją"
+
+msgid "In standby"
+msgstr "Budėjimo režimu"
+
+msgid "Other"
+msgstr "Kita"
+
+#, python-format
+msgid "%(kb)s in %(hours)d h"
+msgstr "%(kb)s per %(hours)d val."
+
+msgid "automatically"
+msgstr "automatiškai"
+
+msgid "from the plugin"
+msgstr "iš papildinio"
+
+msgid "Last GUI restart"
+msgstr "Paskutinis sąsajos paleidimas iš naujo"
+
+#, python-format
+msgid ""
+"Last restart of the GUI by the memory watch or from the plugin. enigma2 used "
+"%s before."
+msgstr ""
+"Paskutinis sąsajos paleidimas iš naujo, atliktas atminties sargo arba iš "
+"papildinio. Prieš tai enigma2 naudojo %s."
+
+msgid ""
+"Lowest and highest value of enigma2 on that day. After a restart of the GUI "
+"it starts low again."
+msgstr ""
+"Mažiausia ir didžiausia enigma2 vertė tą dieną. Paleidus sąsają iš naujo, ji "
+"vėl prasideda nuo mažos."
+
+msgid "History"
+msgstr "Istorija"
+
+msgid "first value in 30 minutes"
+msgstr "pirmoji vertė po 30 minučių"
+
+msgid "The memory watch writes one value every 30 minutes and keeps one week."
+msgstr "Atminties sargas kas 30 minučių įrašo vertę ir saugo vieną savaitę."
+
 msgid "Simple Swap Manager settings"
 msgstr "Simple Swap Manager nustatymai"
-
-msgid "Save"
-msgstr "Išsaugoti"
-
-msgid "Off"
-msgstr "Išjungta"
 
 msgid "Swap file at startup"
 msgstr "Mainų failas paleidžiant"
@@ -298,11 +516,11 @@ msgstr "zram glaudinimas"
 
 msgid ""
 "Compression algorithm for the compressed RAM swap. lz4 is fastest, zstd "
-"compresses best but needs more CPU. A change takes effect the next time zram"
-" is set up."
+"compresses best but needs more CPU. A change takes effect the next time zram "
+"is set up."
 msgstr ""
-"Suspaustų mainų RAM glaudinimo algoritmas. lz4 greičiausias, zstd suspaudžia"
-" geriausiai, bet naudoja daugiau procesoriaus. Pakeitimas įsigalios kitą "
+"Suspaustų mainų RAM glaudinimo algoritmas. lz4 greičiausias, zstd suspaudžia "
+"geriausiai, bet naudoja daugiau procesoriaus. Pakeitimas įsigalios kitą "
 "kartą nustatant zram."
 
 msgid "zram at startup"
@@ -312,8 +530,83 @@ msgstr "zram paleidžiant"
 msgid "Set up the compressed RAM swap (%s) every time the receiver starts."
 msgstr "Nustatyti suspaustus mainus RAM (%s) kiekvieną kartą paleidus imtuvą."
 
-msgid "On"
-msgstr "Įjungta"
+msgid ""
+"Watches the memory of enigma2 itself. If it keeps growing, RAM and swap fill "
+"up over days until the kernel ends programs; only a restart of the GUI gives "
+"the memory back."
+msgstr ""
+"Stebi paties enigma2 atmintį. Jei ji nuolat auga, RAM ir mainai per kelias "
+"dienas užsipildo, kol branduolys pradeda baigti programas; atmintį grąžina "
+"tik sąsajos paleidimas iš naujo."
+
+msgid ""
+"Warn, restart in standby: restarts the GUI after ten minutes in standby, "
+"never during a recording or shortly before a timer."
+msgstr ""
+"Įspėti, paleisti iš naujo budėjimo režimu: paleidžia sąsają iš naujo po "
+"dešimties minučių budėjimo režimu, niekada įrašymo metu ar prieš pat "
+"laikmatį."
+
+msgid "Limit for enigma2"
+msgstr "enigma2 riba"
+
+#, python-format
+msgid ""
+"The memory watch becomes active when enigma2 uses more than this share of "
+"RAM + swap (%s). Without a swap file, the limit is reached sooner."
+msgstr ""
+"Atminties sargas įsijungia, kai enigma2 naudoja daugiau nei šią RAM + mainų "
+"dalį (%s). Be mainų failo riba pasiekiama anksčiau."
+
+#, python-format
+msgid ""
+"Writes the memory of enigma2 every 30 minutes into a small file (%s, one "
+"week). It shows how fast enigma2 grows and during which activity - this "
+"helps to find the cause."
+msgstr ""
+"Kas 30 minučių įrašo enigma2 atmintį į nedidelį failą (%s, viena savaitė). "
+"Iš jo matyti, kaip greitai auga enigma2 ir kokios veiklos metu – tai padeda "
+"rasti priežastį."
+
+msgid ""
+"Shows how much memory enigma2 uses, how fast it grows and while doing what. "
+"A restart of the GUI is possible there. Press OK to open."
+msgstr ""
+"Rodo, kiek atminties naudoja enigma2, kaip greitai ji auga ir kokios veiklos "
+"metu. Ten galima ir paleisti sąsają iš naujo. Atidaryti – OK."
+
+msgid "Open"
+msgstr "Atidaryti"
+
+msgid "Check for updates"
+msgstr "Ieškoti atnaujinimų"
+
+#, python-format
+msgid ""
+"When the plugin is opened, it asks GitHub at most once a day whether a new "
+"version exists, and shows a hint at the top. Only your IP address is "
+"transmitted; nothing is installed automatically. Downloads: %s"
+msgstr ""
+"Atidarius papildinį, jis ne dažniau kaip kartą per dieną paklausia GitHub, "
+"ar yra nauja versija, ir viršuje parodo pranešimą. Perduodamas tik IP "
+"adresas; niekas neįdiegiama automatiškai. Atsisiuntimai: %s"
+
+msgid "Check for updates now"
+msgstr "Ieškoti atnaujinimų dabar"
+
+msgid ""
+"Asks GitHub right away whether a new version is available, also when the "
+"automatic check is off. Only your IP address is transmitted; nothing is "
+"installed automatically."
+msgstr ""
+"Iš karto paklausia GitHub, ar yra nauja versija, net kai automatinė paieška "
+"išjungta. Perduodamas tik IP adresas; niekas neįdiegiama automatiškai."
+
+msgid "Check now"
+msgstr "Ieškoti dabar"
+
+msgid "Checking..."
+msgstr "Ieškoma..."
 
 msgid "Show plugin in"
 msgstr "Rodyti įskiepį"
@@ -332,9 +625,6 @@ msgstr ""
 "Rodo, ką palaiko šis imtuvas: branduolį, zram, zswap ir diskus. Paspauskite "
 "OK, kad atidarytumėte."
 
-msgid "Open"
-msgstr "Atidaryti"
-
 msgid "Uninstall plugin..."
 msgstr "Pašalinti įskiepį..."
 
@@ -347,6 +637,27 @@ msgstr ""
 
 msgid "Uninstall"
 msgstr "Pašalinti"
+
+msgid ""
+"GitHub could not be reached. Please check the internet connection and try "
+"again later."
+msgstr "GitHub nepasiekiamas. Patikrinkite interneto ryšį ir bandykite vėliau."
+
+#, python-format
+msgid "Update available: v%s"
+msgstr "Yra atnaujinimas: v%s"
+
+#, python-format
+msgid ""
+"Simple Swap Manager %(new)s is available (installed: %(old)s).\n"
+"Download: %(url)s"
+msgstr ""
+"Galima Simple Swap Manager %(new)s (įdiegta: %(old)s).\n"
+"Atsisiuntimas: %(url)s"
+
+#, python-format
+msgid "Simple Swap Manager is up to date (v%s)."
+msgstr "Simple Swap Manager yra naujausias (v%s)."
 
 msgid "Uninstall Simple Swap Manager"
 msgstr "Pašalinti Simple Swap Manager"
@@ -377,8 +688,8 @@ msgstr "Nepakanka laisvos atminties"
 
 #, python-format
 msgid ""
-"%s are currently stored in this swap space, but there is not enough free RAM"
-" to take it back. Close some plugins or restart the GUI first."
+"%s are currently stored in this swap space, but there is not enough free RAM "
+"to take it back. Close some plugins or restart the GUI first."
 msgstr ""
 "Šioje mainų srityje dabar saugoma %s, bet nepakanka laisvos RAM, kad juos "
 "susigrąžintumėte. Pirmiausia uždarykite kelis įskiepius arba paleiskite "
@@ -402,6 +713,9 @@ msgstr "Mainai"
 msgid "Total"
 msgstr "Iš viso"
 
+msgid "Enigma2"
+msgstr "Enigma2"
+
 msgid "CPU"
 msgstr "CPU"
 
@@ -417,18 +731,39 @@ msgstr ""
 
 msgid "OK  Options     MENU  Settings     INFO  System info     EXIT  Close"
 msgstr ""
-"OK  Parinktys     MENU  Nustatymai     INFO  Sistemos info     EXIT  "
-"Uždaryti"
+"OK  Parinktys     MENU  Nustatymai     INFO  Sistemos info     EXIT  Uždaryti"
 
 msgid "Create"
 msgstr "Sukurti"
 
-msgid "Settings"
-msgstr "Nustatymai"
-
 #, python-format
 msgid "Out of memory %d times since start - INFO for details"
 msgstr "Atminties trūko %d k. nuo paleidimo – išsamiau per INFO"
+
+msgid "Yes, check for updates"
+msgstr "Taip, ieškoti atnaujinimų"
+
+msgid "At most once a day, when the plugin is opened"
+msgstr "Ne dažniau kaip kartą per dieną, atidarius papildinį"
+
+msgid "No"
+msgstr "Ne"
+
+msgid "Can be switched on later in the settings"
+msgstr "Galima įjungti vėliau nustatymuose"
+
+msgid "Check for updates?"
+msgstr "Ieškoti atnaujinimų?"
+
+msgid ""
+"Simple Swap Manager can ask GitHub whether a new version is available. Only "
+"the IP address of this receiver is transmitted; nothing is installed "
+"automatically.\n"
+"This can be changed at any time in the settings."
+msgstr ""
+"Simple Swap Manager gali paklausti GitHub, ar yra nauja versija. Perduodamas "
+"tik šio imtuvo IP adresas; niekas neįdiegiama automatiškai.\n"
+"Tai galima bet kada pakeisti nustatymuose."
 
 #, python-format
 msgid "%s of %s used"
@@ -451,6 +786,10 @@ msgstr "Paleidimas: išjungta"
 #, python-format
 msgid "zram: %s"
 msgstr "zram: %s"
+
+#, python-format
+msgid "limit %s"
+msgstr "riba %s"
 
 #, python-format
 msgid "Swap in: %s/s, out: %s/s"
@@ -481,17 +820,22 @@ msgstr "PALEIDŽIANT"
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted - press YELLOW for compressed RAM (zram)."
+"No external drive with a Linux file system (ext4, ...) is mounted - press "
+"YELLOW for compressed RAM (zram)."
 msgstr ""
 "Mainų sritis nerasta.\n"
-"Neprijungtas joks išorinis diskas su Linux failų sistema (ext4, ...) – GELTONAS: suspausta RAM (zram)."
+"Neprijungtas joks išorinis diskas su Linux failų sistema (ext4, ...) – "
+"GELTONAS: suspausta RAM (zram)."
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted. Connect a USB drive or hard disk and mount it in the image's drive settings."
+"No external drive with a Linux file system (ext4, ...) is mounted. Connect a "
+"USB drive or hard disk and mount it in the image's drive settings."
 msgstr ""
 "Mainų sritis nerasta.\n"
-"Neprijungtas joks išorinis diskas su Linux failų sistema (ext4, ...). Prijunkite USB diską arba kietąjį diską ir prijunkite jį atvaizdo diskų nustatymuose."
+"Neprijungtas joks išorinis diskas su Linux failų sistema (ext4, ...). "
+"Prijunkite USB diską arba kietąjį diską ir prijunkite jį atvaizdo diskų "
+"nustatymuose."
 
 #, python-format
 msgid "%s RAM"
@@ -555,6 +899,9 @@ msgstr "Pašalinti mainų failą ir atlaisvinti vietą diske"
 msgid "Create new swap file"
 msgstr "Sukurti naują mainų failą"
 
+msgid "Growth, history, restart the GUI"
+msgstr "Augimas, istorija, sąsajos paleidimas iš naujo"
+
 msgid "What this receiver supports"
 msgstr "Ką palaiko šis imtuvas"
 
@@ -617,17 +964,11 @@ msgstr "Ištrinti mainų failą?"
 msgid "%s (%s) will be deactivated and deleted."
 msgstr "%s (%s) bus išjungtas ir ištrintas."
 
-msgid "Restart GUI?"
-msgstr "Paleisti sąsają iš naujo?"
-
 msgid ""
 "The plugin is unloaded completely after restarting the GUI. Restart now?"
 msgstr ""
 "Įskiepis visiškai iškraunamas tik iš naujo paleidus sąsają. Paleisti iš "
 "naujo dabar?"
-
-msgid "Restart now"
-msgstr "Paleisti iš naujo dabar"
 
 msgid "Later"
 msgstr "Vėliau"
@@ -670,19 +1011,34 @@ msgstr "REKOMENDUOJAMA"
 msgid "FULL"
 msgstr "PILNA"
 
+#, python-format
+msgid "swap file %s"
+msgstr "swap failas %s"
+
+msgid "EXISTS"
+msgstr "YRA"
+
 msgid ""
 "Where should the swap file be stored?\n"
 "A hard disk or USB drive is best; internal flash wears out faster."
 msgstr ""
 "Kur laikyti mainų failą?\n"
-"Geriausia kietasis diskas arba USB diskas; vidinė „flash“ atmintis dėvisi greičiau."
+"Geriausia kietasis diskas arba USB diskas; vidinė „flash“ atmintis dėvisi "
+"greičiau."
 
 msgid ""
 "Where should the swap space be created?\n"
-"zram compresses memory inside the RAM; it can be combined with a swap file on a drive."
+"zram compresses memory inside the RAM; it can be combined with a swap file "
+"on a drive."
 msgstr ""
 "Kur sukurti mainų sritį?\n"
 "zram suspaudžia atmintį RAM viduje; jį galima derinti su mainų failu diske."
+
+#, python-format
+msgid ""
+"A drive marked %s already has a swap file; choosing it changes the size."
+msgstr ""
+"Diske, pažymėtame %s, jau yra swap failas; jį pasirinkus keičiamas dydis."
 
 msgid "Create swap file  1/2"
 msgstr "Mainų failo kūrimas  1/2"
@@ -722,11 +1078,14 @@ msgid "Use SD card?"
 msgstr "Naudoti SD kortelę?"
 
 msgid ""
-"Swapping writes to the card again and again, so SD cards wear out faster. A USB drive or hard disk is recommended.\n"
+"Swapping writes to the card again and again, so SD cards wear out faster. A "
+"USB drive or hard disk is recommended.\n"
 "If you use the card: a low swappiness (10-20) keeps the writes to a minimum."
 msgstr ""
-"Mainai vis iš naujo rašo į kortelę, todėl SD kortelės dėvisi greičiau. Rekomenduojamas USB diskas arba kietasis diskas.\n"
-"Jei naudojate kortelę: maža swappiness reikšmė (10-20) sumažina rašymą iki minimumo."
+"Mainai vis iš naujo rašo į kortelę, todėl SD kortelės dėvisi greičiau. "
+"Rekomenduojamas USB diskas arba kietasis diskas.\n"
+"Jei naudojate kortelę: maža swappiness reikšmė (10-20) sumažina rašymą iki "
+"minimumo."
 
 msgid "Use SD card anyway"
 msgstr "Vis tiek naudoti SD kortelę"
@@ -776,8 +1135,8 @@ msgid "%s already exists and is not a swap file. Please remove it first."
 msgstr "%s jau yra ir nėra mainų failas. Pirmiausia jį pašalinkite."
 
 msgid ""
-"The existing swap file is in use and there is not enough free RAM to replace"
-" it."
+"The existing swap file is in use and there is not enough free RAM to replace "
+"it."
 msgstr "Esamas mainų failas naudojamas, o laisvos RAM nepakanka jam pakeisti."
 
 #, python-format
@@ -858,10 +1217,12 @@ msgstr "Suspausta RAM (zram)  2/2"
 #, python-format
 msgid ""
 "Select the size of the compressed swap (RAM: %s).\n"
-"The memory is only used when data is actually swapped out; about half the RAM is a good value."
+"The memory is only used when data is actually swapped out; about half the "
+"RAM is a good value."
 msgstr ""
 "Pasirinkite suspaustų mainų dydį (RAM: %s).\n"
-"Atmintis naudojama tik tada, kai duomenys tikrai iškeliami; maždaug pusė RAM yra gera reikšmė."
+"Atmintis naudojama tik tada, kai duomenys tikrai iškeliami; maždaug pusė RAM "
+"yra gera reikšmė."
 
 #, python-format
 msgid ""
@@ -904,69 +1265,28 @@ msgid ""
 "startup."
 msgstr "Suspausti mainai RAM bus išjungti ir paleidžiant nebebus nustatomi."
 
-msgid "Check for updates"
-msgstr "Ieškoti atnaujinimų"
-
 #, python-format
-msgid "When the plugin is opened, it asks GitHub at most once a day whether a new version exists, and shows a hint at the top. Only your IP address is transmitted; nothing is installed automatically. Downloads: %s"
-msgstr "Atidarius papildinį, jis ne dažniau kaip kartą per dieną paklausia GitHub, ar yra nauja versija, ir viršuje parodo pranešimą. Perduodamas tik IP adresas; niekas neįdiegiama automatiškai. Atsisiuntimai: %s"
-
-#, python-format
-msgid "Update available: v%s"
-msgstr "Yra atnaujinimas: v%s"
-
-msgid "Check for updates?"
-msgstr "Ieškoti atnaujinimų?"
+msgid ""
+"enigma2 uses %(used)s of %(total)s (RAM + swap) and keeps growing. A restart "
+"of the GUI gives the memory back (about 20 seconds)."
+msgstr ""
+"enigma2 naudoja %(used)s iš %(total)s (RAM + mainai) ir toliau auga. Sąsajos "
+"paleidimas iš naujo atlaisvina atmintį (apie 20 sekundžių)."
 
 msgid ""
-"Simple Swap Manager can ask GitHub whether a new version is available. Only the IP address of this receiver is transmitted; nothing is installed automatically.\n"
-"This can be changed at any time in the settings."
+"Otherwise the GUI is restarted the next time the receiver is in standby."
 msgstr ""
-"Simple Swap Manager gali paklausti GitHub, ar yra nauja versija. Perduodamas tik šio imtuvo IP adresas; niekas neįdiegiama automatiškai.\n"
-"Tai galima bet kada pakeisti nustatymuose."
+"Kitu atveju sąsaja bus paleista iš naujo, kai imtuvas kitą kartą bus "
+"budėjimo režimu."
 
-msgid "Yes, check for updates"
-msgstr "Taip, ieškoti atnaujinimų"
+msgid "Restart GUI now"
+msgstr "Paleisti sąsają iš naujo dabar"
 
-msgid "At most once a day, when the plugin is opened"
-msgstr "Ne dažniau kaip kartą per dieną, atidarius papildinį"
+msgid "Recordings are not interrupted: you are asked first"
+msgstr "Įrašymai nenutraukiami: pirmiausia pateikiamas klausimas"
 
-msgid "No"
-msgstr "Ne"
+msgid "Asks again in six hours"
+msgstr "Vėl paklaus po šešių valandų"
 
-msgid "Can be switched on later in the settings"
-msgstr "Galima įjungti vėliau nustatymuose"
-
-msgid "EXISTS"
-msgstr "YRA"
-
-#, python-format
-msgid "swap file %s"
-msgstr "swap failas %s"
-
-#, python-format
-msgid "A drive marked %s already has a swap file; choosing it changes the size."
-msgstr "Diske, pažymėtame %s, jau yra swap failas; jį pasirinkus keičiamas dydis."
-
-msgid "Check for updates now"
-msgstr "Ieškoti atnaujinimų dabar"
-
-msgid "Check now"
-msgstr "Ieškoti dabar"
-
-msgid "Checking..."
-msgstr "Ieškoma..."
-
-msgid "Asks GitHub right away whether a new version is available, also when the automatic check is off. Only your IP address is transmitted; nothing is installed automatically."
-msgstr "Iš karto paklausia GitHub, ar yra nauja versija, net kai automatinė paieška išjungta. Perduodamas tik IP adresas; niekas neįdiegiama automatiškai."
-
-msgid "GitHub could not be reached. Please check the internet connection and try again later."
-msgstr "GitHub nepasiekiamas. Patikrinkite interneto ryšį ir bandykite vėliau."
-
-#, python-format
-msgid "Simple Swap Manager %(new)s is available (installed: %(old)s).\nDownload: %(url)s"
-msgstr "Galima Simple Swap Manager %(new)s (įdiegta: %(old)s).\nAtsisiuntimas: %(url)s"
-
-#, python-format
-msgid "Simple Swap Manager is up to date (v%s)."
-msgstr "Simple Swap Manager yra naujausias (v%s)."
+msgid "Memory almost full"
+msgstr "Atmintis beveik pilna"

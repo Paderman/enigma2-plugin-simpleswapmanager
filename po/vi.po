@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimpleSwapManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-04 01:43+0100\n"
+"POT-Creation-Date: 2026-12-19 05:01+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0000\n"
 "Last-Translator: Claude (AI translation, corrections welcome)\n"
 "Language-Team: vi\n"
@@ -22,11 +22,62 @@ msgstr "Plugin và menu thiết bị lưu trữ"
 msgid "Plugin browser only"
 msgstr "Chỉ trình duyệt plugin"
 
+msgid "Off"
+msgstr "Tắt"
+
+msgid "Warn only"
+msgstr "Chỉ cảnh báo"
+
+msgid "Warn, restart in standby"
+msgstr "Cảnh báo, khởi động lại khi chờ"
+
 msgid "Simple Swap Manager"
 msgstr "Simple Swap Manager"
 
 msgid "Create and manage swap files"
 msgstr "Tạo và quản lý tệp hoán đổi"
+
+msgid "OK  Select     EXIT  Back"
+msgstr "OK  Chọn     EXIT  Quay lại"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Cancel"
+msgstr "Hủy"
+
+msgid "OK  Refresh     ▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "‹ ›  Change     OK  Change / open     EXIT  Back"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Save"
+msgstr "Lưu"
+
+msgid "Settings"
+msgstr "Cài đặt"
+
+msgid "On"
+msgstr "Bật"
+
+msgid "Discard changes"
+msgstr ""
+
+msgid "Back to the settings"
+msgstr ""
+
+msgid "Save changes?"
+msgstr ""
+
+msgid "Some settings were changed."
+msgstr ""
 
 msgid "Hard disk"
 msgstr "Ổ cứng"
@@ -39,15 +90,6 @@ msgstr "Thẻ SD"
 
 msgid "Internal flash"
 msgstr "Flash trong"
-
-msgid "OK  Select     EXIT  Back"
-msgstr "OK  Chọn     EXIT  Quay lại"
-
-msgid "OK"
-msgstr "OK"
-
-msgid "Cancel"
-msgstr "Hủy"
 
 msgid ""
 "The zram device could not be created. This kernel probably does not support "
@@ -165,8 +207,8 @@ msgid ""
 "(counted since the plugin was installed). If it happens, a swap file - or a "
 "bigger one - helps."
 msgstr ""
-"Số lần RAM và vùng hoán đổi đầy khiến kernel phải tắt một chương trình (tính"
-" từ khi cài plugin). Nếu xảy ra, một tệp hoán đổi - hoặc tệp lớn hơn - sẽ "
+"Số lần RAM và vùng hoán đổi đầy khiến kernel phải tắt một chương trình (tính "
+"từ khi cài plugin). Nếu xảy ra, một tệp hoán đổi - hoặc tệp lớn hơn - sẽ "
 "giúp ích."
 
 msgid "Swap support"
@@ -255,14 +297,189 @@ msgstr "Kích thước trang"
 msgid "%d bytes"
 msgstr "%d byte"
 
+msgid "being measured (needs 6 hours)"
+msgstr "đang đo (cần 6 giờ)"
+
+msgid "not growing"
+msgstr "không tăng"
+
+#, python-format
+msgid "+%s per day"
+msgstr "+%s mỗi ngày"
+
+msgid "Restart GUI?"
+msgstr "Khởi động lại giao diện?"
+
+#, python-format
+msgid ""
+"enigma2 uses %s. A restart of the GUI gives this memory back; it takes about "
+"20 seconds. Running recordings are not interrupted: you are asked first."
+msgstr ""
+"enigma2 đang dùng %s. Khởi động lại giao diện sẽ giải phóng bộ nhớ này và "
+"mất khoảng 20 giây. Các bản ghi đang chạy không bị ngắt: sẽ có câu hỏi trước."
+
+msgid "Restart now"
+msgstr "Khởi động lại ngay"
+
+msgid "Memory of enigma2"
+msgstr "Bộ nhớ của enigma2"
+
+msgid "Restart GUI"
+msgstr "Khởi động lại giao diện"
+
+msgid "enigma2 now"
+msgstr "enigma2 hiện tại"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM + swap"
+msgstr "%(used)s  ·  %(pct)d %% của RAM + hoán đổi"
+
+msgid ""
+"Memory that enigma2 itself uses, in RAM and swapped out. It includes all "
+"plugins, the skin, the EPG and the players. Emptying caches does not make it "
+"smaller; only a restart of the GUI does."
+msgstr ""
+"Bộ nhớ mà chính enigma2 dùng, trong RAM và đã chuyển sang hoán đổi. Gồm mọi "
+"plugin, skin, EPG và trình phát. Xóa bộ đệm không làm nó nhỏ đi; chỉ khởi "
+"động lại giao diện mới làm được."
+
+msgid "Growth"
+msgstr "Mức tăng"
+
+msgid ""
+"Measured over the last two days since the GUI was started. A few MB per day "
+"are normal (EPG, pictures). If enigma2 grows by 50 MB or more every day, a "
+"part of it does not give memory back (a memory leak)."
+msgstr ""
+"Đo trong hai ngày gần nhất kể từ khi giao diện khởi động. Vài MB mỗi ngày là "
+"bình thường (EPG, hình ảnh). Nếu enigma2 tăng 50 MB trở lên mỗi ngày, một "
+"phần của nó không trả lại bộ nhớ (rò rỉ bộ nhớ)."
+
+#, python-format
+msgid "reached in about %d days"
+msgstr "đạt tới sau khoảng %d ngày"
+
+msgid "Limit"
+msgstr "Giới hạn"
+
+msgid ""
+"When enigma2 uses more than this share of RAM + swap, the memory watch "
+"becomes active. Can be changed in the settings."
+msgstr ""
+"Khi enigma2 dùng nhiều hơn tỷ lệ này của RAM + hoán đổi, bộ giám sát bộ nhớ "
+"sẽ hoạt động. Có thể đổi trong cài đặt."
+
+msgid "Memory watch"
+msgstr "Giám sát bộ nhớ"
+
+msgid ""
+"Warn only: a message suggests restarting the GUI.\n"
+"Warn, restart in standby: in addition, the GUI is restarted automatically "
+"after ten minutes in standby, never during a recording or shortly before a "
+"timer. Afterwards the receiver goes back to standby."
+msgstr ""
+"Chỉ cảnh báo: một thông báo đề nghị khởi động lại giao diện.\n"
+"Cảnh báo, khởi động lại khi chờ: ngoài ra giao diện được tự động khởi động "
+"lại sau mười phút ở chế độ chờ, không bao giờ khi đang ghi hoặc ngay trước "
+"hẹn giờ. Sau đó đầu thu trở lại chế độ chờ."
+
+msgid "no files"
+msgstr "không có tệp"
+
+msgid "Files in RAM (tmpfs)"
+msgstr "Tệp trong RAM (tmpfs)"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM"
+msgstr "%(used)s  ·  %(pct)d %% RAM"
+
+msgid ""
+"Files in /tmp and other file systems in RAM (tmpfs) use memory like programs "
+"do. A restart of the GUI does not free it, only deleting the files or "
+"restarting the receiver. Plugins may still need them, so nothing is deleted "
+"automatically."
+msgstr "Tệp trong /tmp và các hệ thống tệp khác trong RAM (tmpfs) chiếm bộ nhớ giống như chương trình. Khởi động lại giao diện không giải phóng được, chỉ xóa tệp hoặc khởi động lại đầu thu mới được. Plugin có thể vẫn cần chúng, vì vậy không có gì bị xóa tự động."
+
+#, python-format
+msgid "Largest: %s"
+msgstr "Lớn nhất: %s"
+
+msgid "Memory log"
+msgstr "Nhật ký bộ nhớ"
+
+msgid "off"
+msgstr "tắt"
+
+msgid ""
+"Without the log, growth and history cannot be shown. It can be switched on "
+"in the settings."
+msgstr ""
+"Không có nhật ký thì không thể hiển thị mức tăng và lịch sử. Có thể bật "
+"trong cài đặt."
+
+msgid ""
+"How much enigma2 grew while the receiver was doing this (last 7 days). If it "
+"grows mainly during one activity, the cause is there - for IPTV, for "
+"example, the player for streams."
+msgstr ""
+"enigma2 đã tăng bao nhiêu trong khi đầu thu làm việc này (7 ngày gần nhất). "
+"Nếu nó tăng chủ yếu trong một hoạt động, nguyên nhân nằm ở đó – với IPTV, ví "
+"dụ, là trình phát luồng."
+
+msgid "While watching IPTV"
+msgstr "Khi xem IPTV"
+
+msgid "While watching TV"
+msgstr "Khi xem TV"
+
+msgid "During media playback"
+msgstr "Khi phát đa phương tiện"
+
+msgid "In standby"
+msgstr "Ở chế độ chờ"
+
+msgid "Other"
+msgstr "Khác"
+
+#, python-format
+msgid "%(kb)s in %(hours)d h"
+msgstr "%(kb)s trong %(hours)d giờ"
+
+msgid "automatically"
+msgstr "tự động"
+
+msgid "from the plugin"
+msgstr "từ plugin"
+
+msgid "Last GUI restart"
+msgstr "Lần khởi động lại giao diện gần nhất"
+
+#, python-format
+msgid ""
+"Last restart of the GUI by the memory watch or from the plugin. enigma2 used "
+"%s before."
+msgstr ""
+"Lần khởi động lại giao diện gần nhất bởi bộ giám sát bộ nhớ hoặc từ plugin. "
+"Trước đó enigma2 dùng %s."
+
+msgid ""
+"Lowest and highest value of enigma2 on that day. After a restart of the GUI "
+"it starts low again."
+msgstr ""
+"Giá trị thấp nhất và cao nhất của enigma2 trong ngày đó. Sau khi khởi động "
+"lại giao diện, nó lại bắt đầu ở mức thấp."
+
+msgid "History"
+msgstr "Lịch sử"
+
+msgid "first value in 30 minutes"
+msgstr "giá trị đầu tiên sau 30 phút"
+
+msgid "The memory watch writes one value every 30 minutes and keeps one week."
+msgstr "Bộ giám sát bộ nhớ ghi một giá trị mỗi 30 phút và giữ một tuần."
+
 msgid "Simple Swap Manager settings"
 msgstr "Cài đặt Simple Swap Manager"
-
-msgid "Save"
-msgstr "Lưu"
-
-msgid "Off"
-msgstr "Tắt"
 
 msgid "Swap file at startup"
 msgstr "Tệp hoán đổi khi khởi động"
@@ -295,11 +512,11 @@ msgstr "Nén zram"
 
 msgid ""
 "Compression algorithm for the compressed RAM swap. lz4 is fastest, zstd "
-"compresses best but needs more CPU. A change takes effect the next time zram"
-" is set up."
+"compresses best but needs more CPU. A change takes effect the next time zram "
+"is set up."
 msgstr ""
-"Thuật toán nén cho hoán đổi RAM nén. lz4 nhanh nhất, zstd nén tốt nhất nhưng"
-" tốn CPU hơn. Thay đổi có hiệu lực ở lần thiết lập zram tiếp theo."
+"Thuật toán nén cho hoán đổi RAM nén. lz4 nhanh nhất, zstd nén tốt nhất nhưng "
+"tốn CPU hơn. Thay đổi có hiệu lực ở lần thiết lập zram tiếp theo."
 
 msgid "zram at startup"
 msgstr "zram khi khởi động"
@@ -308,8 +525,82 @@ msgstr "zram khi khởi động"
 msgid "Set up the compressed RAM swap (%s) every time the receiver starts."
 msgstr "Thiết lập hoán đổi RAM nén (%s) mỗi khi đầu thu khởi động."
 
-msgid "On"
-msgstr "Bật"
+msgid ""
+"Watches the memory of enigma2 itself. If it keeps growing, RAM and swap fill "
+"up over days until the kernel ends programs; only a restart of the GUI gives "
+"the memory back."
+msgstr ""
+"Giám sát bộ nhớ của chính enigma2. Nếu nó tăng liên tục, RAM và hoán đổi sẽ "
+"đầy trong vài ngày cho đến khi nhân hệ thống phải tắt chương trình; chỉ khởi "
+"động lại giao diện mới trả lại bộ nhớ."
+
+msgid ""
+"Warn, restart in standby: restarts the GUI after ten minutes in standby, "
+"never during a recording or shortly before a timer."
+msgstr ""
+"Cảnh báo, khởi động lại khi chờ: khởi động lại giao diện sau mười phút ở chế "
+"độ chờ, không bao giờ khi đang ghi hoặc ngay trước hẹn giờ."
+
+msgid "Limit for enigma2"
+msgstr "Giới hạn cho enigma2"
+
+#, python-format
+msgid ""
+"The memory watch becomes active when enigma2 uses more than this share of "
+"RAM + swap (%s). Without a swap file, the limit is reached sooner."
+msgstr ""
+"Bộ giám sát bộ nhớ hoạt động khi enigma2 dùng nhiều hơn tỷ lệ này của RAM + "
+"hoán đổi (%s). Không có tệp hoán đổi thì giới hạn đạt tới sớm hơn."
+
+#, python-format
+msgid ""
+"Writes the memory of enigma2 every 30 minutes into a small file (%s, one "
+"week). It shows how fast enigma2 grows and during which activity - this "
+"helps to find the cause."
+msgstr ""
+"Ghi bộ nhớ của enigma2 mỗi 30 phút vào một tệp nhỏ (%s, một tuần). Từ đó "
+"thấy enigma2 tăng nhanh thế nào và trong hoạt động nào – giúp tìm ra nguyên "
+"nhân."
+
+msgid ""
+"Shows how much memory enigma2 uses, how fast it grows and while doing what. "
+"A restart of the GUI is possible there. Press OK to open."
+msgstr ""
+"Hiển thị enigma2 dùng bao nhiêu bộ nhớ, tăng nhanh thế nào và khi làm gì. "
+"Cũng có thể khởi động lại giao diện ở đó. Nhấn OK để mở."
+
+msgid "Open"
+msgstr "Mở"
+
+msgid "Check for updates"
+msgstr "Kiểm tra cập nhật"
+
+#, python-format
+msgid ""
+"When the plugin is opened, it asks GitHub at most once a day whether a new "
+"version exists, and shows a hint at the top. Only your IP address is "
+"transmitted; nothing is installed automatically. Downloads: %s"
+msgstr ""
+"Khi mở plugin, plugin hỏi GitHub tối đa mỗi ngày một lần xem có phiên bản "
+"mới không và hiển thị thông báo ở phía trên. Chỉ địa chỉ IP được gửi đi; "
+"không có gì được cài đặt tự động. Tải về: %s"
+
+msgid "Check for updates now"
+msgstr "Kiểm tra cập nhật ngay"
+
+msgid ""
+"Asks GitHub right away whether a new version is available, also when the "
+"automatic check is off. Only your IP address is transmitted; nothing is "
+"installed automatically."
+msgstr ""
+"Hỏi GitHub ngay xem có phiên bản mới không, kể cả khi đã tắt kiểm tra tự "
+"động. Chỉ địa chỉ IP được gửi đi; không có gì được cài đặt tự động."
+
+msgid "Check now"
+msgstr "Kiểm tra ngay"
+
+msgid "Checking..."
+msgstr "Đang kiểm tra..."
 
 msgid "Show plugin in"
 msgstr "Hiển thị plugin trong"
@@ -328,9 +619,6 @@ msgstr ""
 "Hiển thị những gì đầu thu này hỗ trợ: kernel, zram, zswap và ổ đĩa. Nhấn OK "
 "để mở."
 
-msgid "Open"
-msgstr "Mở"
-
 msgid "Uninstall plugin..."
 msgstr "Gỡ cài đặt plugin..."
 
@@ -343,6 +631,28 @@ msgstr ""
 
 msgid "Uninstall"
 msgstr "Gỡ cài đặt"
+
+msgid ""
+"GitHub could not be reached. Please check the internet connection and try "
+"again later."
+msgstr ""
+"Không thể kết nối GitHub. Hãy kiểm tra kết nối Internet và thử lại sau."
+
+#, python-format
+msgid "Update available: v%s"
+msgstr "Có bản cập nhật: v%s"
+
+#, python-format
+msgid ""
+"Simple Swap Manager %(new)s is available (installed: %(old)s).\n"
+"Download: %(url)s"
+msgstr ""
+"Đã có Simple Swap Manager %(new)s (đã cài: %(old)s).\n"
+"Tải về: %(url)s"
+
+#, python-format
+msgid "Simple Swap Manager is up to date (v%s)."
+msgstr "Simple Swap Manager đã là bản mới nhất (v%s)."
 
 msgid "Uninstall Simple Swap Manager"
 msgstr "Gỡ cài đặt Simple Swap Manager"
@@ -374,8 +684,8 @@ msgstr "Không đủ bộ nhớ trống"
 
 #, python-format
 msgid ""
-"%s are currently stored in this swap space, but there is not enough free RAM"
-" to take it back. Close some plugins or restart the GUI first."
+"%s are currently stored in this swap space, but there is not enough free RAM "
+"to take it back. Close some plugins or restart the GUI first."
 msgstr ""
 "Vùng hoán đổi này hiện đang chứa %s, nhưng không đủ RAM trống để lấy lại. "
 "Hãy đóng bớt plugin hoặc khởi động lại giao diện trước."
@@ -398,6 +708,9 @@ msgstr "Hoán đổi"
 msgid "Total"
 msgstr "Tổng"
 
+msgid "Enigma2"
+msgstr "Enigma2"
+
 msgid "CPU"
 msgstr "CPU"
 
@@ -417,12 +730,34 @@ msgstr "OK  Tùy chọn     MENU  Cài đặt     INFO  Thông tin     EXIT  Đ�
 msgid "Create"
 msgstr "Tạo"
 
-msgid "Settings"
-msgstr "Cài đặt"
-
 #, python-format
 msgid "Out of memory %d times since start - INFO for details"
 msgstr "Hết bộ nhớ %d lần từ khi khởi động - xem chi tiết bằng INFO"
+
+msgid "Yes, check for updates"
+msgstr "Có, kiểm tra cập nhật"
+
+msgid "At most once a day, when the plugin is opened"
+msgstr "Tối đa mỗi ngày một lần, khi mở plugin"
+
+msgid "No"
+msgstr "Không"
+
+msgid "Can be switched on later in the settings"
+msgstr "Có thể bật sau trong phần cài đặt"
+
+msgid "Check for updates?"
+msgstr "Kiểm tra cập nhật?"
+
+msgid ""
+"Simple Swap Manager can ask GitHub whether a new version is available. Only "
+"the IP address of this receiver is transmitted; nothing is installed "
+"automatically.\n"
+"This can be changed at any time in the settings."
+msgstr ""
+"Simple Swap Manager có thể hỏi GitHub xem có phiên bản mới không. Chỉ địa "
+"chỉ IP của đầu thu này được gửi đi; không có gì được cài đặt tự động.\n"
+"Có thể thay đổi bất cứ lúc nào trong phần cài đặt."
 
 #, python-format
 msgid "%s of %s used"
@@ -445,6 +780,10 @@ msgstr "Khởi động: tắt"
 #, python-format
 msgid "zram: %s"
 msgstr "zram: %s"
+
+#, python-format
+msgid "limit %s"
+msgstr "giới hạn %s"
 
 #, python-format
 msgid "Swap in: %s/s, out: %s/s"
@@ -475,17 +814,21 @@ msgstr "KHỞI ĐỘNG"
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted - press YELLOW for compressed RAM (zram)."
+"No external drive with a Linux file system (ext4, ...) is mounted - press "
+"YELLOW for compressed RAM (zram)."
 msgstr ""
 "Không tìm thấy vùng hoán đổi.\n"
-"Không có ổ ngoài dùng hệ thống tệp Linux (ext4, ...) - nhấn VÀNG để dùng RAM nén (zram)."
+"Không có ổ ngoài dùng hệ thống tệp Linux (ext4, ...) - nhấn VÀNG để dùng RAM "
+"nén (zram)."
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted. Connect a USB drive or hard disk and mount it in the image's drive settings."
+"No external drive with a Linux file system (ext4, ...) is mounted. Connect a "
+"USB drive or hard disk and mount it in the image's drive settings."
 msgstr ""
 "Không tìm thấy vùng hoán đổi.\n"
-"Không có ổ ngoài dùng hệ thống tệp Linux (ext4, ...) được gắn. Hãy cắm ổ USB hoặc ổ cứng và gắn nó trong cài đặt ổ đĩa của image."
+"Không có ổ ngoài dùng hệ thống tệp Linux (ext4, ...) được gắn. Hãy cắm ổ USB "
+"hoặc ổ cứng và gắn nó trong cài đặt ổ đĩa của image."
 
 #, python-format
 msgid "%s RAM"
@@ -549,6 +892,9 @@ msgstr "Xóa tệp hoán đổi và giải phóng dung lượng đĩa"
 msgid "Create new swap file"
 msgstr "Tạo tệp hoán đổi mới"
 
+msgid "Growth, history, restart the GUI"
+msgstr "Mức tăng, lịch sử, khởi động lại giao diện"
+
 msgid "What this receiver supports"
 msgstr "Đầu thu này hỗ trợ những gì"
 
@@ -611,17 +957,11 @@ msgstr "Xóa tệp hoán đổi?"
 msgid "%s (%s) will be deactivated and deleted."
 msgstr "%s (%s) sẽ bị tắt và xóa."
 
-msgid "Restart GUI?"
-msgstr "Khởi động lại giao diện?"
-
 msgid ""
 "The plugin is unloaded completely after restarting the GUI. Restart now?"
 msgstr ""
 "Plugin chỉ được dỡ hoàn toàn sau khi khởi động lại giao diện. Khởi động lại "
 "ngay?"
-
-msgid "Restart now"
-msgstr "Khởi động lại ngay"
 
 msgid "Later"
 msgstr "Để sau"
@@ -664,6 +1004,13 @@ msgstr "KHUYÊN DÙNG"
 msgid "FULL"
 msgstr "ĐẦY"
 
+#, python-format
+msgid "swap file %s"
+msgstr "tệp swap %s"
+
+msgid "EXISTS"
+msgstr "ĐÃ CÓ"
+
 msgid ""
 "Where should the swap file be stored?\n"
 "A hard disk or USB drive is best; internal flash wears out faster."
@@ -673,10 +1020,16 @@ msgstr ""
 
 msgid ""
 "Where should the swap space be created?\n"
-"zram compresses memory inside the RAM; it can be combined with a swap file on a drive."
+"zram compresses memory inside the RAM; it can be combined with a swap file "
+"on a drive."
 msgstr ""
 "Tạo vùng hoán đổi ở đâu?\n"
 "zram nén bộ nhớ ngay trong RAM; có thể kết hợp với tệp hoán đổi trên ổ đĩa."
+
+#, python-format
+msgid ""
+"A drive marked %s already has a swap file; choosing it changes the size."
+msgstr "Ổ đĩa có nhãn %s đã có tệp swap; chọn ổ đó sẽ thay đổi kích thước."
 
 msgid "Create swap file  1/2"
 msgstr "Tạo tệp hoán đổi  1/2"
@@ -715,10 +1068,12 @@ msgid "Use SD card?"
 msgstr "Dùng thẻ SD?"
 
 msgid ""
-"Swapping writes to the card again and again, so SD cards wear out faster. A USB drive or hard disk is recommended.\n"
+"Swapping writes to the card again and again, so SD cards wear out faster. A "
+"USB drive or hard disk is recommended.\n"
 "If you use the card: a low swappiness (10-20) keeps the writes to a minimum."
 msgstr ""
-"Hoán đổi ghi lên thẻ liên tục, nên thẻ SD nhanh hao mòn hơn. Nên dùng ổ USB hoặc ổ cứng.\n"
+"Hoán đổi ghi lên thẻ liên tục, nên thẻ SD nhanh hao mòn hơn. Nên dùng ổ USB "
+"hoặc ổ cứng.\n"
 "Nếu dùng thẻ: swappiness thấp (10-20) giúp giảm ghi xuống mức tối thiểu."
 
 msgid "Use SD card anyway"
@@ -769,10 +1124,9 @@ msgid "%s already exists and is not a swap file. Please remove it first."
 msgstr "%s đã tồn tại và không phải là tệp hoán đổi. Vui lòng xóa nó trước."
 
 msgid ""
-"The existing swap file is in use and there is not enough free RAM to replace"
-" it."
-msgstr ""
-"Tệp hoán đổi hiện có đang được dùng và không đủ RAM trống để thay thế."
+"The existing swap file is in use and there is not enough free RAM to replace "
+"it."
+msgstr "Tệp hoán đổi hiện có đang được dùng và không đủ RAM trống để thay thế."
 
 #, python-format
 msgid "%s will be recreated with %s instead of %s."
@@ -832,8 +1186,7 @@ msgid ""
 "The swappiness is %d. With 10, the receiver swaps out less often and writes "
 "less to the card."
 msgstr ""
-"Swappiness đang là %d. Với 10, đầu thu ít hoán đổi hơn và ghi ít hơn lên "
-"thẻ."
+"Swappiness đang là %d. Với 10, đầu thu ít hoán đổi hơn và ghi ít hơn lên thẻ."
 
 msgid "Set swappiness to 10"
 msgstr "Đặt swappiness là 10"
@@ -852,10 +1205,12 @@ msgstr "RAM nén (zram)  2/2"
 #, python-format
 msgid ""
 "Select the size of the compressed swap (RAM: %s).\n"
-"The memory is only used when data is actually swapped out; about half the RAM is a good value."
+"The memory is only used when data is actually swapped out; about half the "
+"RAM is a good value."
 msgstr ""
 "Chọn kích thước hoán đổi nén (RAM: %s).\n"
-"Bộ nhớ chỉ được dùng khi dữ liệu thực sự bị hoán đổi; khoảng một nửa RAM là giá trị tốt."
+"Bộ nhớ chỉ được dùng khi dữ liệu thực sự bị hoán đổi; khoảng một nửa RAM là "
+"giá trị tốt."
 
 #, python-format
 msgid ""
@@ -898,69 +1253,27 @@ msgid ""
 "startup."
 msgstr "Hoán đổi RAM nén sẽ bị tắt và không còn được thiết lập khi khởi động."
 
-msgid "Check for updates"
-msgstr "Kiểm tra cập nhật"
-
 #, python-format
-msgid "When the plugin is opened, it asks GitHub at most once a day whether a new version exists, and shows a hint at the top. Only your IP address is transmitted; nothing is installed automatically. Downloads: %s"
-msgstr "Khi mở plugin, plugin hỏi GitHub tối đa mỗi ngày một lần xem có phiên bản mới không và hiển thị thông báo ở phía trên. Chỉ địa chỉ IP được gửi đi; không có gì được cài đặt tự động. Tải về: %s"
-
-#, python-format
-msgid "Update available: v%s"
-msgstr "Có bản cập nhật: v%s"
-
-msgid "Check for updates?"
-msgstr "Kiểm tra cập nhật?"
+msgid ""
+"enigma2 uses %(used)s of %(total)s (RAM + swap) and keeps growing. A restart "
+"of the GUI gives the memory back (about 20 seconds)."
+msgstr ""
+"enigma2 dùng %(used)s trên %(total)s (RAM + hoán đổi) và vẫn tiếp tục tăng. "
+"Khởi động lại giao diện sẽ giải phóng bộ nhớ (khoảng 20 giây)."
 
 msgid ""
-"Simple Swap Manager can ask GitHub whether a new version is available. Only the IP address of this receiver is transmitted; nothing is installed automatically.\n"
-"This can be changed at any time in the settings."
+"Otherwise the GUI is restarted the next time the receiver is in standby."
 msgstr ""
-"Simple Swap Manager có thể hỏi GitHub xem có phiên bản mới không. Chỉ địa chỉ IP của đầu thu này được gửi đi; không có gì được cài đặt tự động.\n"
-"Có thể thay đổi bất cứ lúc nào trong phần cài đặt."
+"Nếu không, giao diện sẽ được khởi động lại vào lần tới đầu thu ở chế độ chờ."
 
-msgid "Yes, check for updates"
-msgstr "Có, kiểm tra cập nhật"
+msgid "Restart GUI now"
+msgstr "Khởi động lại giao diện ngay"
 
-msgid "At most once a day, when the plugin is opened"
-msgstr "Tối đa mỗi ngày một lần, khi mở plugin"
+msgid "Recordings are not interrupted: you are asked first"
+msgstr "Bản ghi không bị ngắt: sẽ có câu hỏi trước"
 
-msgid "No"
-msgstr "Không"
+msgid "Asks again in six hours"
+msgstr "Hỏi lại sau sáu giờ"
 
-msgid "Can be switched on later in the settings"
-msgstr "Có thể bật sau trong phần cài đặt"
-
-msgid "EXISTS"
-msgstr "ĐÃ CÓ"
-
-#, python-format
-msgid "swap file %s"
-msgstr "tệp swap %s"
-
-#, python-format
-msgid "A drive marked %s already has a swap file; choosing it changes the size."
-msgstr "Ổ đĩa có nhãn %s đã có tệp swap; chọn ổ đó sẽ thay đổi kích thước."
-
-msgid "Check for updates now"
-msgstr "Kiểm tra cập nhật ngay"
-
-msgid "Check now"
-msgstr "Kiểm tra ngay"
-
-msgid "Checking..."
-msgstr "Đang kiểm tra..."
-
-msgid "Asks GitHub right away whether a new version is available, also when the automatic check is off. Only your IP address is transmitted; nothing is installed automatically."
-msgstr "Hỏi GitHub ngay xem có phiên bản mới không, kể cả khi đã tắt kiểm tra tự động. Chỉ địa chỉ IP được gửi đi; không có gì được cài đặt tự động."
-
-msgid "GitHub could not be reached. Please check the internet connection and try again later."
-msgstr "Không thể kết nối GitHub. Hãy kiểm tra kết nối Internet và thử lại sau."
-
-#, python-format
-msgid "Simple Swap Manager %(new)s is available (installed: %(old)s).\nDownload: %(url)s"
-msgstr "Đã có Simple Swap Manager %(new)s (đã cài: %(old)s).\nTải về: %(url)s"
-
-#, python-format
-msgid "Simple Swap Manager is up to date (v%s)."
-msgstr "Simple Swap Manager đã là bản mới nhất (v%s)."
+msgid "Memory almost full"
+msgstr "Bộ nhớ gần đầy"

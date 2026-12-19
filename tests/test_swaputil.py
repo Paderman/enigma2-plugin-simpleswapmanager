@@ -334,5 +334,102 @@ class UpdateCheckTest(unittest.TestCase):
 		self.assertIsNone(swaputil.fetch_latest_version("1.0.0", timeout=1, url="http://127.0.0.1:9/"))
 
 
+class MemoryWatch(unittest.TestCase):
+
+	def test_process_memory(self):
+		status = "Name:\tenigma2\nVmPeak:\t  785832 kB\nVmRSS:\t  437656 kB\nVmSwap:\t    1024 kB\n"
+		with FakeSys({"/proc/self/status": status}):
+			self.assertEqual(swaputil.process_memory(), (437656, 1024))
+		with FakeSys({"/proc/1/status": "Name:\tkthreadd\n"}):  # kernel threads have no VmRSS
+			self.assertEqual(swaputil.process_memory(1), (0, 0))
+
+	def test_parse_log(self):
+		text = (swaputil.memlog_sample(2000, 7, 300000, "i") + "garbage\n"
+			+ swaputil.memlog_event(1500, "auto", 900000) + swaputil.memlog_sample(1000, 7, 200000, "x"))
+		samples, events = swaputil.parse_memlog(text)
+		self.assertEqual([s["time"] for s in samples], [1000, 2000])
+		self.assertEqual(samples[0]["state"], "-")  # unknown state
+		self.assertEqual(events, [{"time": 1500, "kind": "auto", "kb": 900000}])
+
+	def test_append_trims_old_lines(self):
+		import tempfile
+		d = tempfile.mkdtemp()
+		path = os.path.join(d, "mem")
+		now = 100 * 86400
+		with open(path, "w") as f:
+			for i in range(swaputil.MEMLOG_MAX_LINES):
+				f.write(swaputil.memlog_sample(now - 30 * 86400 + i, 1, 1000, "t"))  # a month old
+		swaputil.append_memlog(swaputil.memlog_sample(now, 2, 5000, "s"), path, now=now)
+		samples, events = swaputil.read_memlog(path)
+		self.assertEqual(len(samples), 1)
+		self.assertEqual(samples[0]["pid"], 2)
+		os.remove(path)
+		os.rmdir(d)
+
+	def samples(self, pid, start, step, kbs, state="t"):
+		return [{"time": start + i * step, "pid": pid, "kb": kb, "state": state} for i, kb in enumerate(kbs)]
+
+	def test_growth_per_day(self):
+		hour = 3600
+		s = self.samples(5, 0, hour, [100000 + i * 1000 for i in range(13)])  # +1 MB per hour
+		self.assertAlmostEqual(swaputil.growth_per_day(s, 5, now=12 * hour), 24000, places=3)
+		self.assertIsNone(swaputil.growth_per_day(s, 6, now=12 * hour))  # other enigma2 (restarted)
+		self.assertIsNone(swaputil.growth_per_day(s[:5], 5, now=4 * hour))  # only four hours
+
+	def test_growth_by_state(self):
+		half = swaputil.MEMLOG_INTERVAL
+		s = self.samples(1, 0, half, [100, 200, 300], "i") + self.samples(1, 3 * half, half, [300, 300], "s")
+		s += self.samples(2, 10 * half, half, [50, 60], "t")  # new enigma2: no step from 300 to 50
+		g = swaputil.growth_by_state(s)
+		self.assertEqual(g["i"], (200, 2 * half))
+		self.assertEqual(g["s"], (0, 2 * half))
+		self.assertEqual(g["t"], (10, half))
+
+	def test_tmpfs_mounts(self):
+		import tempfile
+		d = tempfile.mkdtemp()
+		mounts = ("tmpfs %s tmpfs rw 0 0\ntmpfs %s tmpfs rw 0 0\n/dev/sda1 /media/hdd ext4 rw 0 0\n"
+			"none /missing tmpfs rw 0 0\n") % (d, d)
+		with FakeSys({"/proc/mounts": mounts}):
+			self.assertEqual(swaputil.tmpfs_mounts(), [d])  # each file system once, ext4 and missing left out
+		os.rmdir(d)
+
+	def test_largest_files(self):
+		import tempfile
+		d = tempfile.mkdtemp()
+		os.mkdir(os.path.join(d, "sub"))
+		for name, kb in (("a.log", 3), ("sub/b.jpg", 40), ("c", 10), ("d", 1)):
+			with open(os.path.join(d, name), "wb") as f:
+				f.write(b"x" * kb * 1024)
+		os.symlink(os.path.join(d, "sub", "b.jpg"), os.path.join(d, "link"))  # not counted twice
+		top = swaputil.largest_files([d], count=2)
+		self.assertEqual(top, [(os.path.join(d, "sub", "b.jpg"), 40), (os.path.join(d, "c"), 10)])
+		self.assertLessEqual(len(swaputil.largest_files([d], count=9, max_files=2)), 2)  # stops early on huge trees
+		self.assertGreaterEqual(swaputil.tmpfs_used_kb([d]), 0)
+		import shutil
+		shutil.rmtree(d)
+
+	def test_days_until(self):
+		self.assertEqual(swaputil.days_until(400, 1000, 100), 6)
+		self.assertIsNone(swaputil.days_until(400, 1000, -5))
+		self.assertIsNone(swaputil.days_until(1200, 1000, 100))
+
+	def test_guard(self):
+		g = swaputil.guard_decision
+		day = 86400
+		now = 10 * day
+		standby = swaputil.GUARD_STANDBY_MIN
+		self.assertIsNone(g("auto", 500, 1000, 60, None, False, now))  # below the limit
+		self.assertIsNone(g("off", 900, 1000, 60, None, False, now))
+		self.assertEqual(g("warn", 600, 1000, 60, None, False, now), "warn")
+		self.assertIsNone(g("warn", 900, 1000, 60, None, False, now, last_warn=now - 3600))  # warned recently
+		self.assertIsNone(g("warn", 900, 1000, 60, standby, False, now))  # warn mode: never restart
+		self.assertEqual(g("auto", 900, 1000, 60, None, False, now), "warn")  # in use: only warn
+		self.assertEqual(g("auto", 900, 1000, 60, standby, False, now), "restart")
+		self.assertIsNone(g("auto", 900, 1000, 60, standby - 1, False, now))  # standby just started
+		self.assertIsNone(g("auto", 900, 1000, 60, standby, True, now))  # recording or timer
+		self.assertIsNone(g("auto", 900, 1000, 60, standby, False, now, last_restart=now - 3600))
+
+
 if __name__ == "__main__":
 	unittest.main()

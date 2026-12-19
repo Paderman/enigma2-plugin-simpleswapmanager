@@ -36,6 +36,19 @@ A modern, easy to use swap file manager for Enigma2 receivers
   (OOM killer) – so you can see whether a swap file is needed at all, or whether it already saved
   the receiver. The kernel log forgets old lines, so the plugin keeps a small history
   (`/etc/enigma2/simpleswapmanager.oom`); the dashboard reports kills since the last start
+- **Memory watch** for enigma2 itself: if enigma2 keeps growing over days (a memory leak in the GUI,
+  a player or a plugin), RAM and swap fill up until the kernel ends programs. Emptying caches does not
+  help – the memory belongs to the enigma2 process, only a restart of the GUI gives it back. The watch:
+  - shows an *Enigma2* row on the main screen (RAM + swapped out) with a mark at the limit and the
+    growth per day
+  - warns from an adjustable limit (50–80 % of RAM + swap, default 60 %) and offers to restart the GUI
+  - can restart the GUI automatically – **only in standby** (after ten minutes), never during a
+    recording, a stream or shortly before a timer; afterwards the receiver goes back to standby
+  - writes one value every 30 minutes into a small log (`/etc/enigma2/simpleswapmanager.mem`, one
+    week) and shows under *Memory of enigma2* (OK menu or settings) **during which activity** enigma2
+    grows (IPTV, TV, media playback, standby) – this narrows down the cause
+  - also shows **files in RAM** there (`/tmp` and other tmpfs): they use memory that a GUI restart
+    does not free – with the share of the RAM and the largest files (nothing is deleted)
 - Safe by design:
   - all long running work is asynchronous, the GUI never blocks
   - `dd` runs with `nice` and `O_DIRECT`, so the page cache is not flooded
@@ -181,7 +194,9 @@ cp CONTROL/i18n/de.sh CONTROL/i18n/is.sh   # rename msg_de -> msg_is
 src/SimpleSwapManager/
   __init__.py    gettext setup
   plugin.py      plugin descriptors, config, startup activation
-  ui.py          screens (main, wizard, progress, settings, system info)
+  ui.py          screens (main, wizard, progress, settings, system info, memory of enigma2)
+  memguard.py    memory watch (runs in the background inside enigma2: measure, log, warn, restart in standby)
+  pmstyle.py     shared look of the author's Enigma2 plugins (colours, lists, dialogs) - copy, do not edit here
   swaputil.py    system helpers (no enigma2 imports, testable anywhere)
   plugin.png
 po/              translations

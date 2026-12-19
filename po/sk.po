@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimpleSwapManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-04 01:43+0100\n"
+"POT-Creation-Date: 2026-12-19 05:01+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0000\n"
 "Last-Translator: Claude (AI translation, corrections welcome)\n"
 "Language-Team: sk\n"
@@ -22,11 +22,62 @@ msgstr "Pluginy a ponuka úložísk"
 msgid "Plugin browser only"
 msgstr "Iba prehliadač pluginov"
 
+msgid "Off"
+msgstr "Vyp."
+
+msgid "Warn only"
+msgstr "Iba varovať"
+
+msgid "Warn, restart in standby"
+msgstr "Varovať, reštart v pohotovosti"
+
 msgid "Simple Swap Manager"
 msgstr "Simple Swap Manager"
 
 msgid "Create and manage swap files"
 msgstr "Vytváranie a správa odkladacích súborov"
+
+msgid "OK  Select     EXIT  Back"
+msgstr "OK  Vybrať     EXIT  Späť"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Cancel"
+msgstr "Zrušiť"
+
+msgid "OK  Refresh     ▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "▲▼  Scroll     EXIT  Close"
+msgstr ""
+
+msgid "‹ ›  Change     OK  Change / open     EXIT  Back"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Save"
+msgstr "Uložiť"
+
+msgid "Settings"
+msgstr "Nastavenia"
+
+msgid "On"
+msgstr "Zap."
+
+msgid "Discard changes"
+msgstr ""
+
+msgid "Back to the settings"
+msgstr ""
+
+msgid "Save changes?"
+msgstr ""
+
+msgid "Some settings were changed."
+msgstr ""
 
 msgid "Hard disk"
 msgstr "Pevný disk"
@@ -39,15 +90,6 @@ msgstr "SD karta"
 
 msgid "Internal flash"
 msgstr "Interný flash"
-
-msgid "OK  Select     EXIT  Back"
-msgstr "OK  Vybrať     EXIT  Späť"
-
-msgid "OK"
-msgstr "OK"
-
-msgid "Cancel"
-msgstr "Zrušiť"
 
 msgid ""
 "The zram device could not be created. This kernel probably does not support "
@@ -96,8 +138,8 @@ msgid ""
 "The kernel of this receiver (%s) was built without zram. A swap file on a "
 "drive is the best solution here."
 msgstr ""
-"Jadro tohto prijímača (%s) bolo zostavené bez zram. Najlepším riešením je tu"
-" odkladací súbor na disku."
+"Jadro tohto prijímača (%s) bolo zostavené bez zram. Najlepším riešením je tu "
+"odkladací súbor na disku."
 
 #, python-format
 msgid ""
@@ -242,8 +284,8 @@ msgid ""
 "/proc/config.gz lets the plugin see exactly which features the kernel was "
 "built with."
 msgstr ""
-"/proc/config.gz umožňuje pluginu presne zistiť, s akými funkciami bolo jadro"
-" zostavené."
+"/proc/config.gz umožňuje pluginu presne zistiť, s akými funkciami bolo jadro "
+"zostavené."
 
 msgid "Swappiness"
 msgstr "Swappiness"
@@ -255,14 +297,189 @@ msgstr "Veľkosť stránky"
 msgid "%d bytes"
 msgstr "%d bajtov"
 
+msgid "being measured (needs 6 hours)"
+msgstr "meria sa (treba 6 hodín)"
+
+msgid "not growing"
+msgstr "nerastie"
+
+#, python-format
+msgid "+%s per day"
+msgstr "+%s za deň"
+
+msgid "Restart GUI?"
+msgstr "Reštartovať GUI?"
+
+#, python-format
+msgid ""
+"enigma2 uses %s. A restart of the GUI gives this memory back; it takes about "
+"20 seconds. Running recordings are not interrupted: you are asked first."
+msgstr ""
+"enigma2 používa %s. Reštart GUI túto pamäť uvoľní a trvá asi 20 sekúnd. "
+"Prebiehajúce nahrávanie sa nepreruší: najprv príde otázka."
+
+msgid "Restart now"
+msgstr "Reštartovať teraz"
+
+msgid "Memory of enigma2"
+msgstr "Pamäť enigma2"
+
+msgid "Restart GUI"
+msgstr "Reštartovať GUI"
+
+msgid "enigma2 now"
+msgstr "enigma2 teraz"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM + swap"
+msgstr "%(used)s  ·  %(pct)d %% z RAM + swapu"
+
+msgid ""
+"Memory that enigma2 itself uses, in RAM and swapped out. It includes all "
+"plugins, the skin, the EPG and the players. Emptying caches does not make it "
+"smaller; only a restart of the GUI does."
+msgstr ""
+"Pamäť, ktorú používa samotný enigma2, v RAM aj odložená do swapu. Patria sem "
+"všetky pluginy, skin, EPG a prehrávače. Vyprázdnenie vyrovnávacích pamätí ju "
+"nezmenší; to dokáže iba reštart GUI."
+
+msgid "Growth"
+msgstr "Rast"
+
+msgid ""
+"Measured over the last two days since the GUI was started. A few MB per day "
+"are normal (EPG, pictures). If enigma2 grows by 50 MB or more every day, a "
+"part of it does not give memory back (a memory leak)."
+msgstr ""
+"Merané za posledné dva dni od spustenia GUI. Niekoľko MB za deň je "
+"normálnych (EPG, obrázky). Ak enigma2 rastie každý deň o 50 MB alebo viac, "
+"niektorá jeho časť nevracia pamäť (únik pamäte)."
+
+#, python-format
+msgid "reached in about %d days"
+msgstr "dosiahne sa asi za %d dní"
+
+msgid "Limit"
+msgstr "Limit"
+
+msgid ""
+"When enigma2 uses more than this share of RAM + swap, the memory watch "
+"becomes active. Can be changed in the settings."
+msgstr ""
+"Keď enigma2 používa viac ako tento podiel RAM + swapu, strážca pamäte "
+"zasiahne. Dá sa zmeniť v nastaveniach."
+
+msgid "Memory watch"
+msgstr "Strážca pamäte"
+
+msgid ""
+"Warn only: a message suggests restarting the GUI.\n"
+"Warn, restart in standby: in addition, the GUI is restarted automatically "
+"after ten minutes in standby, never during a recording or shortly before a "
+"timer. Afterwards the receiver goes back to standby."
+msgstr ""
+"Iba varovať: správa navrhne reštart GUI.\n"
+"Varovať, reštart v pohotovosti: navyše sa GUI automaticky reštartuje po "
+"desiatich minútach v pohotovosti, nikdy počas nahrávania ani krátko pred "
+"časovačom. Potom sa prijímač vráti do pohotovosti."
+
+msgid "no files"
+msgstr "žiadne súbory"
+
+msgid "Files in RAM (tmpfs)"
+msgstr "Súbory v RAM (tmpfs)"
+
+#, python-format
+msgid "%(used)s  ·  %(pct)d %% of RAM"
+msgstr "%(used)s  ·  %(pct)d %% RAM"
+
+msgid ""
+"Files in /tmp and other file systems in RAM (tmpfs) use memory like programs "
+"do. A restart of the GUI does not free it, only deleting the files or "
+"restarting the receiver. Plugins may still need them, so nothing is deleted "
+"automatically."
+msgstr "Súbory v /tmp a ďalších súborových systémoch v RAM (tmpfs) zaberajú pamäť rovnako ako programy. Reštart GUI ju neuvoľní, iba zmazanie súborov alebo reštart prijímača. Pluginy ich možno ešte potrebujú, preto sa nič nemaže automaticky."
+
+#, python-format
+msgid "Largest: %s"
+msgstr "Najväčšie: %s"
+
+msgid "Memory log"
+msgstr "Záznam pamäte"
+
+msgid "off"
+msgstr "vyp."
+
+msgid ""
+"Without the log, growth and history cannot be shown. It can be switched on "
+"in the settings."
+msgstr ""
+"Bez záznamu sa nedá zobraziť rast ani história. Dá sa zapnúť v nastaveniach."
+
+msgid ""
+"How much enigma2 grew while the receiver was doing this (last 7 days). If it "
+"grows mainly during one activity, the cause is there - for IPTV, for "
+"example, the player for streams."
+msgstr ""
+"O koľko enigma2 narástol, kým prijímač robil túto činnosť (posledných 7 "
+"dní). Ak rastie hlavne pri jednej činnosti, príčina je tam – pri IPTV "
+"napríklad prehrávač streamov."
+
+msgid "While watching IPTV"
+msgstr "Pri sledovaní IPTV"
+
+msgid "While watching TV"
+msgstr "Pri sledovaní TV"
+
+msgid "During media playback"
+msgstr "Pri prehrávaní médií"
+
+msgid "In standby"
+msgstr "V pohotovosti"
+
+msgid "Other"
+msgstr "Ostatné"
+
+#, python-format
+msgid "%(kb)s in %(hours)d h"
+msgstr "%(kb)s za %(hours)d h"
+
+msgid "automatically"
+msgstr "automaticky"
+
+msgid "from the plugin"
+msgstr "z pluginu"
+
+msgid "Last GUI restart"
+msgstr "Posledný reštart GUI"
+
+#, python-format
+msgid ""
+"Last restart of the GUI by the memory watch or from the plugin. enigma2 used "
+"%s before."
+msgstr ""
+"Posledný reštart GUI strážcom pamäte alebo z pluginu. enigma2 predtým "
+"používal %s."
+
+msgid ""
+"Lowest and highest value of enigma2 on that day. After a restart of the GUI "
+"it starts low again."
+msgstr ""
+"Najnižšia a najvyššia hodnota enigma2 v ten deň. Po reštarte GUI začína "
+"znova nízko."
+
+msgid "History"
+msgstr "História"
+
+msgid "first value in 30 minutes"
+msgstr "prvá hodnota o 30 minút"
+
+msgid "The memory watch writes one value every 30 minutes and keeps one week."
+msgstr ""
+"Strážca pamäte zapisuje hodnotu každých 30 minút a uchováva jeden týždeň."
+
 msgid "Simple Swap Manager settings"
 msgstr "Nastavenia Simple Swap Manager"
-
-msgid "Save"
-msgstr "Uložiť"
-
-msgid "Off"
-msgstr "Vyp."
 
 msgid "Swap file at startup"
 msgstr "Odkladací súbor pri štarte"
@@ -296,8 +513,8 @@ msgstr "Kompresia zram"
 
 msgid ""
 "Compression algorithm for the compressed RAM swap. lz4 is fastest, zstd "
-"compresses best but needs more CPU. A change takes effect the next time zram"
-" is set up."
+"compresses best but needs more CPU. A change takes effect the next time zram "
+"is set up."
 msgstr ""
 "Kompresný algoritmus pre komprimovaný swap v RAM. lz4 je najrýchlejší, zstd "
 "komprimuje najlepšie, ale potrebuje viac CPU. Zmena sa prejaví pri ďalšom "
@@ -310,8 +527,82 @@ msgstr "zram pri štarte"
 msgid "Set up the compressed RAM swap (%s) every time the receiver starts."
 msgstr "Nastaviť komprimovaný swap v RAM (%s) pri každom štarte prijímača."
 
-msgid "On"
-msgstr "Zap."
+msgid ""
+"Watches the memory of enigma2 itself. If it keeps growing, RAM and swap fill "
+"up over days until the kernel ends programs; only a restart of the GUI gives "
+"the memory back."
+msgstr ""
+"Stráži pamäť samotného enigma2. Ak neustále rastie, RAM a swap sa počas dní "
+"zaplnia, až jadro začne ukončovať programy; pamäť vráti iba reštart GUI."
+
+msgid ""
+"Warn, restart in standby: restarts the GUI after ten minutes in standby, "
+"never during a recording or shortly before a timer."
+msgstr ""
+"Varovať, reštart v pohotovosti: reštartuje GUI po desiatich minútach v "
+"pohotovosti, nikdy počas nahrávania ani krátko pred časovačom."
+
+msgid "Limit for enigma2"
+msgstr "Limit pre enigma2"
+
+#, python-format
+msgid ""
+"The memory watch becomes active when enigma2 uses more than this share of "
+"RAM + swap (%s). Without a swap file, the limit is reached sooner."
+msgstr ""
+"Strážca pamäte zasiahne, keď enigma2 používa viac ako tento podiel RAM + "
+"swapu (%s). Bez swapového súboru sa limit dosiahne skôr."
+
+#, python-format
+msgid ""
+"Writes the memory of enigma2 every 30 minutes into a small file (%s, one "
+"week). It shows how fast enigma2 grows and during which activity - this "
+"helps to find the cause."
+msgstr ""
+"Každých 30 minút zapisuje pamäť enigma2 do malého súboru (%s, jeden týždeň). "
+"Je z neho vidieť, ako rýchlo enigma2 rastie a pri akej činnosti – to pomáha "
+"nájsť príčinu."
+
+msgid ""
+"Shows how much memory enigma2 uses, how fast it grows and while doing what. "
+"A restart of the GUI is possible there. Press OK to open."
+msgstr ""
+"Ukazuje, koľko pamäte enigma2 používa, ako rýchlo rastie a pri čom. Je tam "
+"možný aj reštart GUI. Otvoriť tlačidlom OK."
+
+msgid "Open"
+msgstr "Otvoriť"
+
+msgid "Check for updates"
+msgstr "Kontrolovať aktualizácie"
+
+#, python-format
+msgid ""
+"When the plugin is opened, it asks GitHub at most once a day whether a new "
+"version exists, and shows a hint at the top. Only your IP address is "
+"transmitted; nothing is installed automatically. Downloads: %s"
+msgstr ""
+"Pri otvorení doplnku sa najviac raz denne opýta GitHubu, či existuje nová "
+"verzia, a hore zobrazí upozornenie. Prenáša sa iba IP adresa; nič sa "
+"neinštaluje automaticky. Na stiahnutie: %s"
+
+msgid "Check for updates now"
+msgstr "Skontrolovať aktualizácie teraz"
+
+msgid ""
+"Asks GitHub right away whether a new version is available, also when the "
+"automatic check is off. Only your IP address is transmitted; nothing is "
+"installed automatically."
+msgstr ""
+"Ihneď sa opýta GitHubu, či je k dispozícii nová verzia, aj keď je "
+"automatická kontrola vypnutá. Prenáša sa iba IP adresa; nič sa neinštaluje "
+"automaticky."
+
+msgid "Check now"
+msgstr "Skontrolovať"
+
+msgid "Checking..."
+msgstr "Prebieha kontrola..."
 
 msgid "Show plugin in"
 msgstr "Zobraziť plugin v"
@@ -329,9 +620,6 @@ msgstr ""
 "Ukazuje, čo tento prijímač podporuje: jadro, zram, zswap a disky. Otvorte "
 "tlačidlom OK."
 
-msgid "Open"
-msgstr "Otvoriť"
-
 msgid "Uninstall plugin..."
 msgstr "Odinštalovať plugin..."
 
@@ -344,6 +632,29 @@ msgstr ""
 
 msgid "Uninstall"
 msgstr "Odinštalovať"
+
+msgid ""
+"GitHub could not be reached. Please check the internet connection and try "
+"again later."
+msgstr ""
+"GitHub nie je dostupný. Skontrolujte pripojenie na internet a skúste to "
+"neskôr znova."
+
+#, python-format
+msgid "Update available: v%s"
+msgstr "K dispozícii aktualizácia: v%s"
+
+#, python-format
+msgid ""
+"Simple Swap Manager %(new)s is available (installed: %(old)s).\n"
+"Download: %(url)s"
+msgstr ""
+"K dispozícii je Simple Swap Manager %(new)s (nainštalované: %(old)s).\n"
+"Na stiahnutie: %(url)s"
+
+#, python-format
+msgid "Simple Swap Manager is up to date (v%s)."
+msgstr "Simple Swap Manager je aktuálny (v%s)."
 
 msgid "Uninstall Simple Swap Manager"
 msgstr "Odinštalovať Simple Swap Manager"
@@ -374,8 +685,8 @@ msgstr "Nedostatok voľnej pamäte"
 
 #, python-format
 msgid ""
-"%s are currently stored in this swap space, but there is not enough free RAM"
-" to take it back. Close some plugins or restart the GUI first."
+"%s are currently stored in this swap space, but there is not enough free RAM "
+"to take it back. Close some plugins or restart the GUI first."
 msgstr ""
 "V tomto odkladacom priestore je teraz uložených %s, ale nie je dosť voľnej "
 "RAM na ich vrátenie. Najprv zatvorte niektoré pluginy alebo reštartujte GUI."
@@ -398,6 +709,9 @@ msgstr "Swap"
 msgid "Total"
 msgstr "Spolu"
 
+msgid "Enigma2"
+msgstr "Enigma2"
+
 msgid "CPU"
 msgstr "CPU"
 
@@ -418,12 +732,34 @@ msgstr ""
 msgid "Create"
 msgstr "Vytvoriť"
 
-msgid "Settings"
-msgstr "Nastavenia"
-
 #, python-format
 msgid "Out of memory %d times since start - INFO for details"
 msgstr "Nedostatok pamäte %d× od štartu – podrobnosti cez INFO"
+
+msgid "Yes, check for updates"
+msgstr "Áno, kontrolovať aktualizácie"
+
+msgid "At most once a day, when the plugin is opened"
+msgstr "Najviac raz denne pri otvorení doplnku"
+
+msgid "No"
+msgstr "Nie"
+
+msgid "Can be switched on later in the settings"
+msgstr "Dá sa zapnúť neskôr v nastaveniach"
+
+msgid "Check for updates?"
+msgstr "Kontrolovať aktualizácie?"
+
+msgid ""
+"Simple Swap Manager can ask GitHub whether a new version is available. Only "
+"the IP address of this receiver is transmitted; nothing is installed "
+"automatically.\n"
+"This can be changed at any time in the settings."
+msgstr ""
+"Simple Swap Manager sa môže opýtať GitHubu, či je k dispozícii nová verzia. "
+"Prenáša sa iba IP adresa tohto prijímača; nič sa neinštaluje automaticky.\n"
+"Toto je možné kedykoľvek zmeniť v nastaveniach."
 
 #, python-format
 msgid "%s of %s used"
@@ -446,6 +782,10 @@ msgstr "Štart: vyp."
 #, python-format
 msgid "zram: %s"
 msgstr "zram: %s"
+
+#, python-format
+msgid "limit %s"
+msgstr "limit %s"
 
 #, python-format
 msgid "Swap in: %s/s, out: %s/s"
@@ -476,17 +816,21 @@ msgstr "PRI ŠTARTE"
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted - press YELLOW for compressed RAM (zram)."
+"No external drive with a Linux file system (ext4, ...) is mounted - press "
+"YELLOW for compressed RAM (zram)."
 msgstr ""
 "Nenašiel sa žiadny odkladací priestor.\n"
-"Nie je pripojený externý disk so súborovým systémom Linux (ext4, ...) – ŽLTÉ pre komprimovanú RAM (zram)."
+"Nie je pripojený externý disk so súborovým systémom Linux (ext4, ...) – ŽLTÉ "
+"pre komprimovanú RAM (zram)."
 
 msgid ""
 "No swap space found.\n"
-"No external drive with a Linux file system (ext4, ...) is mounted. Connect a USB drive or hard disk and mount it in the image's drive settings."
+"No external drive with a Linux file system (ext4, ...) is mounted. Connect a "
+"USB drive or hard disk and mount it in the image's drive settings."
 msgstr ""
 "Nenašiel sa žiadny odkladací priestor.\n"
-"Nie je pripojený externý disk so súborovým systémom Linux (ext4, ...). Pripojte USB disk alebo pevný disk a pripojte ho v nastaveniach diskov image."
+"Nie je pripojený externý disk so súborovým systémom Linux (ext4, ...). "
+"Pripojte USB disk alebo pevný disk a pripojte ho v nastaveniach diskov image."
 
 #, python-format
 msgid "%s RAM"
@@ -550,6 +894,9 @@ msgstr "Zmazať odkladací súbor a uvoľniť miesto na disku"
 msgid "Create new swap file"
 msgstr "Vytvoriť nový odkladací súbor"
 
+msgid "Growth, history, restart the GUI"
+msgstr "Rast, história, reštart GUI"
+
 msgid "What this receiver supports"
 msgstr "Čo tento prijímač podporuje"
 
@@ -612,15 +959,9 @@ msgstr "Zmazať odkladací súbor?"
 msgid "%s (%s) will be deactivated and deleted."
 msgstr "%s (%s) bude deaktivovaný a zmazaný."
 
-msgid "Restart GUI?"
-msgstr "Reštartovať GUI?"
-
 msgid ""
 "The plugin is unloaded completely after restarting the GUI. Restart now?"
 msgstr "Plugin sa úplne uvoľní až po reštarte GUI. Reštartovať teraz?"
-
-msgid "Restart now"
-msgstr "Reštartovať teraz"
 
 msgid "Later"
 msgstr "Neskôr"
@@ -632,7 +973,8 @@ msgid ""
 "No storage device with a Linux file system (ext2/3/4, xfs, ...) was found.\n"
 "Swap files cannot be created on FAT, exFAT, NTFS or network drives."
 msgstr ""
-"Nenašlo sa žiadne úložisko so súborovým systémom Linux (ext2/3/4, xfs, ...).\n"
+"Nenašlo sa žiadne úložisko so súborovým systémom Linux (ext2/3/4, "
+"xfs, ...).\n"
 "Odkladacie súbory nemožno vytvoriť na FAT, exFAT, NTFS ani sieťových diskoch."
 
 msgid "No drive needed  ·  fastest  ·  uses a little CPU"
@@ -663,19 +1005,33 @@ msgstr "ODPORÚČANÉ"
 msgid "FULL"
 msgstr "PLNÝ"
 
+#, python-format
+msgid "swap file %s"
+msgstr "swap súbor %s"
+
+msgid "EXISTS"
+msgstr "EXISTUJE"
+
 msgid ""
 "Where should the swap file be stored?\n"
 "A hard disk or USB drive is best; internal flash wears out faster."
 msgstr ""
 "Kam uložiť odkladací súbor?\n"
-"Najlepší je pevný disk alebo USB disk; interný flash sa opotrebuje rýchlejšie."
+"Najlepší je pevný disk alebo USB disk; interný flash sa opotrebuje "
+"rýchlejšie."
 
 msgid ""
 "Where should the swap space be created?\n"
-"zram compresses memory inside the RAM; it can be combined with a swap file on a drive."
+"zram compresses memory inside the RAM; it can be combined with a swap file "
+"on a drive."
 msgstr ""
 "Kde vytvoriť odkladací priestor?\n"
 "zram komprimuje pamäť v RAM; dá sa kombinovať s odkladacím súborom na disku."
+
+#, python-format
+msgid ""
+"A drive marked %s already has a swap file; choosing it changes the size."
+msgstr "Disk označený %s už má swap súbor; jeho výberom sa zmení veľkosť."
 
 msgid "Create swap file  1/2"
 msgstr "Vytvoriť odkladací súbor  1/2"
@@ -714,10 +1070,12 @@ msgid "Use SD card?"
 msgstr "Použiť SD kartu?"
 
 msgid ""
-"Swapping writes to the card again and again, so SD cards wear out faster. A USB drive or hard disk is recommended.\n"
+"Swapping writes to the card again and again, so SD cards wear out faster. A "
+"USB drive or hard disk is recommended.\n"
 "If you use the card: a low swappiness (10-20) keeps the writes to a minimum."
 msgstr ""
-"Pri odkladaní sa na kartu zapisuje stále znova, preto sa SD karty opotrebúvajú rýchlejšie. Odporúča sa USB disk alebo pevný disk.\n"
+"Pri odkladaní sa na kartu zapisuje stále znova, preto sa SD karty "
+"opotrebúvajú rýchlejšie. Odporúča sa USB disk alebo pevný disk.\n"
 "Ak kartu použijete: nízka swappiness (10-20) obmedzí zápisy na minimum."
 
 msgid "Use SD card anyway"
@@ -768,8 +1126,8 @@ msgid "%s already exists and is not a swap file. Please remove it first."
 msgstr "%s už existuje a nie je to odkladací súbor. Najprv ho odstráňte."
 
 msgid ""
-"The existing swap file is in use and there is not enough free RAM to replace"
-" it."
+"The existing swap file is in use and there is not enough free RAM to replace "
+"it."
 msgstr ""
 "Existujúci odkladací súbor sa používa a nie je dosť voľnej RAM na jeho "
 "nahradenie."
@@ -852,10 +1210,12 @@ msgstr "Komprimovaná RAM (zram)  2/2"
 #, python-format
 msgid ""
 "Select the size of the compressed swap (RAM: %s).\n"
-"The memory is only used when data is actually swapped out; about half the RAM is a good value."
+"The memory is only used when data is actually swapped out; about half the "
+"RAM is a good value."
 msgstr ""
 "Zvoľte veľkosť komprimovaného swapu (RAM: %s).\n"
-"Pamäť sa využíva len vtedy, keď sa dáta skutočne odkladajú; asi polovica RAM je dobrá hodnota."
+"Pamäť sa využíva len vtedy, keď sa dáta skutočne odkladajú; asi polovica RAM "
+"je dobrá hodnota."
 
 #, python-format
 msgid ""
@@ -899,69 +1259,26 @@ msgid ""
 msgstr ""
 "Komprimovaný swap v RAM bude vypnutý a pri štarte sa už nebude nastavovať."
 
-msgid "Check for updates"
-msgstr "Kontrolovať aktualizácie"
-
 #, python-format
-msgid "When the plugin is opened, it asks GitHub at most once a day whether a new version exists, and shows a hint at the top. Only your IP address is transmitted; nothing is installed automatically. Downloads: %s"
-msgstr "Pri otvorení doplnku sa najviac raz denne opýta GitHubu, či existuje nová verzia, a hore zobrazí upozornenie. Prenáša sa iba IP adresa; nič sa neinštaluje automaticky. Na stiahnutie: %s"
-
-#, python-format
-msgid "Update available: v%s"
-msgstr "K dispozícii aktualizácia: v%s"
-
-msgid "Check for updates?"
-msgstr "Kontrolovať aktualizácie?"
+msgid ""
+"enigma2 uses %(used)s of %(total)s (RAM + swap) and keeps growing. A restart "
+"of the GUI gives the memory back (about 20 seconds)."
+msgstr ""
+"enigma2 používa %(used)s z %(total)s (RAM + swap) a ďalej rastie. Reštart "
+"GUI pamäť uvoľní (asi 20 sekúnd)."
 
 msgid ""
-"Simple Swap Manager can ask GitHub whether a new version is available. Only the IP address of this receiver is transmitted; nothing is installed automatically.\n"
-"This can be changed at any time in the settings."
-msgstr ""
-"Simple Swap Manager sa môže opýtať GitHubu, či je k dispozícii nová verzia. Prenáša sa iba IP adresa tohto prijímača; nič sa neinštaluje automaticky.\n"
-"Toto je možné kedykoľvek zmeniť v nastaveniach."
+"Otherwise the GUI is restarted the next time the receiver is in standby."
+msgstr "Inak sa GUI reštartuje, keď bude prijímač nabudúce v pohotovosti."
 
-msgid "Yes, check for updates"
-msgstr "Áno, kontrolovať aktualizácie"
+msgid "Restart GUI now"
+msgstr "Reštartovať GUI teraz"
 
-msgid "At most once a day, when the plugin is opened"
-msgstr "Najviac raz denne pri otvorení doplnku"
+msgid "Recordings are not interrupted: you are asked first"
+msgstr "Nahrávanie sa nepreruší: najprv príde otázka"
 
-msgid "No"
-msgstr "Nie"
+msgid "Asks again in six hours"
+msgstr "Opýta sa znova o šesť hodín"
 
-msgid "Can be switched on later in the settings"
-msgstr "Dá sa zapnúť neskôr v nastaveniach"
-
-msgid "EXISTS"
-msgstr "EXISTUJE"
-
-#, python-format
-msgid "swap file %s"
-msgstr "swap súbor %s"
-
-#, python-format
-msgid "A drive marked %s already has a swap file; choosing it changes the size."
-msgstr "Disk označený %s už má swap súbor; jeho výberom sa zmení veľkosť."
-
-msgid "Check for updates now"
-msgstr "Skontrolovať aktualizácie teraz"
-
-msgid "Check now"
-msgstr "Skontrolovať"
-
-msgid "Checking..."
-msgstr "Prebieha kontrola..."
-
-msgid "Asks GitHub right away whether a new version is available, also when the automatic check is off. Only your IP address is transmitted; nothing is installed automatically."
-msgstr "Ihneď sa opýta GitHubu, či je k dispozícii nová verzia, aj keď je automatická kontrola vypnutá. Prenáša sa iba IP adresa; nič sa neinštaluje automaticky."
-
-msgid "GitHub could not be reached. Please check the internet connection and try again later."
-msgstr "GitHub nie je dostupný. Skontrolujte pripojenie na internet a skúste to neskôr znova."
-
-#, python-format
-msgid "Simple Swap Manager %(new)s is available (installed: %(old)s).\nDownload: %(url)s"
-msgstr "K dispozícii je Simple Swap Manager %(new)s (nainštalované: %(old)s).\nNa stiahnutie: %(url)s"
-
-#, python-format
-msgid "Simple Swap Manager is up to date (v%s)."
-msgstr "Simple Swap Manager je aktuálny (v%s)."
+msgid "Memory almost full"
+msgstr "Pamäť takmer plná"
