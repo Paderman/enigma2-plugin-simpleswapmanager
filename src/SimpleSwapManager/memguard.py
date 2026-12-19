@@ -38,6 +38,26 @@ def usage():
 	return rss + swap, total, limit
 
 
+def cleanup(kind="manual"):
+	"""Free what enigma2 can give back while running: Python objects that only keep each other alive
+	(gc.collect) and memory that was freed inside enigma2 but is still reserved (glibc malloc_trim).
+	A real leak is not fixed by this. Returns (kB before, kB after) for enigma2 (RAM + swap)."""
+	import gc
+	start = time.time()
+	before = sum(swaputil.process_memory())
+	gc.collect()
+	try:
+		import ctypes
+		ctypes.CDLL("libc.so.6").malloc_trim(0)
+	except Exception as e:  # not glibc (e.g. musl) or no ctypes: the gc part still ran
+		print("[SimpleSwapManager] malloc_trim: %s" % e)
+	after = sum(swaputil.process_memory())
+	print("[SimpleSwapManager] memory watch: clean up (%s) %d kB -> %d kB in %.2f s" % (kind, before, after, time.time() - start))
+	if config.plugins.simpleswapmanager.memlog.value:
+		swaputil.append_memlog(swaputil.memlog_clean(time.time(), kind, max(0, before - after), after))
+	return before, after
+
+
 def restartGui(session, kind):
 	"""Restart enigma2 to give its memory back. TryQuitMainloop still warns about recordings."""
 	from Screens.Standby import TryQuitMainloop
@@ -145,10 +165,15 @@ class MemoryGuard(object):
 				self.standbySince = now
 		else:
 			self.standbySince = None
+		due = now - self.lastSample >= swaputil.MEMLOG_INTERVAL - 60
+		if due and self.cfg.memclean.value:  # before the sample, so the log shows what enigma2 really keeps
+			cleanup("auto")
 		used, total, limit = usage()
 		if not used:
 			return
-		if self.cfg.memlog.value and now - self.lastSample >= swaputil.MEMLOG_INTERVAL - 60:
+		if due and not self.cfg.memlog.value:
+			self.lastSample = now  # keeps the clean-up every 30 minutes without the log
+		if self.cfg.memlog.value and due:
 			common = max(self.counts, key=lambda k: self.counts[k])
 			swaputil.append_memlog(swaputil.memlog_sample(now, os.getpid(), used, common))
 			self.lastSample = now

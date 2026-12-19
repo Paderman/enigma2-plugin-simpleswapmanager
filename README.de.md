@@ -53,6 +53,9 @@ Ein moderner, einfach zu bedienender Swap-Manager für Enigma2-Receiver
     eine Woche) und zeigt unter *Speicher von enigma2* (OK-Menü oder Einstellungen), **bei welcher
     Tätigkeit** enigma2 wächst (IPTV, Fernsehen, Medienwiedergabe, Standby) – so lässt sich die Ursache
     eingrenzen
+  - **Aufräumen** (grüne Taste dort) gibt Speicher zurück, den enigma2 freigegeben, aber noch
+    reserviert hat – ohne Neustart; angezeigt wird, wie viel frei wurde. Läuft außerdem alle
+    30 Minuten von selbst (abschaltbar)
   - zeigt dort auch **Dateien im RAM** (`/tmp` und andere tmpfs): Sie belegen Arbeitsspeicher, den
     ein GUI-Neustart nicht freigibt – mit Anteil am RAM und den größten Dateien (gelöscht wird nichts)
 - Auf Sicherheit ausgelegt:

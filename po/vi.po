@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimpleSwapManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 05:01+0100\n"
+"POT-Creation-Date: 2026-12-19 06:00+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0000\n"
 "Last-Translator: Claude (AI translation, corrections welcome)\n"
 "Language-Team: vi\n"
@@ -327,6 +327,9 @@ msgstr "Bộ nhớ của enigma2"
 msgid "Restart GUI"
 msgstr "Khởi động lại giao diện"
 
+msgid "Clean up"
+msgstr "Dọn dẹp"
+
 msgid "enigma2 now"
 msgstr "enigma2 hiện tại"
 
@@ -398,17 +401,34 @@ msgid ""
 "do. A restart of the GUI does not free it, only deleting the files or "
 "restarting the receiver. Plugins may still need them, so nothing is deleted "
 "automatically."
-msgstr "Tệp trong /tmp và các hệ thống tệp khác trong RAM (tmpfs) chiếm bộ nhớ giống như chương trình. Khởi động lại giao diện không giải phóng được, chỉ xóa tệp hoặc khởi động lại đầu thu mới được. Plugin có thể vẫn cần chúng, vì vậy không có gì bị xóa tự động."
+msgstr ""
+"Tệp trong /tmp và các hệ thống tệp khác trong RAM (tmpfs) chiếm bộ nhớ giống "
+"như chương trình. Khởi động lại giao diện không giải phóng được, chỉ xóa tệp "
+"hoặc khởi động lại đầu thu mới được. Plugin có thể vẫn cần chúng, vì vậy "
+"không có gì bị xóa tự động."
 
 #, python-format
 msgid "Largest: %s"
 msgstr "Lớn nhất: %s"
 
-msgid "Memory log"
-msgstr "Nhật ký bộ nhớ"
-
 msgid "off"
 msgstr "tắt"
+
+#, python-format
+msgid "%(freed)s freed in 24 h (%(count)d times)"
+msgstr "Đã giải phóng %(freed)s trong 24 giờ (%(count)d lần)"
+
+msgid "every 30 minutes"
+msgstr "mỗi 30 phút"
+
+msgid ""
+"Removes unused Python objects and gives memory back that enigma2 has freed "
+"but still holds - without a restart. The green key does it at once. Can be "
+"switched off in the settings."
+msgstr "Xóa các đối tượng Python không dùng và trả lại bộ nhớ mà enigma2 đã giải phóng nhưng vẫn giữ lại – không cần khởi động lại. Nút xanh lá làm việc này ngay. Có thể tắt trong cài đặt."
+
+msgid "Memory log"
+msgstr "Nhật ký bộ nhớ"
 
 msgid ""
 "Without the log, growth and history cannot be shown. It can be switched on "
@@ -478,6 +498,23 @@ msgstr "giá trị đầu tiên sau 30 phút"
 msgid "The memory watch writes one value every 30 minutes and keeps one week."
 msgstr "Bộ giám sát bộ nhớ ghi một giá trị mỗi 30 phút và giữ một tuần."
 
+msgid "Clean up memory"
+msgstr "Dọn dẹp bộ nhớ"
+
+#, python-format
+msgid "%(freed)s freed: enigma2 used %(before)s before and uses %(after)s now."
+msgstr ""
+"Đã giải phóng %(freed)s: enigma2 trước dùng %(before)s, giờ dùng %(after)s."
+
+msgid ""
+"Unused Python objects were removed and free memory was given back to the "
+"system. A real memory leak is not fixed by this; then only a restart of the "
+"GUI helps."
+msgstr ""
+"Các đối tượng Python không dùng đã bị xóa và bộ nhớ trống đã được trả lại "
+"cho hệ thống. Cách này không sửa được rò rỉ bộ nhớ thật; khi đó chỉ khởi "
+"động lại giao diện mới giúp được."
+
 msgid "Simple Swap Manager settings"
 msgstr "Cài đặt Simple Swap Manager"
 
@@ -540,6 +577,15 @@ msgid ""
 msgstr ""
 "Cảnh báo, khởi động lại khi chờ: khởi động lại giao diện sau mười phút ở chế "
 "độ chờ, không bao giờ khi đang ghi hoặc ngay trước hẹn giờ."
+
+msgid "Clean up automatically"
+msgstr "Tự động dọn dẹp"
+
+msgid ""
+"Every 30 minutes, removes unused Python objects and gives memory back that "
+"enigma2 has freed but still holds. Takes a fraction of a second; the picture "
+"keeps running. A real memory leak is not fixed by this."
+msgstr "Mỗi 30 phút xóa các đối tượng Python không dùng và trả lại bộ nhớ mà enigma2 đã giải phóng nhưng vẫn giữ lại. Chỉ mất một phần giây; hình ảnh vẫn chạy. Cách này không sửa được rò rỉ bộ nhớ thật."
 
 msgid "Limit for enigma2"
 msgstr "Giới hạn cho enigma2"

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimpleSwapManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 05:01+0100\n"
+"POT-Creation-Date: 2026-12-19 06:00+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0000\n"
 "Last-Translator: Claude (AI translation, corrections welcome)\n"
 "Language-Team: el\n"
@@ -332,6 +332,9 @@ msgstr "Μνήμη του enigma2"
 msgid "Restart GUI"
 msgstr "Επανεκκίνηση GUI"
 
+msgid "Clean up"
+msgstr "Καθαρισμός"
+
 msgid "enigma2 now"
 msgstr "enigma2 τώρα"
 
@@ -404,17 +407,35 @@ msgid ""
 "do. A restart of the GUI does not free it, only deleting the files or "
 "restarting the receiver. Plugins may still need them, so nothing is deleted "
 "automatically."
-msgstr "Τα αρχεία στο /tmp και σε άλλα συστήματα αρχείων στη RAM (tmpfs) καταλαμβάνουν μνήμη όπως τα προγράμματα. Μια επανεκκίνηση του GUI δεν την ελευθερώνει· μόνο η διαγραφή των αρχείων ή η επανεκκίνηση του δέκτη. Τα πρόσθετα μπορεί να τα χρειάζονται ακόμα, γι' αυτό τίποτα δεν διαγράφεται αυτόματα."
+msgstr ""
+"Τα αρχεία στο /tmp και σε άλλα συστήματα αρχείων στη RAM (tmpfs) "
+"καταλαμβάνουν μνήμη όπως τα προγράμματα. Μια επανεκκίνηση του GUI δεν την "
+"ελευθερώνει· μόνο η διαγραφή των αρχείων ή η επανεκκίνηση του δέκτη. Τα "
+"πρόσθετα μπορεί να τα χρειάζονται ακόμα, γι' αυτό τίποτα δεν διαγράφεται "
+"αυτόματα."
 
 #, python-format
 msgid "Largest: %s"
 msgstr "Τα μεγαλύτερα: %s"
 
-msgid "Memory log"
-msgstr "Αρχείο μνήμης"
-
 msgid "off"
 msgstr "ανενεργό"
+
+#, python-format
+msgid "%(freed)s freed in 24 h (%(count)d times)"
+msgstr "Ελευθερώθηκαν %(freed)s σε 24 ώρες (%(count)d φορές)"
+
+msgid "every 30 minutes"
+msgstr "κάθε 30 λεπτά"
+
+msgid ""
+"Removes unused Python objects and gives memory back that enigma2 has freed "
+"but still holds - without a restart. The green key does it at once. Can be "
+"switched off in the settings."
+msgstr "Αφαιρεί αχρησιμοποίητα αντικείμενα Python και επιστρέφει μνήμη που το enigma2 έχει ελευθερώσει αλλά κρατά ακόμα δεσμευμένη – χωρίς επανεκκίνηση. Το πράσινο πλήκτρο το κάνει αμέσως. Μπορεί να απενεργοποιηθεί στις ρυθμίσεις."
+
+msgid "Memory log"
+msgstr "Αρχείο μνήμης"
 
 msgid ""
 "Without the log, growth and history cannot be shown. It can be switched on "
@@ -485,6 +506,24 @@ msgid "The memory watch writes one value every 30 minutes and keeps one week."
 msgstr ""
 "Ο φύλακας μνήμης καταγράφει μία τιμή κάθε 30 λεπτά και κρατά μία εβδομάδα."
 
+msgid "Clean up memory"
+msgstr "Καθαρισμός μνήμης"
+
+#, python-format
+msgid "%(freed)s freed: enigma2 used %(before)s before and uses %(after)s now."
+msgstr ""
+"Ελευθερώθηκαν %(freed)s: το enigma2 χρησιμοποιούσε %(before)s πριν και τώρα "
+"%(after)s."
+
+msgid ""
+"Unused Python objects were removed and free memory was given back to the "
+"system. A real memory leak is not fixed by this; then only a restart of the "
+"GUI helps."
+msgstr ""
+"Αφαιρέθηκαν αχρησιμοποίητα αντικείμενα Python και η ελεύθερη μνήμη "
+"επιστράφηκε στο σύστημα. Μια πραγματική διαρροή μνήμης δεν διορθώνεται έτσι· "
+"τότε βοηθά μόνο μια επανεκκίνηση του GUI."
+
 msgid "Simple Swap Manager settings"
 msgstr "Ρυθμίσεις Simple Swap Manager"
 
@@ -552,6 +591,15 @@ msgstr ""
 "Προειδοποίηση, επανεκκίνηση σε αναμονή: επανεκκινεί το GUI μετά από δέκα "
 "λεπτά σε αναμονή, ποτέ κατά τη διάρκεια εγγραφής ή λίγο πριν από "
 "χρονοδιακόπτη."
+
+msgid "Clean up automatically"
+msgstr "Αυτόματος καθαρισμός"
+
+msgid ""
+"Every 30 minutes, removes unused Python objects and gives memory back that "
+"enigma2 has freed but still holds. Takes a fraction of a second; the picture "
+"keeps running. A real memory leak is not fixed by this."
+msgstr "Κάθε 30 λεπτά αφαιρεί αχρησιμοποίητα αντικείμενα Python και επιστρέφει μνήμη που το enigma2 έχει ελευθερώσει αλλά κρατά ακόμα δεσμευμένη. Διαρκεί κλάσμα δευτερολέπτου· η εικόνα συνεχίζει. Μια πραγματική διαρροή μνήμης δεν διορθώνεται έτσι."
 
 msgid "Limit for enigma2"
 msgstr "Όριο για το enigma2"

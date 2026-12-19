@@ -272,7 +272,7 @@ def oom_this_boot(history):
 MEMLOG_FILE = "/etc/enigma2/simpleswapmanager.mem"
 MEMLOG_INTERVAL = 1800          # one sample every 30 minutes
 MEMLOG_KEEP = 7 * 24 * 3600     # keep one week
-MEMLOG_MAX_LINES = 7 * 48 + 60  # rewrite the file when it is longer than this
+MEMLOG_MAX_LINES = 2 * 7 * 48 + 60  # rewrite the file when it is longer than this (samples + clean-ups)
 GROWTH_WINDOW = 48 * 3600       # growth is measured over the last two days ...
 GROWTH_MIN_SPAN = 6 * 3600      # ... and needs at least six hours of data
 GUARD_LIMITS = (50, 60, 70, 80)  # limit for enigma2 in % of RAM + swap
@@ -386,14 +386,23 @@ def memlog_event(now, kind, kb):
 	return "R %d %s %d\n" % (now, kind, kb)
 
 
+def memlog_clean(now, kind, freed, after):
+	"""A clean-up: 'auto' by the memory watch or 'manual' from the plugin, kB freed and kB left."""
+	return "C %d %s %d %d\n" % (now, kind, freed, after)
+
+
 def parse_memlog(text):
 	"""Log text -> (samples, events), both sorted by time.
-	samples: dict(time, pid, kb, state); events: dict(time, kind, kb). Broken lines are skipped."""
+	samples: dict(time, pid, kb, state); events: dict(time, kind, kb) for GUI restarts and
+	dict(time, kind="clean", by, kb=freed, after) for clean-ups. Broken lines are skipped."""
 	samples, events = [], []
 	for line in text.splitlines():
 		parts = line.split()
 		try:
-			if len(parts) == 4 and parts[0] == "R":
+			if len(parts) == 5 and parts[0] == "C":
+				events.append({"time": int(parts[1]), "kind": "clean", "by": parts[2], "kb": int(parts[3]),
+					"after": int(parts[4])})
+			elif len(parts) == 4 and parts[0] == "R":
 				events.append({"time": int(parts[1]), "kind": parts[2], "kb": int(parts[3])})
 			elif len(parts) == 4:
 				samples.append({"time": int(parts[0]), "pid": int(parts[1]), "kb": int(parts[2]),
@@ -422,7 +431,7 @@ def append_memlog(line, path=MEMLOG_FILE, now=None):
 		for l in text.splitlines():
 			parts = l.split()
 			try:
-				t = int(parts[1] if parts[0] == "R" else parts[0])
+				t = int(parts[1] if parts[0] in ("R", "C") else parts[0])
 			except (IndexError, ValueError):
 				continue
 			if t >= limit:
@@ -433,6 +442,16 @@ def append_memlog(line, path=MEMLOG_FILE, now=None):
 		os.rename(tmp, path)
 	except Exception as e:
 		print("[SimpleSwapManager] memory log: %s" % e)
+
+
+def restarts(events):
+	return [e for e in events if e["kind"] != "clean"]
+
+
+def cleaned(events, now, window=86400):
+	"""Clean-ups of the last window: (count, kB freed in all)."""
+	recent = [e for e in events if e["kind"] == "clean" and now - window <= e["time"] <= now]
+	return len(recent), sum(e["kb"] for e in recent)
 
 
 def growth_per_day(samples, pid, now, window=GROWTH_WINDOW, min_span=GROWTH_MIN_SPAN):

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimpleSwapManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 05:01+0100\n"
+"POT-Creation-Date: 2026-12-19 06:00+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0000\n"
 "Last-Translator: Claude (AI translation, corrections welcome)\n"
 "Language-Team: sv\n"
@@ -328,6 +328,9 @@ msgstr "Minne för enigma2"
 msgid "Restart GUI"
 msgstr "Starta om GUI"
 
+msgid "Clean up"
+msgstr "Rensa"
+
 msgid "enigma2 now"
 msgstr "enigma2 nu"
 
@@ -399,17 +402,34 @@ msgid ""
 "do. A restart of the GUI does not free it, only deleting the files or "
 "restarting the receiver. Plugins may still need them, so nothing is deleted "
 "automatically."
-msgstr "Filer i /tmp och andra filsystem i RAM (tmpfs) använder minne precis som program. En omstart av GUI:t frigör det inte, bara att ta bort filerna eller starta om mottagaren. Plugins kan fortfarande behöva dem, därför tas inget bort automatiskt."
+msgstr ""
+"Filer i /tmp och andra filsystem i RAM (tmpfs) använder minne precis som "
+"program. En omstart av GUI:t frigör det inte, bara att ta bort filerna eller "
+"starta om mottagaren. Plugins kan fortfarande behöva dem, därför tas inget "
+"bort automatiskt."
 
 #, python-format
 msgid "Largest: %s"
 msgstr "Största: %s"
 
-msgid "Memory log"
-msgstr "Minneslogg"
-
 msgid "off"
 msgstr "av"
+
+#, python-format
+msgid "%(freed)s freed in 24 h (%(count)d times)"
+msgstr "%(freed)s frigjort på 24 h (%(count)d gånger)"
+
+msgid "every 30 minutes"
+msgstr "var 30:e minut"
+
+msgid ""
+"Removes unused Python objects and gives memory back that enigma2 has freed "
+"but still holds - without a restart. The green key does it at once. Can be "
+"switched off in the settings."
+msgstr "Tar bort oanvända Python-objekt och ger tillbaka minne som enigma2 har frigjort men fortfarande håller reserverat – utan omstart. Den gröna knappen gör det direkt. Kan stängas av i inställningarna."
+
+msgid "Memory log"
+msgstr "Minneslogg"
 
 msgid ""
 "Without the log, growth and history cannot be shown. It can be switched on "
@@ -479,6 +499,24 @@ msgstr "första värdet om 30 minuter"
 msgid "The memory watch writes one value every 30 minutes and keeps one week."
 msgstr "Minnesvakten skriver ett värde var 30:e minut och sparar en vecka."
 
+msgid "Clean up memory"
+msgstr "Rensa minnet"
+
+#, python-format
+msgid "%(freed)s freed: enigma2 used %(before)s before and uses %(after)s now."
+msgstr ""
+"%(freed)s frigjort: enigma2 använde %(before)s före och använder nu "
+"%(after)s."
+
+msgid ""
+"Unused Python objects were removed and free memory was given back to the "
+"system. A real memory leak is not fixed by this; then only a restart of the "
+"GUI helps."
+msgstr ""
+"Oanvända Python-objekt togs bort och ledigt minne gavs tillbaka till "
+"systemet. En verklig minnesläcka åtgärdas inte av detta; då hjälper bara en "
+"omstart av GUI:t."
+
 msgid "Simple Swap Manager settings"
 msgstr "Inställningar för Simple Swap Manager"
 
@@ -545,6 +583,15 @@ msgid ""
 msgstr ""
 "Varna, starta om i standby: startar om GUI:t efter tio minuter i standby, "
 "aldrig under en inspelning eller strax före en timer."
+
+msgid "Clean up automatically"
+msgstr "Rensa automatiskt"
+
+msgid ""
+"Every 30 minutes, removes unused Python objects and gives memory back that "
+"enigma2 has freed but still holds. Takes a fraction of a second; the picture "
+"keeps running. A real memory leak is not fixed by this."
+msgstr "Tar var 30:e minut bort oanvända Python-objekt och ger tillbaka minne som enigma2 har frigjort men fortfarande håller reserverat. Tar en bråkdel av en sekund; bilden fortsätter. En verklig minnesläcka åtgärdas inte av detta."
 
 msgid "Limit for enigma2"
 msgstr "Gräns för enigma2"

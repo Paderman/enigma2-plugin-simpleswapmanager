@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimpleSwapManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 05:01+0100\n"
+"POT-Creation-Date: 2026-12-19 06:00+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0000\n"
 "Last-Translator: Claude (AI translation, corrections welcome)\n"
 "Language-Team: zh_CN\n"
@@ -314,6 +314,9 @@ msgstr "enigma2 的内存"
 msgid "Restart GUI"
 msgstr "重启界面"
 
+msgid "Clean up"
+msgstr "清理"
+
 msgid "enigma2 now"
 msgstr "enigma2 当前"
 
@@ -381,17 +384,33 @@ msgid ""
 "do. A restart of the GUI does not free it, only deleting the files or "
 "restarting the receiver. Plugins may still need them, so nothing is deleted "
 "automatically."
-msgstr "/tmp 及其他内存文件系统 (tmpfs) 中的文件会像程序一样占用内存。重启界面不会释放它，只有删除文件或重启接收机才行。插件可能仍需要这些文件，因此不会自动删除任何内容。"
+msgstr ""
+"/tmp 及其他内存文件系统 (tmpfs) 中的文件会像程序一样占用内存。重启界面不会释"
+"放它，只有删除文件或重启接收机才行。插件可能仍需要这些文件，因此不会自动删除"
+"任何内容。"
 
 #, python-format
 msgid "Largest: %s"
 msgstr "最大的：%s"
 
-msgid "Memory log"
-msgstr "内存日志"
-
 msgid "off"
 msgstr "关"
+
+#, python-format
+msgid "%(freed)s freed in 24 h (%(count)d times)"
+msgstr "24 小时内释放 %(freed)s（%(count)d 次）"
+
+msgid "every 30 minutes"
+msgstr "每 30 分钟"
+
+msgid ""
+"Removes unused Python objects and gives memory back that enigma2 has freed "
+"but still holds - without a restart. The green key does it at once. Can be "
+"switched off in the settings."
+msgstr "移除未使用的 Python 对象，并归还 enigma2 已释放但仍保留的内存，无需重启。绿色键可立即执行。可在设置中关闭。"
+
+msgid "Memory log"
+msgstr "内存日志"
 
 msgid ""
 "Without the log, growth and history cannot be shown. It can be switched on "
@@ -454,6 +473,21 @@ msgstr "30 分钟后出现第一个值"
 msgid "The memory watch writes one value every 30 minutes and keeps one week."
 msgstr "内存守护每 30 分钟记录一个值，保留一周。"
 
+msgid "Clean up memory"
+msgstr "清理内存"
+
+#, python-format
+msgid "%(freed)s freed: enigma2 used %(before)s before and uses %(after)s now."
+msgstr "已释放 %(freed)s：enigma2 之前占用 %(before)s，现在占用 %(after)s。"
+
+msgid ""
+"Unused Python objects were removed and free memory was given back to the "
+"system. A real memory leak is not fixed by this; then only a restart of the "
+"GUI helps."
+msgstr ""
+"已移除未使用的 Python 对象，并将空闲内存归还给系统。这无法修复真正的内存泄"
+"漏；那时只有重启界面才有用。"
+
 msgid "Simple Swap Manager settings"
 msgstr "Simple Swap Manager 设置"
 
@@ -515,6 +549,15 @@ msgid ""
 msgstr ""
 "警告，并在待机时重启：待机十分钟后重启界面，录制期间或定时器即将开始前绝不会"
 "重启。"
+
+msgid "Clean up automatically"
+msgstr "自动清理"
+
+msgid ""
+"Every 30 minutes, removes unused Python objects and gives memory back that "
+"enigma2 has freed but still holds. Takes a fraction of a second; the picture "
+"keeps running. A real memory leak is not fixed by this."
+msgstr "每 30 分钟移除未使用的 Python 对象，并归还 enigma2 已释放但仍保留的内存。只需几分之一秒，画面继续播放。这无法修复真正的内存泄漏。"
 
 msgid "Limit for enigma2"
 msgstr "enigma2 上限"

@@ -443,7 +443,7 @@ class MemoryScreen(Screen):
 	"""How much memory enigma2 uses, how fast it grows and while doing what."""
 	skin = scaleSkin(frameSkin("SimpleSwapMemory", 1300, 860) + titleSkin(1300, False) + listSkin("list", 40, 104, 1220, 420) + """
 		<widget name="help" position="40,536" size="1220,246" font="Regular;30" foregroundColor="$help$" backgroundColor="$bg$" transparent="1" valign="top" />
-		""" + lineSkin(40, 790, 1220) + footerSkin(800, 1220, ("red",)) + hintSkin(420, 800, 840) + "</screen>")
+		""" + lineSkin(40, 790, 1220) + footerSkin(800, 1220, ("red", "green", "yellow")) + hintSkin(860, 800, 400) + "</screen>")
 
 	def __init__(self, session):
 		Screen.__init__(self, session)
@@ -452,12 +452,15 @@ class MemoryScreen(Screen):
 		self["help"] = Label("")
 		self["hint"] = Label(_("UP/DOWN  Details     EXIT  Back"))
 		KeyLabel(self, "red", _("Restart GUI"))
+		KeyLabel(self, "green", _("Clean up"))
+		KeyLabel(self, "yellow")  # only so the footer has three columns
 		self["list"] = ModernList(itemHeight=70)
 		self.rows = []
 		self["actions"] = ActionMap(["OkCancelActions", "DirectionActions", "ColorActions"], {
 			"ok": self.close,
 			"cancel": self.close,
 			"red": self.restart,
+			"green": self.cleanup,
 			"up": self.up,
 			"down": self.down,
 			"left": self.pageUp,
@@ -502,6 +505,15 @@ class MemoryScreen(Screen):
 			C_RED if pct >= swaputil.TMPFS_ALERT_PCT else (C_ORANGE if pct >= swaputil.TMPFS_WARN_PCT else C_TEXT),
 			_("Files in /tmp and other file systems in RAM (tmpfs) use memory like programs do. A restart of the GUI does not free it, only deleting the files or restarting the receiver. Plugins may still need them, so nothing is deleted automatically.")
 			+ "\n" + _("Largest: %s") % biggest)
+		count, freed = swaputil.cleaned(events, now)
+		if not cfg.memclean.value:
+			value = _("off")
+		elif count:
+			value = _("%(freed)s freed in 24 h (%(count)d times)") % {"freed": swaputil.human_kb(freed), "count": count}
+		else:
+			value = _("every 30 minutes")
+		add(_("Clean up"), value, C_TEXT if cfg.memclean.value else C_MUTED,
+			_("Removes unused Python objects and gives memory back that enigma2 has freed but still holds - without a restart. The green key does it at once. Can be switched off in the settings."))
 		if not cfg.memlog.value:
 			add(_("Memory log"), _("off"), C_ORANGE, _("Without the log, growth and history cannot be shown. It can be switched on in the settings."))
 			return rows
@@ -523,8 +535,8 @@ class MemoryScreen(Screen):
 			text = _("%(kb)s in %(hours)d h") % {"kb": (u"+" if kb >= 0 else u"\u2013") + swaputil.human_kb(abs(kb)), "hours": hours}
 			add(label, text, C_RED if kb >= 100 * 1024 else C_TEXT, helpState)
 
-		if events:
-			last = events[-1]
+		if swaputil.restarts(events):
+			last = swaputil.restarts(events)[-1]
 			how = _("automatically") if last["kind"] == "auto" else _("from the plugin")
 			add(_("Last GUI restart"), u"%s  ·  %s" % (time.strftime("%Y-%m-%d %H:%M", time.localtime(last["time"])), how),
 				help=_("Last restart of the GUI by the memory watch or from the plugin. enigma2 used %s before.") % swaputil.human_kb(last["kb"]))
@@ -566,6 +578,16 @@ class MemoryScreen(Screen):
 
 	def restart(self):
 		confirmRestart(self.session)
+
+	def cleanup(self):
+		from . import memguard
+		before, after = memguard.cleanup("manual")
+		self.build()
+		openMessage(self.session, _("Clean up memory"),
+			_("%(freed)s freed: enigma2 used %(before)s before and uses %(after)s now.") % {
+				"freed": swaputil.human_kb(max(0, before - after)), "before": swaputil.human_kb(before),
+				"after": swaputil.human_kb(after)}
+			+ "\n" + _("Unused Python objects were removed and free memory was given back to the system. A real memory leak is not fixed by this; then only a restart of the GUI helps."))
 
 
 # ---------------------------------------------------------------- settings screen
@@ -653,6 +675,13 @@ class SwapSettingsScreen(Screen):
 				"choices": [(k, guardModeText(k)) for k in ("off", "warn", "auto")],
 				"value": cfg.memguard.value,
 				"config": cfg.memguard,
+			},
+			{
+				"title": _("Clean up automatically"),
+				"help": _("Every 30 minutes, removes unused Python objects and gives memory back that enigma2 has freed but still holds. Takes a fraction of a second; the picture keeps running. A real memory leak is not fixed by this."),
+				"choices": [(True, _("On")), (False, _("Off"))],
+				"value": cfg.memclean.value,
+				"config": cfg.memclean,
 			},
 			{
 				"title": _("Limit for enigma2"),
@@ -860,7 +889,7 @@ class SwapSettingsScreen(Screen):
 			# a clean removal: back to the defaults, enigma2 then drops the entries from its settings
 			for item in (cfg.bootfile, cfg.swappiness, cfg.zram_size, cfg.zram_autostart, cfg.zram_algo, cfg.menu,
 					cfg.update_check, cfg.update_asked, cfg.update_last, cfg.update_latest,
-					cfg.memguard, cfg.memguard_limit, cfg.memlog, cfg.memguard_last):
+					cfg.memguard, cfg.memguard_limit, cfg.memlog, cfg.memclean, cfg.memguard_last):
 				item.value = item.default
 				item.save()
 			configfile.save()

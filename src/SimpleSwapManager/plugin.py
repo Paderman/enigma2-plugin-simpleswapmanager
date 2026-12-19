@@ -42,6 +42,7 @@ config.plugins.simpleswapmanager.memguard = ConfigSelection(
 config.plugins.simpleswapmanager.memguard_limit = ConfigSelection(
 	default="60", choices=[(str(p), "%d %%" % p) for p in swaputil.GUARD_LIMITS])
 config.plugins.simpleswapmanager.memlog = ConfigYesNo(default=True)
+config.plugins.simpleswapmanager.memclean = ConfigYesNo(default=True)  # clean up every 30 minutes
 config.plugins.simpleswapmanager.memguard_last = ConfigText(default="")  # time of the last automatic restart
 
 

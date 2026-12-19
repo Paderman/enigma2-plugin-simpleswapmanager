@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimpleSwapManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 05:01+0100\n"
+"POT-Creation-Date: 2026-12-19 06:00+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0000\n"
 "Last-Translator: Claude (AI translation, corrections welcome)\n"
 "Language-Team: lt\n"
@@ -329,6 +329,9 @@ msgstr "enigma2 atmintis"
 msgid "Restart GUI"
 msgstr "Paleisti sąsają iš naujo"
 
+msgid "Clean up"
+msgstr "Išvalyti"
+
 msgid "enigma2 now"
 msgstr "enigma2 dabar"
 
@@ -400,17 +403,34 @@ msgid ""
 "do. A restart of the GUI does not free it, only deleting the files or "
 "restarting the receiver. Plugins may still need them, so nothing is deleted "
 "automatically."
-msgstr "Failai kataloge /tmp ir kitose RAM failų sistemose (tmpfs) užima atmintį kaip programos. Sąsajos paleidimas iš naujo jos neatlaisvina, tai padaro tik failų ištrynimas arba imtuvo paleidimas iš naujo. Papildiniams jų gali dar prireikti, todėl niekas netrinama automatiškai."
+msgstr ""
+"Failai kataloge /tmp ir kitose RAM failų sistemose (tmpfs) užima atmintį "
+"kaip programos. Sąsajos paleidimas iš naujo jos neatlaisvina, tai padaro tik "
+"failų ištrynimas arba imtuvo paleidimas iš naujo. Papildiniams jų gali dar "
+"prireikti, todėl niekas netrinama automatiškai."
 
 #, python-format
 msgid "Largest: %s"
 msgstr "Didžiausi: %s"
 
-msgid "Memory log"
-msgstr "Atminties žurnalas"
-
 msgid "off"
 msgstr "išjungta"
+
+#, python-format
+msgid "%(freed)s freed in 24 h (%(count)d times)"
+msgstr "Atlaisvinta %(freed)s per 24 h (%(count)d k.)"
+
+msgid "every 30 minutes"
+msgstr "kas 30 minučių"
+
+msgid ""
+"Removes unused Python objects and gives memory back that enigma2 has freed "
+"but still holds - without a restart. The green key does it at once. Can be "
+"switched off in the settings."
+msgstr "Pašalina nenaudojamus Python objektus ir grąžina atmintį, kurią enigma2 atlaisvino, bet vis dar laiko rezervuotą – be paleidimo iš naujo. Žalias mygtukas tai padaro iškart. Galima išjungti nustatymuose."
+
+msgid "Memory log"
+msgstr "Atminties žurnalas"
 
 msgid ""
 "Without the log, growth and history cannot be shown. It can be switched on "
@@ -480,6 +500,23 @@ msgstr "pirmoji vertė po 30 minučių"
 msgid "The memory watch writes one value every 30 minutes and keeps one week."
 msgstr "Atminties sargas kas 30 minučių įrašo vertę ir saugo vieną savaitę."
 
+msgid "Clean up memory"
+msgstr "Išvalyti atmintį"
+
+#, python-format
+msgid "%(freed)s freed: enigma2 used %(before)s before and uses %(after)s now."
+msgstr ""
+"Atlaisvinta %(freed)s: enigma2 anksčiau naudojo %(before)s, dabar %(after)s."
+
+msgid ""
+"Unused Python objects were removed and free memory was given back to the "
+"system. A real memory leak is not fixed by this; then only a restart of the "
+"GUI helps."
+msgstr ""
+"Nenaudojami Python objektai pašalinti, o laisva atmintis grąžinta sistemai. "
+"Tikro atminties nutekėjimo tai nepašalina; tada padeda tik sąsajos "
+"paleidimas iš naujo."
+
 msgid "Simple Swap Manager settings"
 msgstr "Simple Swap Manager nustatymai"
 
@@ -546,6 +583,15 @@ msgstr ""
 "Įspėti, paleisti iš naujo budėjimo režimu: paleidžia sąsają iš naujo po "
 "dešimties minučių budėjimo režimu, niekada įrašymo metu ar prieš pat "
 "laikmatį."
+
+msgid "Clean up automatically"
+msgstr "Valyti automatiškai"
+
+msgid ""
+"Every 30 minutes, removes unused Python objects and gives memory back that "
+"enigma2 has freed but still holds. Takes a fraction of a second; the picture "
+"keeps running. A real memory leak is not fixed by this."
+msgstr "Kas 30 minučių pašalina nenaudojamus Python objektus ir grąžina atmintį, kurią enigma2 atlaisvino, bet vis dar laiko rezervuotą. Trunka sekundės dalį; vaizdas tęsiasi. Tikro atminties nutekėjimo tai nepašalina."
 
 msgid "Limit for enigma2"
 msgstr "enigma2 riba"

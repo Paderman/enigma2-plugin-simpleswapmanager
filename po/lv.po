@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimpleSwapManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 05:01+0100\n"
+"POT-Creation-Date: 2026-12-19 06:00+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0000\n"
 "Last-Translator: Claude (AI translation, corrections welcome)\n"
 "Language-Team: lv\n"
@@ -329,6 +329,9 @@ msgstr "enigma2 atmiņa"
 msgid "Restart GUI"
 msgstr "Restartēt saskarni"
 
+msgid "Clean up"
+msgstr "Iztīrīt"
+
 msgid "enigma2 now"
 msgstr "enigma2 tagad"
 
@@ -400,17 +403,34 @@ msgid ""
 "do. A restart of the GUI does not free it, only deleting the files or "
 "restarting the receiver. Plugins may still need them, so nothing is deleted "
 "automatically."
-msgstr "Faili mapē /tmp un citās RAM failu sistēmās (tmpfs) aizņem atmiņu tāpat kā programmas. Saskarnes restartēšana to neatbrīvo, to dara tikai failu dzēšana vai uztvērēja restartēšana. Spraudņiem tie vēl var būt vajadzīgi, tāpēc nekas netiek dzēsts automātiski."
+msgstr ""
+"Faili mapē /tmp un citās RAM failu sistēmās (tmpfs) aizņem atmiņu tāpat kā "
+"programmas. Saskarnes restartēšana to neatbrīvo, to dara tikai failu dzēšana "
+"vai uztvērēja restartēšana. Spraudņiem tie vēl var būt vajadzīgi, tāpēc "
+"nekas netiek dzēsts automātiski."
 
 #, python-format
 msgid "Largest: %s"
 msgstr "Lielākie: %s"
 
-msgid "Memory log"
-msgstr "Atmiņas žurnāls"
-
 msgid "off"
 msgstr "izslēgts"
+
+#, python-format
+msgid "%(freed)s freed in 24 h (%(count)d times)"
+msgstr "Atbrīvoti %(freed)s 24 h laikā (%(count)d reizes)"
+
+msgid "every 30 minutes"
+msgstr "ik pēc 30 minūtēm"
+
+msgid ""
+"Removes unused Python objects and gives memory back that enigma2 has freed "
+"but still holds - without a restart. The green key does it at once. Can be "
+"switched off in the settings."
+msgstr "Noņem neizmantotos Python objektus un atdod atmiņu, ko enigma2 ir atbrīvojis, bet vēl tur rezervētu – bez restartēšanas. Zaļā poga to izdara uzreiz. Var izslēgt iestatījumos."
+
+msgid "Memory log"
+msgstr "Atmiņas žurnāls"
 
 msgid ""
 "Without the log, growth and history cannot be shown. It can be switched on "
@@ -480,6 +500,23 @@ msgid "The memory watch writes one value every 30 minutes and keeps one week."
 msgstr ""
 "Atmiņas sargs ik pēc 30 minūtēm ieraksta vērtību un glabā vienu nedēļu."
 
+msgid "Clean up memory"
+msgstr "Iztīrīt atmiņu"
+
+#, python-format
+msgid "%(freed)s freed: enigma2 used %(before)s before and uses %(after)s now."
+msgstr ""
+"Atbrīvoti %(freed)s: enigma2 iepriekš izmantoja %(before)s, tagad %(after)s."
+
+msgid ""
+"Unused Python objects were removed and free memory was given back to the "
+"system. A real memory leak is not fixed by this; then only a restart of the "
+"GUI helps."
+msgstr ""
+"Neizmantotie Python objekti tika noņemti, un brīvā atmiņa tika atdota "
+"sistēmai. Īstu atmiņas noplūdi tas nenovērš; tad palīdz tikai saskarnes "
+"restartēšana."
+
 msgid "Simple Swap Manager settings"
 msgstr "Simple Swap Manager iestatījumi"
 
@@ -546,6 +583,15 @@ msgid ""
 msgstr ""
 "Brīdināt, restartēt gaidstāvē: restartē saskarni pēc desmit minūtēm "
 "gaidstāvē, nekad ieraksta laikā vai īsi pirms taimera."
+
+msgid "Clean up automatically"
+msgstr "Tīrīt automātiski"
+
+msgid ""
+"Every 30 minutes, removes unused Python objects and gives memory back that "
+"enigma2 has freed but still holds. Takes a fraction of a second; the picture "
+"keeps running. A real memory leak is not fixed by this."
+msgstr "Ik pēc 30 minūtēm noņem neizmantotos Python objektus un atdod atmiņu, ko enigma2 ir atbrīvojis, bet vēl tur rezervētu. Aizņem sekundes daļu; attēls turpinās. Īstu atmiņas noplūdi tas nenovērš."
 
 msgid "Limit for enigma2"
 msgstr "enigma2 robeža"

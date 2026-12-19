@@ -47,6 +47,8 @@ A modern, easy to use swap file manager for Enigma2 receivers
   - writes one value every 30 minutes into a small log (`/etc/enigma2/simpleswapmanager.mem`, one
     week) and shows under *Memory of enigma2* (OK menu or settings) **during which activity** enigma2
     grows (IPTV, TV, media playback, standby) – this narrows down the cause
+  - **Clean up** (green key there) gives memory back that enigma2 has freed but still holds, without a
+    restart; it shows how much was freed. It also runs every 30 minutes by itself (can be switched off)
   - also shows **files in RAM** there (`/tmp` and other tmpfs): they use memory that a GUI restart
     does not free – with the share of the RAM and the largest files (nothing is deleted)
 - Safe by design:

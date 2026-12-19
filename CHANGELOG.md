@@ -13,6 +13,10 @@
   - new screen "Memory of enigma2" (OK menu or settings): current use, growth per day, when the
     limit will be reached, growth per activity (IPTV, TV, media playback, standby), last restart,
     lowest / highest value per day, and a key to restart the GUI
+  - green key "Clean up": removes unused Python objects and gives memory that enigma2 has freed back
+    to the system (glibc malloc_trim), then shows how much was freed; does not fix a real leak
+  - "Clean up automatically" (on by default): the same every 30 minutes, before the log value, so the
+    log shows what enigma2 really keeps; measured on an SF8008: 20 of 25 MB growth from zapping IPTV
   - "Files in RAM (tmpfs)": files in /tmp and other RAM file systems also use memory, and a GUI
     restart does not free it; shown with the share of the RAM (orange from 10 %, red from 25 %) and the
     largest files. Nothing is deleted automatically

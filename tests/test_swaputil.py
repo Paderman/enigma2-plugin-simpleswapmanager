@@ -351,6 +351,16 @@ class MemoryWatch(unittest.TestCase):
 		self.assertEqual(samples[0]["state"], "-")  # unknown state
 		self.assertEqual(events, [{"time": 1500, "kind": "auto", "kb": 900000}])
 
+	def test_clean_events(self):
+		text = (swaputil.memlog_event(1500, "auto", 900000) + swaputil.memlog_clean(1600, "auto", 20000, 180000)
+			+ swaputil.memlog_clean(90000, "manual", 4000, 179000) + swaputil.memlog_sample(1700, 7, 200000, "i"))
+		samples, events = swaputil.parse_memlog(text)
+		self.assertEqual(len(samples), 1)  # clean-ups are no samples
+		self.assertEqual(swaputil.restarts(events), [{"time": 1500, "kind": "auto", "kb": 900000}])
+		self.assertEqual(events[1], {"time": 1600, "kind": "clean", "by": "auto", "kb": 20000, "after": 180000})
+		self.assertEqual(swaputil.cleaned(events, 90000), (1, 4000))  # only the last day
+		self.assertEqual(swaputil.cleaned(events, 90000, window=10 ** 6), (2, 24000))
+
 	def test_append_trims_old_lines(self):
 		import tempfile
 		d = tempfile.mkdtemp()

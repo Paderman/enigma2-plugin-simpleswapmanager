@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimpleSwapManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 05:01+0100\n"
+"POT-Creation-Date: 2026-12-19 06:00+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0000\n"
 "Last-Translator: Claude (AI translation, corrections welcome)\n"
 "Language-Team: he\n"
@@ -318,6 +318,9 @@ msgstr "הזיכרון של enigma2"
 msgid "Restart GUI"
 msgstr "הפעלה מחדש של הממשק"
 
+msgid "Clean up"
+msgstr "ניקוי"
+
 msgid "enigma2 now"
 msgstr "enigma2 כעת"
 
@@ -388,17 +391,33 @@ msgid ""
 "do. A restart of the GUI does not free it, only deleting the files or "
 "restarting the receiver. Plugins may still need them, so nothing is deleted "
 "automatically."
-msgstr "קבצים ב-‎/tmp ובמערכות קבצים אחרות ב-RAM‏ (tmpfs) תופסים זיכרון כמו תוכניות. הפעלה מחדש של הממשק אינה משחררת אותו, אלא רק מחיקת הקבצים או הפעלה מחדש של המקלט. ייתכן שתוספים עדיין זקוקים להם, ולכן שום דבר אינו נמחק אוטומטית."
+msgstr ""
+"קבצים ב-‎/tmp ובמערכות קבצים אחרות ב-RAM‏ (tmpfs) תופסים זיכרון כמו תוכניות. "
+"הפעלה מחדש של הממשק אינה משחררת אותו, אלא רק מחיקת הקבצים או הפעלה מחדש של "
+"המקלט. ייתכן שתוספים עדיין זקוקים להם, ולכן שום דבר אינו נמחק אוטומטית."
 
 #, python-format
 msgid "Largest: %s"
 msgstr "הגדולים ביותר: %s"
 
-msgid "Memory log"
-msgstr "יומן זיכרון"
-
 msgid "off"
 msgstr "כבוי"
+
+#, python-format
+msgid "%(freed)s freed in 24 h (%(count)d times)"
+msgstr "שוחררו %(freed)s ב-24 שעות (%(count)d פעמים)"
+
+msgid "every 30 minutes"
+msgstr "כל 30 דקות"
+
+msgid ""
+"Removes unused Python objects and gives memory back that enigma2 has freed "
+"but still holds - without a restart. The green key does it at once. Can be "
+"switched off in the settings."
+msgstr "מסיר אובייקטי Python שאינם בשימוש ומחזיר זיכרון ש-enigma2 שחרר אך עדיין שומר בהקצאה – ללא הפעלה מחדש. הכפתור הירוק עושה זאת מיד. ניתן לכבות בהגדרות."
+
+msgid "Memory log"
+msgstr "יומן זיכרון"
 
 msgid ""
 "Without the log, growth and history cannot be shown. It can be switched on "
@@ -465,6 +484,21 @@ msgstr "ערך ראשון בעוד 30 דקות"
 msgid "The memory watch writes one value every 30 minutes and keeps one week."
 msgstr "שומר הזיכרון רושם ערך כל 30 דקות ושומר שבוע אחד."
 
+msgid "Clean up memory"
+msgstr "ניקוי זיכרון"
+
+#, python-format
+msgid "%(freed)s freed: enigma2 used %(before)s before and uses %(after)s now."
+msgstr "שוחררו %(freed)s: ‏enigma2 השתמש קודם ב-%(before)s וכעת ב-%(after)s."
+
+msgid ""
+"Unused Python objects were removed and free memory was given back to the "
+"system. A real memory leak is not fixed by this; then only a restart of the "
+"GUI helps."
+msgstr ""
+"אובייקטי Python שאינם בשימוש הוסרו וזיכרון פנוי הוחזר למערכת. דליפת זיכרון "
+"אמיתית אינה מתוקנת כך; אז רק הפעלה מחדש של הממשק עוזרת."
+
 msgid "Simple Swap Manager settings"
 msgstr "הגדרות Simple Swap Manager"
 
@@ -526,6 +560,15 @@ msgid ""
 msgstr ""
 "אזהרה, הפעלה מחדש במצב המתנה: מפעיל מחדש את הממשק אחרי עשר דקות במצב המתנה, "
 "לעולם לא במהלך הקלטה או זמן קצר לפני טיימר."
+
+msgid "Clean up automatically"
+msgstr "ניקוי אוטומטי"
+
+msgid ""
+"Every 30 minutes, removes unused Python objects and gives memory back that "
+"enigma2 has freed but still holds. Takes a fraction of a second; the picture "
+"keeps running. A real memory leak is not fixed by this."
+msgstr "כל 30 דקות מסיר אובייקטי Python שאינם בשימוש ומחזיר זיכרון ש-enigma2 שחרר אך עדיין שומר בהקצאה. נמשך שבריר שנייה; התמונה ממשיכה. דליפת זיכרון אמיתית אינה מתוקנת כך."
 
 msgid "Limit for enigma2"
 msgstr "גבול עבור enigma2"

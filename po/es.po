@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimpleSwapManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 05:01+0100\n"
+"POT-Creation-Date: 2026-12-19 06:00+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0000\n"
 "Last-Translator: Claude (AI translation, corrections welcome)\n"
 "Language-Team: es\n"
@@ -334,6 +334,9 @@ msgstr "Memoria de enigma2"
 msgid "Restart GUI"
 msgstr "Reiniciar la GUI"
 
+msgid "Clean up"
+msgstr "Limpiar"
+
 msgid "enigma2 now"
 msgstr "enigma2 ahora"
 
@@ -405,17 +408,34 @@ msgid ""
 "do. A restart of the GUI does not free it, only deleting the files or "
 "restarting the receiver. Plugins may still need them, so nothing is deleted "
 "automatically."
-msgstr "Los archivos en /tmp y en otros sistemas de archivos en RAM (tmpfs) ocupan memoria como los programas. Un reinicio de la GUI no la libera; solo borrar los archivos o reiniciar el receptor. Puede que los plugins aún los necesiten, por eso no se borra nada automáticamente."
+msgstr ""
+"Los archivos en /tmp y en otros sistemas de archivos en RAM (tmpfs) ocupan "
+"memoria como los programas. Un reinicio de la GUI no la libera; solo borrar "
+"los archivos o reiniciar el receptor. Puede que los plugins aún los "
+"necesiten, por eso no se borra nada automáticamente."
 
 #, python-format
 msgid "Largest: %s"
 msgstr "Los más grandes: %s"
 
-msgid "Memory log"
-msgstr "Registro de memoria"
-
 msgid "off"
 msgstr "desactivado"
+
+#, python-format
+msgid "%(freed)s freed in 24 h (%(count)d times)"
+msgstr "%(freed)s liberados en 24 h (%(count)d veces)"
+
+msgid "every 30 minutes"
+msgstr "cada 30 minutos"
+
+msgid ""
+"Removes unused Python objects and gives memory back that enigma2 has freed "
+"but still holds - without a restart. The green key does it at once. Can be "
+"switched off in the settings."
+msgstr "Elimina los objetos de Python no usados y devuelve la memoria que enigma2 ha liberado pero aún tiene reservada, sin reiniciar. La tecla verde lo hace al instante. Se puede desactivar en los ajustes."
+
+msgid "Memory log"
+msgstr "Registro de memoria"
 
 msgid ""
 "Without the log, growth and history cannot be shown. It can be switched on "
@@ -487,6 +507,23 @@ msgstr ""
 "El vigilante de memoria guarda un valor cada 30 minutos y conserva una "
 "semana."
 
+msgid "Clean up memory"
+msgstr "Limpiar memoria"
+
+#, python-format
+msgid "%(freed)s freed: enigma2 used %(before)s before and uses %(after)s now."
+msgstr ""
+"%(freed)s liberados: enigma2 usaba %(before)s antes y ahora usa %(after)s."
+
+msgid ""
+"Unused Python objects were removed and free memory was given back to the "
+"system. A real memory leak is not fixed by this; then only a restart of the "
+"GUI helps."
+msgstr ""
+"Se eliminaron los objetos de Python no usados y la memoria libre se devolvió "
+"al sistema. Esto no corrige una fuga de memoria real; en ese caso solo ayuda "
+"reiniciar la GUI."
+
 msgid "Simple Swap Manager settings"
 msgstr "Ajustes de Simple Swap Manager"
 
@@ -554,6 +591,15 @@ msgid ""
 msgstr ""
 "Avisar, reiniciar en reposo: reinicia la GUI tras diez minutos en reposo, "
 "nunca durante una grabación ni poco antes de un temporizador."
+
+msgid "Clean up automatically"
+msgstr "Limpiar automáticamente"
+
+msgid ""
+"Every 30 minutes, removes unused Python objects and gives memory back that "
+"enigma2 has freed but still holds. Takes a fraction of a second; the picture "
+"keeps running. A real memory leak is not fixed by this."
+msgstr "Cada 30 minutos elimina los objetos de Python no usados y devuelve la memoria que enigma2 ha liberado pero aún tiene reservada. Tarda una fracción de segundo; la imagen sigue. Esto no corrige una fuga de memoria real."
 
 msgid "Limit for enigma2"
 msgstr "Límite para enigma2"

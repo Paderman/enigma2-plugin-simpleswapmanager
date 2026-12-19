@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 05:01+0100\n"
+"POT-Creation-Date: 2026-12-19 06:00+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -312,6 +312,9 @@ msgstr ""
 msgid "Restart GUI"
 msgstr ""
 
+msgid "Clean up"
+msgstr ""
+
 msgid "enigma2 now"
 msgstr ""
 
@@ -377,10 +380,23 @@ msgstr ""
 msgid "Largest: %s"
 msgstr ""
 
-msgid "Memory log"
+msgid "off"
 msgstr ""
 
-msgid "off"
+#, python-format
+msgid "%(freed)s freed in 24 h (%(count)d times)"
+msgstr ""
+
+msgid "every 30 minutes"
+msgstr ""
+
+msgid ""
+"Removes unused Python objects and gives memory back that enigma2 has freed "
+"but still holds - without a restart. The green key does it at once. Can be "
+"switched off in the settings."
+msgstr ""
+
+msgid "Memory log"
 msgstr ""
 
 msgid ""
@@ -442,6 +458,19 @@ msgstr ""
 msgid "The memory watch writes one value every 30 minutes and keeps one week."
 msgstr ""
 
+msgid "Clean up memory"
+msgstr ""
+
+#, python-format
+msgid "%(freed)s freed: enigma2 used %(before)s before and uses %(after)s now."
+msgstr ""
+
+msgid ""
+"Unused Python objects were removed and free memory was given back to the "
+"system. A real memory leak is not fixed by this; then only a restart of the "
+"GUI helps."
+msgstr ""
+
 msgid "Simple Swap Manager settings"
 msgstr ""
 
@@ -492,6 +521,15 @@ msgstr ""
 msgid ""
 "Warn, restart in standby: restarts the GUI after ten minutes in standby, "
 "never during a recording or shortly before a timer."
+msgstr ""
+
+msgid "Clean up automatically"
+msgstr ""
+
+msgid ""
+"Every 30 minutes, removes unused Python objects and gives memory back that "
+"enigma2 has freed but still holds. Takes a fraction of a second; the picture "
+"keeps running. A real memory leak is not fixed by this."
 msgstr ""
 
 msgid "Limit for enigma2"

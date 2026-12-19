@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimpleSwapManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 05:01+0100\n"
+"POT-Creation-Date: 2026-12-19 06:00+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0000\n"
 "Last-Translator: Claude (AI translation, corrections welcome)\n"
 "Language-Team: ro\n"
@@ -330,6 +330,9 @@ msgstr "Memoria enigma2"
 msgid "Restart GUI"
 msgstr "Repornire GUI"
 
+msgid "Clean up"
+msgstr "Curăță"
+
 msgid "enigma2 now"
 msgstr "enigma2 acum"
 
@@ -401,17 +404,34 @@ msgid ""
 "do. A restart of the GUI does not free it, only deleting the files or "
 "restarting the receiver. Plugins may still need them, so nothing is deleted "
 "automatically."
-msgstr "Fișierele din /tmp și din alte sisteme de fișiere în RAM (tmpfs) ocupă memorie la fel ca programele. O repornire a GUI nu o eliberează, doar ștergerea fișierelor sau repornirea receptorului. Pluginurile ar putea avea încă nevoie de ele, de aceea nimic nu este șters automat."
+msgstr ""
+"Fișierele din /tmp și din alte sisteme de fișiere în RAM (tmpfs) ocupă "
+"memorie la fel ca programele. O repornire a GUI nu o eliberează, doar "
+"ștergerea fișierelor sau repornirea receptorului. Pluginurile ar putea avea "
+"încă nevoie de ele, de aceea nimic nu este șters automat."
 
 #, python-format
 msgid "Largest: %s"
 msgstr "Cele mai mari: %s"
 
-msgid "Memory log"
-msgstr "Jurnal de memorie"
-
 msgid "off"
 msgstr "oprit"
+
+#, python-format
+msgid "%(freed)s freed in 24 h (%(count)d times)"
+msgstr "%(freed)s eliberați în 24 h (de %(count)d ori)"
+
+msgid "every 30 minutes"
+msgstr "la fiecare 30 de minute"
+
+msgid ""
+"Removes unused Python objects and gives memory back that enigma2 has freed "
+"but still holds - without a restart. The green key does it at once. Can be "
+"switched off in the settings."
+msgstr "Elimină obiectele Python nefolosite și returnează memoria pe care enigma2 a eliberat-o, dar o ține încă rezervată – fără repornire. Tasta verde o face imediat. Se poate dezactiva în setări."
+
+msgid "Memory log"
+msgstr "Jurnal de memorie"
 
 msgid ""
 "Without the log, growth and history cannot be shown. It can be switched on "
@@ -483,6 +503,24 @@ msgstr ""
 "Paznicul memoriei scrie o valoare la fiecare 30 de minute și păstrează o "
 "săptămână."
 
+msgid "Clean up memory"
+msgstr "Curăță memoria"
+
+#, python-format
+msgid "%(freed)s freed: enigma2 used %(before)s before and uses %(after)s now."
+msgstr ""
+"%(freed)s eliberați: enigma2 folosea %(before)s înainte și acum folosește "
+"%(after)s."
+
+msgid ""
+"Unused Python objects were removed and free memory was given back to the "
+"system. A real memory leak is not fixed by this; then only a restart of the "
+"GUI helps."
+msgstr ""
+"Obiectele Python nefolosite au fost eliminate, iar memoria liberă a fost "
+"returnată sistemului. O scurgere reală de memorie nu este rezolvată astfel; "
+"atunci ajută doar o repornire a GUI."
+
 msgid "Simple Swap Manager settings"
 msgstr "Setări Simple Swap Manager"
 
@@ -551,6 +589,15 @@ msgstr ""
 "Avertizare, repornire în standby: repornește GUI după zece minute în "
 "standby, niciodată în timpul unei înregistrări sau cu puțin înaintea unui "
 "temporizator."
+
+msgid "Clean up automatically"
+msgstr "Curăță automat"
+
+msgid ""
+"Every 30 minutes, removes unused Python objects and gives memory back that "
+"enigma2 has freed but still holds. Takes a fraction of a second; the picture "
+"keeps running. A real memory leak is not fixed by this."
+msgstr "La fiecare 30 de minute elimină obiectele Python nefolosite și returnează memoria pe care enigma2 a eliberat-o, dar o ține încă rezervată. Durează o fracțiune de secundă; imaginea continuă. O scurgere reală de memorie nu este rezolvată astfel."
 
 msgid "Limit for enigma2"
 msgstr "Limită pentru enigma2"
